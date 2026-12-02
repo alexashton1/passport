@@ -1489,8 +1489,8 @@ function shapes(a, b) {
   return out;
 }
 // countries that take "the" in a sentence
-const THE = new Set(['PHL', 'NLD', 'GBR', 'USA', 'BHS', 'GMB', 'MDV', 'ARE', 'DOM', 'CAF', 'COD', 'COG', 'MHL', 'SLB', 'COM', 'SYC']);
-const inSentence = c => (THE.has(c.c) ? 'the ' : '') + esc(c.n);
+// (a hoisted function, because today's trip can be built before this line runs)
+function inSentence(c) { const THE = inSentence.THE || (inSentence.THE = new Set(['PHL', 'NLD', 'GBR', 'USA', 'BHS', 'GMB', 'MDV', 'ARE', 'DOM', 'CAF', 'COD', 'COG', 'MHL', 'SLB', 'COM', 'SYC'])); return (THE.has(c.c) ? 'the ' : '') + esc(c.n); }
 // multiple choice (or typed, in Expert mode). Two tries: full points, then 40%.
 function choices(L, label, isCap, withFlag) {
   const ex = expertFor(L);
