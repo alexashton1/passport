@@ -93,7 +93,16 @@ window.GK = (() => {
     out.sort((a, b) => a[0] - b[0] || (b[1].un - a[1].un) || a[1].n.localeCompare(b[1].n));
     return out.slice(0, 7).map(x => x[1]);
   }
-  function autocomplete({input, list, form, msg, onPick, used}) {
+  // blind mode (Rare find): no dropdown at all. The answer is read from what was typed, with a "Did you mean" for misspellings
+  function spellMatch(q) {
+    q = norm(q); if (q.length < 4) return null;
+    let best = null, bd = 9;
+    for (const s of SEARCH) for (const n of [s.n, ...s.a.filter(a => a.length >= 4)]) { const d = dist(q, n); if (d < bd) { bd = d; best = s.c; } }
+    if (best && bd <= (q.length >= 8 ? 2 : 1)) return best;
+    const starts = SEARCH.filter(s => s.n.startsWith(q + ' ') || s.n.split(' ')[0] === q);
+    return q.length >= 5 && starts.length === 1 ? starts[0].c : null;
+  }
+  function autocomplete({input, list, form, msg, onPick, used, blind = () => false}) {
     let matches = [], sel = 0;
     const show = () => {
       matches = search(input.value); sel = 0;
@@ -108,14 +117,20 @@ window.GK = (() => {
       if (used().includes(c.c)) return fail('Already guessed ' + c.n);
       input.value = ''; list.classList.remove('on'); msg.textContent = ''; onPick(c.c);
     };
-    input.addEventListener('input', () => { msg.textContent = ''; show(); });
+    input.addEventListener('input', () => { msg.textContent = ''; if (blind()) { list.classList.remove('on'); list.innerHTML = ''; matches = []; return; } show(); });
     input.addEventListener('keydown', e => { if (e.key === 'ArrowDown') { e.preventDefault(); move(1); } else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); } else if (e.key === 'Escape') list.classList.remove('on'); });
     input.addEventListener('blur', () => setTimeout(() => list.classList.remove('on'), 150));
     list.addEventListener('mousedown', e => e.preventDefault());
     list.addEventListener('click', e => { const li = e.target.closest('li'); if (li) choose(byCode.get(li.dataset.c)); });
+    msg.addEventListener('click', e => { const b = e.target.closest('.sugg'); if (b) choose(byCode.get(b.dataset.c)); });
     form.addEventListener('submit', e => {
       e.preventDefault(); if (!input.value.trim()) return fail('Type a country name');
       const q = norm(input.value), exact = SEARCH.find(s => s.n === q || s.a.includes(q));
+      if (blind() && !exact) {
+        const m = spellMatch(input.value);
+        if (!m) return fail('We don’t know that country. Check the spelling and type the full name');
+        msg.innerHTML = 'Did you mean <button type="button" class="sugg" data-c="' + m.c + '">' + esc(m.n) + '</button>?'; return;
+      }
       choose(exact ? exact.c : matches[sel]);
     });
   }
