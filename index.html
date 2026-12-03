@@ -899,7 +899,7 @@ const OUTLINE_POOL = [T1, T1, T2, T2, T3];
 const nOpts = lv => lv < 3 ? 4 : 6;
 // No repeats: from day 3 each question picks a country not used for NOREP_WIN days, or failing that the one used longest ago.
 // Every player works out the same chain from day 1, so the puzzle stays identical for everyone.
-const NOREP_FROM = 3, NOREP_WIN = 30, NEWRULES_FROM = 3, FAIR_FROM = 4;
+const NOREP_FROM = 3, NOREP_WIN = 30, RARE_NOREP = 90, NEWRULES_FROM = 3, FAIR_FROM = 4;
 const levelCodes = lv => lv.flatMap(L => L.kind === 'bigger' ? [] : L.kind === 'rare' ? ['q:' + L.q] : L.kind === 'ns' ? L.items : L.kind === 'odd' ? [L.code, L.subject] : [L.code]);
 function build(day = dayNum()) {
   const seen = new Map(); let lv;
@@ -936,7 +936,11 @@ function buildDay(day, seen, bonus) {
     if (kind === 'outline') L.code = take(OUTLINE_POOL[T(lv)]).c;
     if (kind === 'flag') { const a = take(FAME[T(lv)]); L.code = a.c; L.options = shuffle(r, [a, ...distract(a, n - 1)]).map(c => c.c); if (day >= V4_FROM) { L.reveal = true; L.el = 0; } }
     // Rare find: an open question with many right answers; the less famous yours is, the more it scores
-    if (kind === 'rare') { const ty = pick(r, ['region', 'borders', 'land', 'letter']), all = rarePrompts().filter(x => x.ty === ty), q = pick(r, all.filter(x => !(seen && seen.has('q:' + x.t) && day - seen.get('q:' + x.t) < 60))) || pick(r, all);
+    // pick a kind of question first so no one kind dominates, then a question not asked in the last 90 days
+    if (kind === 'rare') { const P = rarePrompts(), fresh = x => !(seen && seen.has('q:' + x.t) && day - seen.get('q:' + x.t) < RARE_NOREP), yq = seen && P.find(x => seen.get('q:' + x.t) === day - 1), tys = [...new Set(P.filter(fresh).map(x => x.ty))].filter((t, i, a) => !yq || t !== yq.ty || a.length < 2),
+        wt = t => Math.sqrt(P.filter(x => x.ty === t && fresh(x)).length || 1), T0 = tys.length ? tys : [...new Set(P.map(x => x.ty))];
+      let ty = T0[0], roll = r() * T0.reduce((a, t) => a + wt(t), 0); for (const t of T0) { roll -= wt(t); if (roll < 0) { ty = t; break; } }
+      const all = P.filter(x => x.ty === ty), q = pick(r, all.filter(fresh)) || pick(r, all);
       L.q = q.t; L.ok = q.ok; L.code = q.ok[q.ok.length - 1]; L.el = 0; }
     // Line up: put four countries in order, north to south or west to east
     if (kind === 'ns') { const ax = pick(r, ['ns', 'we']), val = c => ax === 'ns' ? -c.ll[0] : c.ll[1], items = [];   // ll is [lat, lon]
@@ -1545,11 +1549,79 @@ function rarePrompts() {
   const out = [], rk = c => (FAMOUS.has(c.c) ? 0 : 1e4) + (c.t || 3) * 1000 + (c.rank || 999); let ty = '';
   const add = (t, list, min = 8) => { if (list.length >= min) out.push({t, ty, ok: [...list].sort((a, b) => rk(a) - rk(b)).map(c => c.c)}); };
   const group = (f) => { const m = new Map(); for (const c of UN) { const k = f(c); if (k) (m.get(k) || m.set(k, []).get(k)).push(c); } return m; };
-  ty = 'region'; for (const [sr, l] of group(c => c.sr)) if (l.length >= 6) add('Name a country in ' + (sr === 'Caribbean' ? 'the Caribbean' : sr), l);
-  ty = 'borders'; for (const c of UN) { const nb = c.b.filter(b => byCode.has(b) && byCode.get(b).un).map(b => byCode.get(b)); if (nb.length >= 6) add('Name a country that borders ' + inSentence(c), nb, 6); }
-  ty = 'land'; for (const [r0, l] of group(c => c.lk ? c.r : null)) if (l.length >= 5) add('Name a landlocked country in ' + r0, l);
-  add('Name a country with no land borders', UN.filter(c => !c.b.filter(b => byCode.has(b)).length));
-  ty = 'letter'; for (const [ch, l] of group(c => c.n[0])) if (l.length >= 7) add('Name a country beginning with ' + ch, l);
+  const codes = s => s.split(' ').map(k => byCode.get(k)).filter(c => c && c.un);
+  const land = c => c.c === 'LKA' ? [] : c.b.filter(b => byCode.has(b));   // Sri Lanka has no land border
+  const plain = c => c.n.normalize('NFD').replace(/[^A-Za-z ]/g, '');
+  const inR = r0 => r0 === 'Americas' ? 'the Americas' : r0;
+  // countries with more than one capital, so either answer counts
+  const ALT = {BOL: ['La Paz'], ZAF: ['Cape Town', 'Bloemfontein'], NLD: ['The Hague'], LKA: ['Sri Jayawardenepura Kotte'], CIV: ['Abidjan'], MYS: ['Putrajaya'], SWZ: ['Mbabane'], BEN: ['Cotonou']};
+  const caps = c => c.cap ? [c.cap, ...(ALT[c.c] || [])] : [], ini = x => x.normalize('NFD')[0].toUpperCase(), oneWord = c => !/[ -]/.test(c.n);
+  ty = 'region'; for (const [r0, l] of group(c => c.r)) add('Name a country in ' + inR(r0), l);
+  for (const [sr, l] of group(c => c.sr)) if (l.length >= 6) add('Name a country in ' + (sr === 'Caribbean' ? 'the Caribbean' : sr), l, 6);
+  ty = 'borders'; for (const c of UN) { const nb = c.b.filter(b => byCode.has(b) && byCode.get(b).un).map(b => byCode.get(b)); add('Name a country that borders ' + inSentence(c), nb, 5); }
+  ty = 'land'; add('Name a landlocked country', UN.filter(c => c.lk));
+  for (const [r0, l] of group(c => c.lk ? c.r : null)) add('Name a landlocked country in ' + inR(r0), l, 5);
+  add('Name a country with no land borders', UN.filter(c => !land(c).length));
+  for (const [r0, l] of group(c => land(c).length ? null : c.r)) add('Name a country in ' + inR(r0) + ' with no land borders', l, 5);
+  ty = 'letter'; for (const [ch, l] of group(c => c.n[0])) add('Name a country beginning with ' + ch, l, 6);
+  for (const [ch, l] of group(c => plain(c).slice(-1).toUpperCase())) add('Name a country ending in the letter ' + ch, l, 7);
+  for (const [k, l] of group(c => c.r + '|' + c.n[0])) { const [r0, ch] = k.split('|'); add('Name a country in ' + inR(r0) + ' beginning with ' + ch, l, 5); }
+  ty = 'capital'; for (const ch of [...new Set(UN.flatMap(c => caps(c).map(ini)))]) add('Name a country whose capital begins with ' + ch, UN.filter(c => caps(c).some(x => ini(x) === ch)), 6);
+  ty = 'name'; for (const [n, l] of group(c => oneWord(c) ? plain(c).length : null)) add('Name a country with a one word, ' + ['', '', '', '', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][n] + ' letter name', l, 6);
+  add('Name a country with a Z in its name', UN.filter(c => /z/i.test(plain(c))));
+  add('Name a country with more than one word in its name', UN.filter(c => plain(c).trim().includes(' ')));
+  add('Name a country with “land” in its name', UN.filter(c => /land/i.test(c.n)), 6);
+  add('Name a country ending in “stan”', UN.filter(c => /stan$/.test(c.n)), 6);
+  add('Name a country with a J in its name', UN.filter(c => /j/i.test(plain(c))), 6);
+  add('Name a country with a W in its name', UN.filter(c => /w/i.test(plain(c))), 6);
+  add('Name a country with a double letter in its name, like the two Es in Greece', UN.filter(c => /([a-z])\1/i.test(plain(c))));
+  add('Name a country that starts and ends with the same letter', UN.filter(c => { const x = plain(c).toLowerCase().replace(/ /g, ''); return x[0] === x.slice(-1); }));
+  add('Name a country whose capital starts with the same letter as the country', UN.filter(c => caps(c).some(x => ini(x) === plain(c)[0].toUpperCase())));
+  add('Name a country whose capital has more than one word in its name', UN.filter(c => c.c !== 'MNG' && caps(c).some(x => x.trim().includes(' '))));
+  // size: only against countries with a clear gap around them, so no answer is a coin toss
+  ty = 'size'; const gap = R => !UN.some(c => c !== R && c.ar <= R.ar * 1.04 && c.ar >= R.ar / 1.04);
+  for (const k of 'IND ARG MEX EGY FRA ESP SWE JPN DEU GBR ITA BRA AUS KAZ DZA SAU IDN IRN PER NGA TUR CHL UKR POL NOR'.split(' ')) { const R = byCode.get(k); if (gap(R)) add('Name a country bigger than ' + inSentence(R), UN.filter(c => c.ar > R.ar), 6); }
+  for (const k of 'BEL NLD CHE DNK IRL PRT GRC ISL JAM LUX CYP AUT HUN NPL EST LBN QAT BHR SGP MLT KWT ISR SLV FJI'.split(' ')) { const R = byCode.get(k); if (gap(R)) add('Name a country smaller than ' + inSentence(R), UN.filter(c => c.ar < R.ar), 6); }
+  ty = 'coast'; for (const r0 of ['Africa', 'Europe', 'Asia']) add('Name a country in ' + r0 + ' with a coastline', UN.filter(c => c.r === r0 && !c.lk));
+  ty = 'world';
+  const W = [['Name a country the equator passes through', 'ECU COL BRA STP GAB COG COD UGA KEN SOM MDV IDN KIR'],
+    ['Name a country the Tropic of Cancer passes through', 'MEX BHS MRT MLI DZA NER LBY EGY SAU ARE OMN IND BGD MMR CHN'],
+    ['Name a country the Tropic of Capricorn passes through', 'CHL ARG PRY BRA NAM BWA ZAF MOZ MDG AUS'],
+    ['Name a country the Prime Meridian passes through', 'GBR FRA ESP DZA MLI BFA TGO GHA'],
+    ['Name a country the Arctic Circle passes through', 'NOR SWE FIN RUS USA CAN DNK ISL'],
+    ['Name a country the Danube flows through or along', 'DEU AUT SVK HUN HRV SRB ROU BGR MDA UKR'],
+    ['Name a country the Rhine flows through or along', 'CHE LIE AUT DEU FRA NLD'],
+    ['Name a country the Mekong flows through or along', 'CHN MMR LAO THA KHM VNM'],
+    ['Name a country the Andes run through', 'VEN COL ECU PER BOL CHL ARG'],
+    ['Name a country with part of the Alps', 'FRA MCO ITA CHE LIE DEU AUT SVN'],
+    ['Name a country with part of the Sahara', 'DZA TCD EGY LBY MLI MRT MAR NER SDN TUN'],
+    ['Name a country with a Black Sea coast', 'TUR BGR ROU UKR RUS GEO'],
+    ['Name a country with a Baltic Sea coast', 'SWE FIN RUS EST LVA LTU POL DEU DNK'],
+    ['Name a country with a North Sea coast', 'GBR NOR DNK DEU NLD BEL FRA'],
+    ['Name a country with a Mediterranean coast', 'ESP FRA MCO ITA MLT SVN HRV BIH MNE ALB GRC TUR CYP SYR LBN ISR EGY LBY TUN DZA MAR'],
+    ['Name a country with an Adriatic coast', 'ITA SVN HRV BIH MNE ALB'],
+    ['Name a country with a Red Sea coast', 'EGY SDN ERI DJI SAU YEM JOR ISR'],
+    ['Name a country with a Persian Gulf coast', 'IRN IRQ KWT SAU BHR QAT ARE OMN'],
+    ['Name a country in the Americas with a Pacific coast', 'CAN USA MEX GTM SLV HND NIC CRI PAN COL ECU PER CHL'],
+    ['Name an African country with an Atlantic coast', 'MAR MRT SEN GMB GNB GIN SLE LBR CIV GHA TGO BEN NGA CMR GNQ GAB COG COD AGO NAM ZAF CPV STP'],
+    ['Name a country that has hosted the Summer Olympics', 'GRC FRA USA GBR SWE BEL NLD DEU FIN AUS ITA JPN MEX CAN RUS KOR ESP CHN BRA'],
+    ['Name a country that has hosted the men’s football World Cup', 'URY ITA FRA BRA CHE SWE CHL GBR MEX DEU ARG ESP USA KOR JPN ZAF RUS QAT CAN'],
+    ['Name a country where Spanish is an official language', 'ARG BOL CHL COL CRI CUB DOM ECU SLV GNQ GTM HND MEX NIC PAN PRY PER ESP URY VEN'],
+    ['Name a country where Portuguese is an official language', 'AGO BRA CPV GNB GNQ MOZ PRT STP TLS'],
+    ['Name a country that uses the euro', UN.filter(c => c.cur === 'Euro').map(c => c.c).join(' ') + ' BGR'],
+    ['Name a country that uses the Eastern Caribbean dollar', 'ATG DMA GRD KNA LCA VCT'],
+    ['Name a country that uses the West African CFA franc', 'BEN BFA CIV GNB MLI NER SEN TGO'],
+    ['Name a country that uses the Central African CFA franc', 'CAF CMR COG GAB GNQ TCD'],
+    ['Name a country with part of the Amazon rainforest', 'BRA PER COL VEN ECU BOL GUY SUR'],
+    ['Name a country that has hosted the men’s Rugby World Cup', 'NZL AUS GBR IRL FRA ZAF JPN'],
+    ['Name a country in the G20', 'ARG AUS BRA CAN CHN FRA DEU IND IDN ITA JPN KOR MEX RUS SAU ZAF TUR GBR USA'],
+    ['Name a member of the European Union', 'AUT BEL BGR HRV CYP CZE DNK EST FIN FRA DEU GRC HUN IRL ITA LVA LTU LUX MLT NLD POL PRT ROU SVK SVN ESP SWE'],
+    ['Name a country that was part of the Soviet Union', 'ARM AZE BLR EST GEO KAZ KGZ LVA LTU MDA RUS TJK TKM UKR UZB'],
+    ['Name a country that was part of Yugoslavia', 'SVN HRV BIH SRB MNE MKD'],
+    ['Name a country with a crescent moon on its flag', 'DZA AZE BRN COM LBY MYS MDV MRT NPL PAK SGP TUN TUR UZB'],
+    ['Name a member of ASEAN', 'BRN KHM IDN LAO MYS MMR PHL SGP THA VNM TLS'],
+    ['Name a member of the Arab League', 'DZA BHR COM DJI EGY IRQ JOR KWT LBN LBY MRT MAR OMN QAT SAU SOM SDN SYR TUN ARE YEM']];
+  for (const [t, l] of W) add(t, codes(l), 6);
   return (rarePrompts.cache = out);
 }
 const rareTier = (L, code) => { const i = L.ok.indexOf(code), f = L.ok.length > 1 ? i / (L.ok.length - 1) : 1; return f < .2 ? 0 : f < .45 ? 1 : f < .7 ? 2 : f < .9 ? 3 : 4; };
@@ -1917,7 +1989,7 @@ function newDayCheck() {
 setInterval(newDayCheck, 20000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) newDayCheck(); });
 addEventListener('pageshow', newDayCheck); addEventListener('focus', newDayCheck);
-window.__proto = {newDayCheck, capMatch, pinFactor, pinScale, BIGGER_PAY, P, build, buildDay, setS: s => { S = s; render(true); }, rankOf, xpTotal, streak, S: () => S, render, pinAt: (lon, lat) => Pin.placeLL(lon, lat), pin: () => Pin.state(), book};
+window.__proto = {newDayCheck, rarePrompts, capMatch, pinFactor, pinScale, BIGGER_PAY, P, build, buildDay, setS: s => { S = s; render(true); }, rankOf, xpTotal, streak, S: () => S, render, pinAt: (lon, lat) => Pin.placeLL(lon, lat), pin: () => Pin.state(), book};
 })();
 </script>
 <!-- Cloudflare Web Analytics: cookie-free visit counts --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6981753c62914dfb8b42e788bb20b73f"}'></script>
