@@ -447,6 +447,8 @@ body{letter-spacing:-.005em}
 .savebar:active{transform:none;opacity:.6}
 .nb span{border:0!important;box-shadow:none!important;background:var(--fill)!important;border-radius:99px!important;font-weight:500!important}
 .chip{border:0;background:var(--fill);border-radius:99px;font-weight:500}
+.hintbtn .hoff{white-space:nowrap}@media (max-width:379px){.hintbtn .hoff{display:none}}
+.hintchip .pat{font-weight:700;letter-spacing:.06em;white-space:pre-wrap;font-variant-numeric:tabular-nums}
 .chip.c-far,.chip.c-mid,.chip.c-near,.chip.c-hit{border-left:0}.chip.c-far{background:color-mix(in srgb,var(--far) 15%,transparent)}.chip.c-mid{background:color-mix(in srgb,var(--mid) 16%,transparent)}.chip.c-near{background:color-mix(in srgb,var(--near) 20%,transparent)}.chip.c-hit{background:color-mix(in srgb,var(--hit) 16%,transparent)}
 @media (prefers-color-scheme:dark){.btn:not(.ghost){--b-bg:#A84B5A}.btn:not(.ghost){background:var(--b-bg)}}
 @media (max-width:400px){.quick-row .btn{font-size:14.5px;padding:0 8px;gap:6px}}@media (max-width:380px){.quick-row .btn .ico{display:none}}
@@ -522,7 +524,7 @@ body{letter-spacing:-.005em}
     <div><i>__explorer__</i><span><b>Climb the ranks.</b> Every point is XP. Start as a Tourist, finish as a Legend.</span></div>
     <div><i>__outline__</i><span><b>Lots of kinds of challenge.</b> Outlines, flags that start blurred, capitals, borders, neighbours, bigger or smaller, putting countries in order, Rare find (where the less obvious answer scores more) and dropping a pin on the globe.</span></div>
     <div><i>__check__</i><span><b>How scoring works.</b> Full points first time. Outlines give you three guesses and zoom out after each miss; the other questions give you two tries. Second tries and wrong guesses still earn something if you were close. Every day ends with a pin worth 300: the closer you land, the more you score. The pin starts the week friendly and saves the tiny countries for the weekend.</span></div>
-    <div><i>__hint__</i><span><b>Stuck?</b> A hint costs a quarter of that leg’s points.</span></div>
+    <div><i>__hint__</i><span><b>Stuck?</b> A hint costs a quarter of that leg’s points. It gives you something new for where you are, and gets stronger with each wrong guess.</span></div>
     <div><i>__book__</i><span><b>Fill your passport.</b> Get a country right and it’s stamped into your passport for good. In Bigger, the winner of every pair you get right is stamped. Can you collect all 195?</span></div>
     <div><i>__expert__</i><span><b>Too easy?</b> Expert mode in Settings makes you type the answers.</span></div>
     <div><i>__check__</i><span><b>Want more?</b> After today’s trip, try the easy and hard bonus trips just for fun, or replay the days you missed in Past trips.</span></div>
@@ -569,7 +571,7 @@ const {$, esc, byCode, UN, tier, featById, feats, dailyRng, shuffle, pick, dayNu
 const GAME = 'passport2', KEY = 'proto-passport2', BOOK_KEY = 'passport-book', HIST_KEY = 'passport-hist', PREF_KEY = 'passport-prefs';
 const LMAX = [100, 150, 200, 250, 300], HINT_COST = .25, STAMP_SHARE = .6;
 const BIG3_FROM = 15;   // friendlier Bigger leg from No. 15
-const V4_FROM = 16, REVEAL_S = 12;   // from No. 16: Flag reveal, Neighbours replaces Odd one out, Bigger shows true sizes
+const V4_FROM = 16, HINT2_FROM = 17, RARE2_FROM = 17, REVEAL_S = 12;   // from No. 16: Flag reveal, Neighbours replaces Odd one out, Bigger shows true sizes
 const OLD_KINDS = ['outline', 'flag', 'capital', 'whose', 'borders', 'odd', 'bigger', 'pin'], V4_KINDS = ['outline', 'flag', 'capital', 'whose', 'borders', 'nb', 'bigger', 'rare', 'ns'];
 const RARE_S = 30;   // Rare find: seconds to answer
 // Rare find: the rarer the right answer, the more it's worth (rarity = how well known the country is, within that prompt's answers)
@@ -937,7 +939,9 @@ function buildDay(day, seen, bonus) {
     if (kind === 'flag') { const a = take(FAME[T(lv)]); L.code = a.c; L.options = shuffle(r, [a, ...distract(a, n - 1)]).map(c => c.c); if (day >= V4_FROM) { L.reveal = true; L.el = 0; } }
     // Rare find: an open question with many right answers; the less famous yours is, the more it scores
     // pick a kind of question first so no one kind dominates, then a question not asked in the last 90 days
-    if (kind === 'rare') { const P = rarePrompts(), fresh = x => !(seen && seen.has('q:' + x.t) && day - seen.get('q:' + x.t) < RARE_NOREP), yq = seen && P.find(x => seen.get('q:' + x.t) === day - 1), tys = [...new Set(P.filter(fresh).map(x => x.ty))].filter((t, i, a) => !yq || t !== yq.ty || a.length < 2),
+    if (kind === 'rare' && day < RARE2_FROM) { const ty = pick(r, ['region', 'borders', 'land', 'letter']), all = rarePromptsV1().filter(x => x.ty === ty), q = pick(r, all.filter(x => !(seen && seen.has('q:' + x.t) && day - seen.get('q:' + x.t) < 60))) || pick(r, all);
+      L.q = q.t; L.ok = q.ok; L.code = q.ok[q.ok.length - 1]; L.el = 0; }
+    else if (kind === 'rare') { const P = rarePrompts(), fresh = x => !(seen && seen.has('q:' + x.t) && day - seen.get('q:' + x.t) < RARE_NOREP), yq = seen && P.find(x => seen.get('q:' + x.t) === day - 1), tys = [...new Set(P.filter(fresh).map(x => x.ty))].filter((t, i, a) => !yq || t !== yq.ty || a.length < 2),
         wt = t => Math.sqrt(P.filter(x => x.ty === t && fresh(x)).length || 1), T0 = tys.length ? tys : [...new Set(P.map(x => x.ty))];
       let ty = T0[0], roll = r() * T0.reduce((a, t) => a + wt(t), 0); for (const t of T0) { roll -= wt(t); if (roll < 0) { ty = t; break; } }
       const all = P.filter(x => x.ty === ty), q = pick(r, all.filter(fresh)) || pick(r, all);
@@ -1292,7 +1296,7 @@ function render(animate) {
   // hint button
   const hintable = L.kind !== 'bigger' && !(L.kind === 'odd' && L.options.length - L.tries.length <= 2) && !(L.kind === 'nb' && L.options.length - L.nbs.length < 3);
   $('bHint').hidden = L.done || !hintable;
-  $('bHint').disabled = L.hint; $('bHint').innerHTML = ico('hint') + (L.hint ? 'Hint used' : 'Hint · −' + Math.round(L.max * HINT_COST));
+  $('bHint').disabled = L.hint; const offer = hint2() && !L.hint ? hintOffer(L, ex) : ''; $('bHint').innerHTML = ico('hint') + (L.hint ? 'Hint used' : '<span>Hint' + (offer ? '<span class="hoff">: ' + offer + '</span>' : '') + ' · −' + Math.round(L.max * HINT_COST) + '</span>');
   // surfaces
   $('map').style.visibility = L.kind === 'outline' ? 'visible' : 'hidden';
   if (L.kind !== 'outline') { const oz = document.querySelector('.ozoom'); if (oz) oz.hidden = true; }
@@ -1306,7 +1310,8 @@ function render(animate) {
   $('msg').textContent = '';
   VIEWS[L.kind](L, animate, isNew);
   // hint chip (shared)
-  if (L.hint && HINT_TEXT[L.kind]) $('chips').insertAdjacentHTML('beforeend', '<span class="chip">' + ico('hint') + ' ' + (L.hintNote || HINT_TEXT[L.kind](L, ex)) + '</span>');
+  const H = hint2() && !L.hintNote && HINT2[L.kind] ? HINT2[L.kind] : HINT_TEXT[L.kind];
+  if (L.hint && H) $('chips').insertAdjacentHTML('beforeend', '<span class="chip hintchip">' + ico('hint') + ' ' + (L.hintNote || H(L, ex)) + '</span>');
   $('stampBox').innerHTML = L.done && L.booked && L.kind !== 'rare' ? '<div class="stamp">Stamped</div>' : '';   // Rare find shows its answer list there instead   // the stamp means the country went into your passport
   $('nextBox').innerHTML = L.done ? '<div class="next"><div class="t"><b>' + doneTitle(L) + '</b>' + doneLine(L) + '</div>' + (allDone() ? '' : S.idx < frontier() - 1 ? '<button class="btn accent" id="bNext">Back to leg ' + (frontier() + 1) + ico('arrow') + '</button>' : S.idx < 4 ? '<button class="btn accent" id="bNext">Next' + ico('arrow') + '</button>' : '') + '</div>' : '';
   if ($('bNext')) $('bNext').onclick = () => { S.idx = S.idx < frontier() - 1 ? frontier() : S.idx + 1; save(); render(true); };
@@ -1363,7 +1368,44 @@ const HINT_TEXT = {
   ns: () => 'The first one is placed for you',
   pin: L => 'Look in ' + esc(byCode.get(L.code).sr),
 };
-$('bHint').onclick = () => { const L = lvl(); if (L.done || L.hint) return; L.hint = true; if (HINT_TEXT[L.kind]) L.hintNote = HINT_TEXT[L.kind](L, expertFor(L)); save(); render(false); toast('Hint used: −' + Math.round(L.max * HINT_COST) + ' points max'); };
+/* From No. 16 the hint adapts to where you are. It never tells you something the game has already shown you,
+   and once you have paid for it, it gets stronger by itself with each wrong guess */
+const hint2 = () => S.day >= HINT2_FROM;
+const missesOf = L => L.tries.filter(t => t !== L.code).length;
+const nLetters = n => n.replace(/[^\p{L}]/gu, '').length, nWords = n => n.trim().split(/\s+/).length;
+const letters = n => nLetters(n) + ' letters' + (nWords(n) > 1 ? ', ' + nWords(n) + ' words' : '');
+// "M _ _ _ _ _ a": first letter of each word and the very last letter
+const pattern = n => n.split(' ').map((w, wi, a) => [...w].map((ch, i) => i === 0 || (wi === a.length - 1 && i === w.length - 1) || !/\p{L}/u.test(ch) ? ch : '_').join(' ')).join('   ');
+const starts = (n, lower) => (lower ? 'starts' : 'Starts') + ' with “' + esc(n[0]) + '”';
+const hintStage = L => {
+  if (L.kind === 'outline') { const A = byCode.get(L.code), m = missesOf(L), near0 = L.tries.some(t => t !== L.code && byCode.has(t) && (byCode.get(t).sr === A.sr || GK.gapKm(t, L.code) < 1500)); return Math.min(2, Math.max(m, near0 ? 1 : 0)); }
+  return Math.min(1, missesOf(L));
+};
+// wrong options still in play, in a stable order
+const wrongLeft = L => L.options.filter(o => o !== L.code && !L.tries.includes(o));
+const hintRemoves = L => { const w = wrongLeft(L), st = hintStage(L);
+  if (L.kind === 'odd') return new Set(w.slice(0, 1));
+  if (L.kind === 'flag') return new Set(st ? w.slice(0, Math.ceil(w.length / 2)) : []);
+  return new Set(st ? w.slice(0, w.length - 1) : w.slice(0, Math.floor(w.length / 2) || (w.length > 1 ? 1 : 0))); };
+const HINT2 = {
+  outline: L => { const A = byCode.get(L.code); return [() => 'Somewhere in ' + esc(A.sr), () => starts(A.n) + ' · ' + letters(A.n), () => 'Looks like <b class="pat">' + esc(pattern(A.n)) + '</b>'][hintStage(L)](); },
+  flag: L => hintStage(L) ? 'Somewhere in ' + esc(byCode.get(L.code).sr) + ' · half the wrong answers gone' : 'Somewhere in ' + esc(byCode.get(L.code).sr),
+  capital: (L, ex) => { const c = byCode.get(L.code).cap; return ex ? (hintStage(L) ? 'Looks like <b class="pat">' + esc(pattern(c)) + '</b>' : starts(c) + ' · ' + letters(c)) : hintStage(L) ? 'Down to the last two' : 'Half the wrong answers removed'; },
+  whose: (L, ex) => { const A = byCode.get(L.code); return ex ? (hintStage(L) ? 'In ' + esc(A.sr) + ' · ' + starts(A.n, true) : 'Somewhere in ' + esc(A.sr)) : hintStage(L) ? 'Down to the last two' : 'Half the wrong answers removed'; },
+  borders: (L, ex) => { const A = byCode.get(L.code); return ex ? (hintStage(L) ? 'Looks like <b class="pat">' + esc(pattern(A.n)) + '</b>' : starts(A.n) + ' · ' + letters(A.n)) : hintStage(L) ? 'Down to the last two' : 'Half the wrong answers removed'; },
+  rare: L => { const g = byCode.get(L.code).n; return 'The Gem of the day ' + (hintStage(L) ? 'looks like <b class="pat">' + esc(pattern(g)) + '</b>' : starts(g, true) + ' · ' + letters(g)); },
+};
+// what the button offers right now, so you know whether it is worth it
+const hintOffer = (L, ex) => {
+  const st = hintStage(L), k = L.kind;
+  if (k === 'outline') return ['region', 'first letter', 'pattern'][st];
+  if (k === 'flag') return st ? 'region, fewer' : 'region';
+  if (k === 'capital' || k === 'borders') return ex ? (st ? 'pattern' : 'first letter') : st ? '50:50' : 'fewer';
+  if (k === 'whose') return ex ? (st ? 'letter' : 'region') : st ? '50:50' : 'fewer';
+  if (k === 'rare') return st ? 'Gem pattern' : 'Gem letter';
+  return '';
+};
+$('bHint').onclick = () => { const L = lvl(); if (L.done || L.hint) return; L.hint = true; if (HINT_TEXT[L.kind] && !hint2()) L.hintNote = HINT_TEXT[L.kind](L, expertFor(L)); save(); render(false); toast('Hint used: −' + Math.round(L.max * HINT_COST) + ' points max'); };
 
 /* finishing a stamp */
 function finish(L, factor, bookCode) {
@@ -1499,8 +1541,9 @@ function inSentence(c) { const THE = inSentence.THE || (inSentence.THE = new Set
 function choices(L, label, isCap, withFlag) {
   const ex = expertFor(L);
   let removed = new Set();   // a hint removes wrong options: half of them (Capital, Whose capital?) or one (Odd one out)
-  if (L.hint && !ex && (L.kind === 'capital' || L.kind === 'whose' || L.kind === 'borders')) removed = halfOut(L);
-  if (L.hint && L.kind === 'odd') removed = new Set([L.options.find(o => o !== L.code)]);
+  if (L.hint && hint2() && !L.done) { if ((!ex && (L.kind === 'capital' || L.kind === 'whose' || L.kind === 'borders')) || L.kind === 'odd' || (L.kind === 'flag' && !ex)) removed = hintRemoves(L); }
+  else if (L.hint && !ex && (L.kind === 'capital' || L.kind === 'whose' || L.kind === 'borders')) removed = halfOut(L);
+  else if (L.hint && L.kind === 'odd') removed = new Set([L.options.find(o => o !== L.code)]);
   if (ex) {
     $('chips').innerHTML = L.tries.map(t => '<span class="chip c-far">✕ ' + esc(isCap ? t : byCode.get(t) ? byCode.get(t).n : t) + '</span>').join('');
     $(isCap ? 'capInp' : 'inp').placeholder = (isCap ? 'Type the capital' : 'Type the country') + ' (try ' + (L.tries.length + 1) + ' of 2)';
@@ -1542,6 +1585,21 @@ function paintReveal(L) {
   if ($('rvBar')) { $('rvBar').style.width = (revealPay(L) * 100) + '%'; $('rvPts').textContent = worth; }
 }
 // Rare find prompts, built once from the country data: regions, neighbours, landlocked, islands and first letters
+// No. 16 went out with this smaller question bank; kept so that trip never changes
+function rarePromptsV1() {
+  if (rarePromptsV1.cache) return rarePromptsV1.cache;
+  // fame: the household names first, then how recognisable, then size
+  const FAMOUS = new Set('USA CAN MEX BRA ARG CHL PER COL GBR IRL FRA DEU ITA ESP PRT NLD BEL CHE AUT SWE NOR DNK FIN ISL POL GRC TUR RUS UKR CZE HUN CHN JPN KOR IND PAK BGD THA VNM IDN PHL MYS SGP AUS NZL EGY MAR ZAF NGA KEN ETH ISR SAU ARE IRN IRQ AFG JAM CUB'.split(' '));
+  const out = [], rk = c => (FAMOUS.has(c.c) ? 0 : 1e4) + (c.t || 3) * 1000 + (c.rank || 999); let ty = '';
+  const add = (t, list, min = 8) => { if (list.length >= min) out.push({t, ty, ok: [...list].sort((a, b) => rk(a) - rk(b)).map(c => c.c)}); };
+  const group = (f) => { const m = new Map(); for (const c of UN) { const k = f(c); if (k) (m.get(k) || m.set(k, []).get(k)).push(c); } return m; };
+  ty = 'region'; for (const [sr, l] of group(c => c.sr)) if (l.length >= 6) add('Name a country in ' + (sr === 'Caribbean' ? 'the Caribbean' : sr), l);
+  ty = 'borders'; for (const c of UN) { const nb = c.b.filter(b => byCode.has(b) && byCode.get(b).un).map(b => byCode.get(b)); if (nb.length >= 6) add('Name a country that borders ' + inSentence(c), nb, 6); }
+  ty = 'land'; for (const [r0, l] of group(c => c.lk ? c.r : null)) if (l.length >= 5) add('Name a landlocked country in ' + r0, l);
+  add('Name a country with no land borders', UN.filter(c => !c.b.filter(b => byCode.has(b)).length));
+  ty = 'letter'; for (const [ch, l] of group(c => c.n[0])) if (l.length >= 7) add('Name a country beginning with ' + ch, l);
+  return (rarePromptsV1.cache = out);
+}
 function rarePrompts() {
   if (rarePrompts.cache) return rarePrompts.cache;
   // fame: the household names first, then how recognisable, then size
