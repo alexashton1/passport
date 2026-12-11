@@ -461,6 +461,56 @@ body{letter-spacing:-.005em}
 .opts.six .opt::after{position:absolute;top:6px;right:6px;width:12px!important;height:12px!important}
 .ozoom{top:58px;bottom:auto;right:12px}.ozoom[hidden]{display:none}
 #map{cursor:grab}#map:active{cursor:grabbing}
+/* The Lounge: bonus games beside the daily trip */
+#bLounge{position:relative}#bLounge.dot::after{content:"";position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#D9A21B;box-shadow:0 0 0 2px var(--bg)}
+.lg h2{font:700 26px/1.1 var(--serif);margin:2px 0 4px}.lg .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+.lg .back{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:var(--ink2);min-height:40px;padding:0 2px;background:none;border:0;font-size:15px}
+.lgc{display:flex;gap:14px;align-items:center;text-align:left;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px;min-height:84px;color:var(--ink);font:inherit}
+.lgc:disabled{opacity:.55;cursor:default}
+.lgc .gi{width:50px;height:50px;border-radius:14px;flex:none;display:grid;place-items:center;color:#14212D}.lgc .gi svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lgc h3{font:700 19px/1.1 var(--serif);margin:0 0 3px}.lgc p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.35}
+.lgc em{font-style:normal;margin-left:auto;font-size:12px;font-weight:700;color:var(--muted);flex:none;text-align:right;white-space:nowrap}.lgc em.ok{color:var(--hit)}
+.lgoffer{margin:14px 0 2px;padding:14px;border-radius:16px;background:#14212D;color:#F3EEE4;text-align:left}
+.lgoffer .k{font-size:12px;font-weight:700;color:#D9A21B;margin-bottom:4px}.lgoffer b{font:700 19px var(--serif);display:block}.lgoffer p{margin:2px 0 10px;font-size:13.5px;color:rgba(243,238,228,.75)}
+.lgoffer .row3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lgoffer button{background:rgba(243,238,228,.1);border:0;border-radius:12px;padding:10px;text-align:left;color:#F3EEE4;font:inherit;min-height:60px}.lgoffer button b{font-size:15px}.lgoffer button small{font-size:12px;opacity:.75}
+.blg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.blt{min-height:64px;border-radius:12px;border:0;background:var(--surface2);color:var(--ink);font:700 12.5px/1.15 var(--sans);padding:4px 3px;display:grid;place-items:center;text-align:center;transition:transform .15s,background .15s;overflow-wrap:normal;word-break:normal}.blt.l2{font-size:11px}.blt.l3{font-size:10px;letter-spacing:-.01em}
+.lg h2,.lg h3{text-transform:none;letter-spacing:normal}
+.blt.sel{background:var(--ink);color:var(--bg);transform:scale(.96)}.blt.shake{animation:lgsh .35s}
+@keyframes lgsh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.bls{grid-column:1/-1;border-radius:12px;padding:10px;text-align:center;color:#14212D;animation:lgpop .35s}.bls b{display:block;font:700 15px var(--serif)}.bls span{font-size:12.5px;font-weight:600}
+@keyframes lgpop{from{transform:scale(.9);opacity:0}}
+.lgq0{background:#E7C766}.lgq1{background:#9DBE8F}.lgq2{background:#9CBAD3}.lgq3{background:#BDA3CF}
+.mist{display:flex;align-items:center;justify-content:center;gap:6px;margin:14px 0 10px;font-size:13.5px;color:var(--ink2)}.mist i{width:11px;height:11px;border-radius:50%;background:var(--accent)}.mist i.gone{background:var(--line)}
+.lgacts{display:flex;gap:8px}.lgacts button{flex:1;height:46px;border-radius:99px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:700 14.5px var(--sans)}.lgacts .go{background:var(--ink);color:var(--bg)}.lgacts button:disabled{opacity:.35;cursor:default}
+.lgdone{text-align:center;padding:4px 2px 0}.lgdone h3{font:700 21px/1.2 var(--serif);margin:12px 0 8px}
+.lgshare{font:13px/1.45 ui-monospace,Menlo,monospace;background:var(--surface2);border-radius:12px;padding:10px 12px;white-space:pre;text-align:left;margin:0 0 10px;overflow-x:auto}
+.cgw{display:grid;gap:5px;margin:0 auto;max-width:100%}.cgr{display:grid;gap:5px}
+.ct{aspect-ratio:1;border:2px solid var(--line);border-radius:8px;display:grid;place-items:center;font:700 clamp(16px,5vw,22px) var(--sans);text-transform:uppercase}
+.ct.full{border-color:var(--ink2)}.ct.hit{background:var(--hit);border-color:var(--hit);color:#fff}.ct.near{background:#D79A2B;border-color:#D79A2B;color:#fff}.ct.miss{background:var(--muted);border-color:var(--muted);color:#fff}
+.ct.flip{animation:lgfl .45s both}@keyframes lgfl{50%{transform:rotateX(90deg)}}
+.cdist{font-size:12px;color:var(--ink2);text-align:center;min-height:16px;font-weight:600;margin-bottom:2px}
+.kbd{display:grid;gap:5px;margin-top:10px}.kbr{display:flex;gap:4px;justify-content:center}
+.kbr button{flex:1;max-width:36px;height:48px;border-radius:7px;border:0;background:var(--surface2);color:var(--ink);font:700 14px var(--sans);padding:0}
+.kbr .wide{max-width:60px;flex:1.6;font-size:12px}.kbr .k-hit{background:var(--hit);color:#fff}.kbr .k-near{background:#D79A2B;color:#fff}.kbr .k-miss{background:var(--muted);color:#fff}
+@media (prefers-color-scheme:dark){.lgq0{background:#C9A84A}.lgq1{background:#86A878}.lgq2{background:#7FA0BB}.lgq3{background:#A88DBB}}
+.lg{position:relative}.lgtoast{position:sticky;bottom:8px;margin:8px auto 0;width:max-content;max-width:90%;background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:99px;font-weight:600;font-size:14px;opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none}.lgtoast.on{opacity:1;transform:none}
+
+.archbar i{font-style:normal}.archbar .axs{display:none}@media (max-width:420px){.archbar .ax{display:none}.archbar .axs{display:inline}}
+main{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}main::-webkit-scrollbar{display:none}
+#pane .side[data-pick]{cursor:pointer;transition:transform .15s}#pane .side[data-pick]:active{transform:scale(.97)}
+.next .t{min-width:0;flex:1 1 auto}.next .btn{flex:none}
+.quick-row .btn.accent{background:var(--accent);color:#fff}
+/* ---- fit and flow: nothing clipped, nothing squashed, on any phone ---- */
+.pane{justify-content:safe center;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}.pane::-webkit-scrollbar{display:none}
+.stage:has(.next) .pane{padding-bottom:140px}
+.flagimg,.rvwrap{flex-shrink:0}
+.stage{container-type:size}
+@container (max-height:360px){.pane{gap:7px;padding-top:42px}.pane .q{font-size:21px}.flagimg{width:min(46%,190px)}.rvwrap{width:min(58%,220px)}.flagimg.sm{width:min(24%,96px);margin-bottom:0}}
+@container (max-height:290px){.pane .q{font-size:19px}.flagimg.sm{display:none}.rvwrap{width:min(46%,170px)}.flagimg{width:min(38%,150px)}}
+.quick-row{flex-wrap:wrap}.quick-row .btn{flex:1 1 auto;white-space:nowrap;text-overflow:clip}
+@media (max-width:350px){.brand .word{display:none}.bar .ib{width:34px}}
 </style>
 </head>
 <body>
@@ -474,6 +524,7 @@ body{letter-spacing:-.005em}
 </filter></defs></svg>
 <header><div class="bar">
   <div class="brand"><span class="mark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(45deg)"><path d="M12 2.3c.95 0 1.55 1.05 1.55 2.4v4.1l7.2 4.3v2l-7.2-2.2v4.5l2.1 1.6v1.6L12 19.5l-3.65 1.1V19l2.1-1.6v-4.5l-7.2 2.2v-2l7.2-4.3V4.7c0-1.35.6-2.4 1.55-2.4z" fill="currentColor" stroke="none"/></svg></span><span class="word">Passport</span><span class="proto js-proto">Prototype</span></div>
+  <button class="ib" id="bLounge" data-lgopen="hub" aria-label="The Lounge: bonus games"><svg viewBox="0 0 24 24"><path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></svg></button>
   <button class="ib" id="bLeagues" aria-label="Leagues"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20.5h7M10 17h4"/></svg></button>
   <button class="ib" id="bBook" aria-label="My passport book"><svg viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v16H6.5A1.5 1.5 0 0 0 5 20.5z"/><path d="M5 20.5A1.5 1.5 0 0 0 6.5 22H19v-3"/><circle cx="12" cy="10.5" r="3"/></svg></button>
   <button class="ib" id="bSet" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
@@ -526,6 +577,7 @@ body{letter-spacing:-.005em}
     <div><i>__check__</i><span><b>How scoring works.</b> Full points first time. Outlines give you three guesses and zoom out after each miss; the other questions give you two tries. Second tries and wrong guesses still earn something if you were close. Every day ends with a pin worth 300: the closer you land, the more you score. The pin starts the week friendly and saves the tiny countries for the weekend.</span></div>
     <div><i>__hint__</i><span><b>Stuck?</b> A hint costs a quarter of that leg’s points. It gives you something new for where you are, and gets stronger with each wrong guess.</span></div>
     <div><i>__book__</i><span><b>Fill your passport.</b> Get a country right and it’s stamped into your passport for good. In Bigger, the winner of every pair you get right is stamped. Can you collect all 195?</span></div>
+    <div><i>__spark__</i><span><b>The Lounge.</b> Tap the cup at the top for two bonus games, new every day: Borderline (sort 16 countries into four groups) and Capital Letters (guess the capital in six). They never touch your trip score or streak.</span></div>
     <div><i>__expert__</i><span><b>Too easy?</b> Expert mode in Settings makes you type the answers.</span></div>
     <div><i>__check__</i><span><b>Want more?</b> After today’s trip, try the easy and hard bonus trips just for fun, or replay the days you missed in Past trips.</span></div>
   </div>
@@ -562,6 +614,7 @@ body{letter-spacing:-.005em}
 </div></dialog>
 <dialog id="dRes"></dialog>
 <dialog id="dArch"></dialog>
+<dialog id="dLounge"></dialog>
 
 <script src="config.js"></script><script src="geo.js"></script><script src="data.js"></script><script src="flags.js"></script><script src="common.js"></script>
 <script>
@@ -996,7 +1049,7 @@ let S = P.games[dayNum()];
 function fresh() { S = {day: dayNum(), idx: 0, levels: build()}; P.games[S.day] = S; persist(); }
 for (const g of Object.values(P.games || {})) for (const L of (g && g.levels) || []) if (L.kind === 'bigger' && L.duels) L.tries.forEach((ok, j) => { if (!ok || !L.duels[j]) return; const [a, b] = L.duels[j], big = byCode.get(a).ar >= byCode.get(b).ar ? a : b; if (BOOK.some(c => c.c === big) && !P.book[big]) P.book[big] = {d: g.day, k: 'bigger'}; });
 if (!S) fresh();
-function reloadToday() { S = P.games[dayNum()]; if (!S) { S = {day: dayNum(), idx: 0, levels: build()}; P.games[S.day] = S; } lastIdx = -1; render(false); }
+function reloadToday() { if (Lounge) Lounge.dot(); S = P.games[dayNum()]; if (!S) { S = {day: dayNum(), idx: 0, levels: build()}; P.games[S.day] = S; } lastIdx = -1; render(false); }
 const frontier = () => { const i = S.levels.findIndex(l => !l.done); return i < 0 ? 4 : i; };
 const lvl = () => S.levels[S.idx], total = () => S.levels.reduce((a, l) => a + l.pts, 0), allDone = () => S.levels.every(l => l.done);
 const save = () => persist();
@@ -1304,7 +1357,7 @@ let lastIdx = -1;
 function render(animate) {
   $('no').textContent = S.day; $('date').textContent = dateOf(S.day);
   { const st = streak(); $('hstreak').hidden = st < 2 || isPast(); $('hstreak').innerHTML = ico('flame') + st; $('hstreak').title = st + '-day streak'; }
-  $('archbar').hidden = !isPast(); if (isPast()) $('archbar').innerHTML = (S.bonus ? ico('spark') : ico('cal')) + '<span><b>' + (S.bonus ? (S.bonus === 'easy' ? 'Easy' : 'Hard') + ' bonus trip' : S.archive ? 'Archive trip' : 'Looking back') + '</b> ' + (S.bonus ? 'Just for fun. Nothing here counts.' : S.archive ? 'No streaks or leaderboards, half XP. Stamps still count.' : 'Your trip from ' + esc(dateOf(S.day)) + '.') + '</span><button class="btn ghost" data-today>Today' + ico('arrow') + '</button>'; if (!$('total').dataset.anim) $('total').textContent = total();
+  $('archbar').hidden = !isPast(); if (isPast()) $('archbar').innerHTML = (S.bonus ? ico('spark') : ico('cal')) + '<span><b>' + (S.bonus ? (S.bonus === 'easy' ? 'Easy' : 'Hard') + ' bonus trip' : S.archive ? 'Archive trip' : 'Looking back') + '</b> <i class="ax">' + (S.bonus ? 'Just for fun. Nothing here counts.' : S.archive ? 'No streaks or leaderboards, half XP. Stamps still count.' : 'Your trip from ' + esc(dateOf(S.day)) + '.') + '</i><i class="axs">' + (S.bonus ? 'Just for fun.' : S.archive ? 'Half XP, no streak.' : esc(dateOf(S.day))) + '</i></span><button class="btn ghost" data-today>Today' + ico('arrow') + '</button>'; if (!$('total').dataset.anim) $('total').textContent = total();
   { const parked = allDone(), fr = frontier(), prog = parked ? 1 : (fr + (S.levels[fr].done ? .5 : -.5)) / 4;
     $('steps').innerHTML = '<span class="trail" aria-hidden="true"></span><span class="jet' + (parked ? ' parked' : '') + '" aria-hidden="true">' + ico('plane') + '</span>' + S.levels.map((l, i) => { const now = !l.done && i === S.idx;
       return '<li class="fs' + (l.done ? ' done s-' + clsFor(l.pts, l.max) + (i === S.idx ? ' viewing' : '') : now ? ' now' : '') + '"' + (l.done ? ' data-rv="' + i + '" role="button" tabindex="0"' : '') + ' aria-label="' + GAMES[l.kind].name + ', ' + (l.done ? l.pts + ' of ' + l.max + '. Review this leg' : l.max + ' points') + '"><span class="fsn">' + (l.done ? l.pts : ico(l.kind)) + '</span><span class="fsl">' + GAMES[l.kind].short + '<small>' + (l.done ? '/' + l.max : l.max) + '</small></span></li>'; }).join('');
@@ -1514,7 +1567,7 @@ const VIEWS = {
   bigger(L) {
     const i = L.cur, [a, b] = L.duels[i], A = byCode.get(a), B = byCode.get(b), answered = L.tries.length > i, big = A.ar >= B.ar ? a : b, mx = Math.max(A.ar, B.ar);
     const shp = S.day >= V4_FROM ? shapes(a, b) : null;
-    const side = c => '<div class="side">' + (shp ? shp[c.c] : flag(c.c)) + '<b>' + (shp ? flag(c.c) + ' ' : '') + esc(c.n) + '</b><div class="bar"><i style="width:' + (answered ? Math.round(c.ar / mx * 100) : 0) + '%"></i></div><div class="area">' + (answered ? Math.round(c.ar).toLocaleString() + ' km²' : '') + '</div>' + (answered && L.tries[i] && (L.stamps || []).includes(c.c) ? '<span class="nst">New stamp</span>' : '') + '</div>';
+    const side = c => '<div class="side"' + (answered ? '' : ' data-pick="' + c.c + '"') + '>' + (shp ? shp[c.c] : flag(c.c)) + '<b>' + (shp ? flag(c.c) + ' ' : '') + esc(c.n) + '</b><div class="bar"><i style="width:' + (answered ? Math.round(c.ar / mx * 100) : 0) + '%"></i></div><div class="area">' + (answered ? Math.round(c.ar).toLocaleString() + ' km²' : '') + '</div>' + (answered && L.tries[i] && (L.stamps || []).includes(c.c) ? '<span class="nst">New stamp</span>' : '') + '</div>';
     const right = L.tries.filter(Boolean).length, tally = L.tries.length ? '<div class="rtally"><b>' + right + '</b> of ' + L.tries.length + ' right so far</div>' : '<div class="rtally">Five pairs. Get them right to fill your passport</div>';
     pane('<div class="k">Which is bigger by area?</div>' + tally + '<div class="rounds">' + L.duels.map((_, j) => '<i class="' + (j < L.tries.length ? (L.tries[j] ? 'ok' : 'no') : j === i ? 'now' : '') + '"></i>').join('') + '</div><div class="duel">' + side(A) + side(B) + '</div>');
     if (shp && answered) requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll('#pane .shp').forEach(e => { e.style.transform = 'scale(' + e.dataset.s + ')'; e.classList.add('true'); })));
@@ -2017,7 +2070,7 @@ async function showResults() {
     '<div class="share-wrap' + (animate ? ' hide' : '') + '" id="resShare"><div class="row share-row">' + (canShare()
       ? '<button class="btn accent share-main" id="rsShare">' + ico('share') + '<span>Share your score</span></button><button class="btn ghost share-copy" id="rsCopy" aria-label="Copy your score">' + ico('copy') + '<span>Copy</span></button>'
       : '<button class="btn accent share-main" id="rsCopy">' + ico('share') + '<span>Share your score</span></button>') +
-    '</div><p class="share-note" id="shareNote">Your score for each leg, no spoilers</p>' + bonusOffer() + '<div class="quick-row js-quick"></div><div class="js-install"></div><div class="cd cd-top">' + ico('plane') + ' Next trip in <b class="js-cd">--:--:--</b></div>' + (isPast() ? '' : '<div class="cd tease">Tomorrow’s pin: <b>' + ['', 'a well-known country', 'a trickier one', 'a tough one', 'a tiny country'][[4, 1, 1, 2, 2, 3, 4][new Date(GK.EPOCH + S.day * 864e5).getUTCDay()]] + '</b></div>') + '<button class="btn ghost past-btn" data-past>' + ico('cal') + 'Play past trips</button></div>' +
+    '</div><p class="share-note" id="shareNote">Your score for each leg, no spoilers</p>' + (Lounge ? Lounge.offer() : '') + bonusOffer() + '<div class="quick-row js-quick"></div><div class="js-install"></div><div class="cd cd-top">' + ico('plane') + ' Next trip in <b class="js-cd">--:--:--</b></div>' + (isPast() ? '' : '<div class="cd tease">Tomorrow’s pin: <b>' + ['', 'a well-known country', 'a trickier one', 'a tough one', 'a tiny country'][[4, 1, 1, 2, 2, 3, 4][new Date(GK.EPOCH + S.day * 864e5).getUTCDay()]] + '</b></div>') + '<button class="btn ghost past-btn" data-past>' + ico('cal') + 'Play past trips</button></div>' +
     '<pre class="sharebox" hidden>' + esc(shareLines.join('\n') + '\n' + shareUrl()) + '</pre>' +
     (isPast() ? '' : streakCard(st, msBonus)) +
     (S.bonus ? '' : '<div class="rank" id="resRank"><div class="rk-top"><span class="rk-icon" id="rkIcon">' + (animate ? rB.svg : rA.svg) + '</span><div><small>Traveller rank</small><b id="rkName">' + (animate ? rB.name : rA.name) + '</b></div><span class="rk-xp">+' + gained.toLocaleString() + ' XP</span></div>' +
@@ -2094,6 +2147,156 @@ function newDayCheck() {
 setInterval(newDayCheck, 20000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) newDayCheck(); });
 addEventListener('pageshow', newDayCheck); addEventListener('focus', newDayCheck);
+/* ===== The Lounge: bonus games beside the daily trip. Free, and they never touch the trip score, streak or passport book ===== */
+var Lounge = (() => {
+  const SVG = {
+    bl: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>',
+    cl: '<svg viewBox="0 0 24 24"><path d="M12 2l2.4 4.8 5.3.8-3.8 3.7.9 5.3L12 14.1 7.2 16.6l.9-5.3L4.3 7.6l5.3-.8z"/><path d="M5 21h14"/></svg>',
+    gr: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>'};
+  const BG = {bl: '#E7C766', cl: '#9DBE8F', gr: '#9CBAD3'};
+  const day = () => dayNum(), key = () => String(day());
+  const st = () => { P.lounge = P.lounge || {}; const k = key(); if (!P.lounge[k]) { P.lounge[k] = {}; const ks = Object.keys(P.lounge).map(Number).sort((a, b) => a - b); while (ks.length > 120) delete P.lounge[ks.shift()]; } return P.lounge[k]; };
+  const save = () => { persist(); dot(); };
+  let view = 'hub', toastT = 0;
+
+  /* ---------- Borderline: four hidden groups of four countries, built each day from the same facts Rare find uses ---------- */
+  const TITLES = [[/^the equator passes through$/, 'On the equator'], [/^the (Tropic of \w+|Prime Meridian|Arctic Circle) passes through$/, m => 'On the ' + m[1]], [/^the (\w+) flows through or along$/, m => 'On the ' + m[1]],
+    [/^the Andes run through$/, 'In the Andes'], [/^with part of the (.+)$/, m => 'In the ' + m[1].replace(' rainforest', '')], [/^with (a|an) (.+) coast$/, m => m[2] + ' coast'], [/^in the Americas with a Pacific coast$/, 'Americas, Pacific coast'],
+    [/^African country with an Atlantic coast$/, 'Africa, Atlantic coast'], [/^that has hosted the (.+)$/, m => 'Hosted the ' + m[1]], [/^where (\w+) is an official language$/, m => m[1] + ' is official'], [/^that uses the (.+)$/, m => 'Uses the ' + m[1]],
+    [/^that was part of (.+)$/, m => 'Part of ' + m[1]], [/^with a crescent moon on its flag$/, 'Crescent moon on the flag'], [/^the European Union$/, 'In the EU'], [/^(ASEAN|the Arab League)$/, m => 'In ' + m[1]],
+    [/^in the G20$/, 'In the G20'], [/^that borders (.+)$/, m => 'Borders ' + m[1]], [/^landlocked country in (.+)$/, m => 'Landlocked, in ' + m[1]], [/^landlocked country$/, 'Landlocked'],
+    [/^with no land borders$/, 'No land borders'], [/^in (.+) with no land borders$/, m => 'In ' + m[1] + ', no land borders'], [/^in (.+) beginning with (\w)$/, m => 'In ' + m[1] + ', starts with ' + m[2]], [/^beginning with (\w)$/, m => 'Starts with ' + m[1]],
+    [/^ending in the letter (\w)$/, m => 'Ends in ' + m[1]], [/^whose capital begins with (\w)$/, m => 'Capital starts with ' + m[1]], [/^with a one word, (\w+) letter name$/, m => 'One word, ' + m[1] + ' letters'], [/^with an? (\w) in its name$/, m => m[1] + ' in the name'],
+    [/^with a double letter.*$/, 'A double letter'], [/^that starts and ends with the same letter$/, 'Starts and ends with the same letter'], [/^whose capital starts with the same letter as the country$/, 'Capital shares its first letter'],
+    [/^whose capital has more than one word.*$/, 'Capital is two words or more'], [/^with more than one word in its name$/, 'Two words or more'], [/^with “land” in its name$/, '“Land” in the name'], [/^ending in “stan”$/, 'Ends in “stan”'],
+    [/^(bigger|smaller) than (.+)$/, m => m[1][0].toUpperCase() + m[1].slice(1) + ' than ' + m[2]], [/^in (.+) with a coastline$/, m => 'In ' + m[1] + ', with a coast'], [/^in (.+)$/, m => 'In ' + m[1]]];
+  const title = t => { const s = t.replace(/^Name (a member of |an? (country )?)/, '').replace(/<[^>]+>/g, ''); for (const [re, f] of TITLES) { const m = re.exec(s); if (m) return typeof f === 'string' ? f : f(m); } return s[0].toUpperCase() + s.slice(1); };
+  const fame = c => (c.t || 3) * 1000 + (c.rank || 999);
+  function solutions(tiles, sets) {   // how many ways the 16 tiles split into the four groups
+    let n = 0; const cnt = [0, 0, 0, 0];
+    (function go(i) { if (n > 1) return; if (i === tiles.length) { n++; return; } for (let g = 0; g < 4; g++) if (cnt[g] < 4 && sets[g].has(tiles[i])) { cnt[g]++; go(i + 1); cnt[g]--; } })(0);
+    return n; }
+  function puzzle(d) {
+    if (puzzle.c && puzzle.c[d]) return puzzle.c[d];
+    const r = GK.rng(GK.hash('borderline:' + d)), P0 = rarePrompts().filter(p => p.ok.length >= 4 && p.ok.length <= 60 && p.ty !== 'coast' && !/Name a country (in (Africa|Asia|Europe|the Americas)|ending in the letter [AN]|with more than one word in its name)$/.test(p.t));
+    for (let a = 0; a < 600; a++) {
+      const want = a < 400 ? 2 : 1, used = new Set(), groups = [];
+      for (const p of shuffle(r, P0)) { if (groups.length === 4) break; if (groups.some(g => g.p.ty === p.ty)) continue;
+        const pool = shuffle(r, p.ok.slice(0, Math.max(6, Math.ceil(p.ok.length * .7))).filter(c => !used.has(c))); if (pool.length < 4) continue;
+        const m = pool.slice(0, 4); m.forEach(c => used.add(c)); groups.push({p, m}); }
+      if (groups.length < 4) continue;
+      const tiles = groups.flatMap(g => g.m), sets = groups.map(g => new Set(g.p.ok)), decoys = tiles.filter(c => sets.filter(s => s.has(c)).length > 1).length;
+      if (decoys < want || decoys > 5 || solutions(tiles, sets) !== 1) continue;
+      const diff = g => g.m.reduce((s, c) => s + fame(byCode.get(c)), 0) / 4 + ({letter: 600, name: 800, capital: 700, size: 900, world: 300}[g.p.ty] || 0);
+      const out = groups.sort((x, y) => diff(x) - diff(y)).map(g => ({t: title(g.p.t), m: g.m}));
+      return ((puzzle.c = puzzle.c || {})[d] = {groups: out, order: shuffle(r, tiles)});
+    }
+    return null;
+  }
+  function blState() { const s = st(); return s.bl || (s.bl = {solved: [], miss: 0, hist: [], tried: [], order: null}); }
+  const longest = n => Math.max(...n.split(/[ -]/).map(w => w.length));
+  const blOver = b => b.solved.length === 4 || b.miss >= 4;
+  let sel = new Set();
+  function renderBL(box, shakeSel) {
+    const Z = puzzle(day()), b = blState(); if (!Z) { box.innerHTML = '<p class="sub">Borderline is having a day off. Back tomorrow.</p>'; return; }
+    if (!b.order) b.order = Z.order.slice();
+    const left = b.order.filter(c => !b.solved.some(g => Z.groups[g].m.includes(c))), over = blOver(b);
+    box.innerHTML = '<button class="back" data-lg="hub">‹ The Lounge</button><h2>Borderline</h2><p class="sub">Find four groups of four countries.</p><div class="blg">' +
+      b.solved.map(g => '<div class="bls lgq' + g + '"><b>' + esc(Z.groups[g].t) + '</b><span>' + Z.groups[g].m.map(c => esc(byCode.get(c).n)).join(', ') + '</span></div>').join('') +
+      (over ? '' : left.map(c => '<button class="blt' + (longest(byCode.get(c).n) >= 12 ? ' l3' : longest(byCode.get(c).n) >= 9 ? ' l2' : '') + (sel.has(c) ? ' sel' + (shakeSel ? ' shake' : '') : '') + '" data-bl="' + c + '">' + esc(byCode.get(c).n) + '</button>').join('')) + '</div>' +
+      (over ? doneBox(b.solved.length === 4 && b.miss < 4 ? (b.miss ? 'Solved, with ' + b.miss + ' mistake' + (b.miss > 1 ? 's' : '') : 'Perfect. Not one mistake') : 'Grounded. Next flight at midnight', shareBL(b))
+        : '<div class="mist">Mistakes left ' + [0, 1, 2, 3].map(i => '<i class="' + (i < 4 - b.miss ? '' : 'gone') + '"></i>').join('') + '</div><div class="lgacts"><button data-blact="shuffle">Shuffle</button><button data-blact="clear"' + (sel.size ? '' : ' disabled') + '>Deselect</button><button class="go" data-blact="go"' + (sel.size === 4 ? '' : ' disabled') + '>Submit</button></div>');
+  }
+  const shareBL = b => 'Passport Borderline No. ' + day() + '\n' + b.hist.join('\n') + '\n' + shareUrl();
+  function blAct(a, box) {
+    const Z = puzzle(day()), b = blState();
+    if (a === 'shuffle') { const r = Math.random; b.order = shuffle(r, b.order); save(); return renderBL(box); }
+    if (a === 'clear') { sel.clear(); return renderBL(box); }
+    const keyS = [...sel].sort().join('|'); if (b.tried.includes(keyS)) { toastL('Already guessed'); return; }
+    b.tried.push(keyS); const gs = [...sel].map(c => Z.groups.findIndex(g => g.m.includes(c)));
+    b.hist.push(gs.map(g => ['🟨', '🟩', '🟦', '🟪'][g]).join(''));
+    if (gs.every(g => g === gs[0])) { b.solved.push(gs[0]); sel.clear(); FX.sfx.right(); if (b.solved.length === 4) b.done = true; save(); return renderBL(box); }
+    b.miss++; FX.sfx.wrong(); const most = Math.max(...[0, 1, 2, 3].map(g => gs.filter(x => x === g).length));
+    if (b.miss >= 4) { for (let g = 0; g < 4; g++) if (!b.solved.includes(g)) b.solved.push(g); b.done = true; b.lost = true; sel.clear(); save(); return renderBL(box); }
+    save(); renderBL(box, true); toastL(most === 3 ? 'One away…' : 'Not quite');
+  }
+
+  /* ---------- Capital Letters: guess the capital; every guess also says how far away and which way ---------- */
+  const norm = s => s.normalize('NFD').replace(/[^A-Za-z]/g, '').toUpperCase();
+  const CAPS = (() => { const m = new Map(); for (const c of UN) if (c.cap && c.c !== 'XKX' && /^[\p{L}]+$/u.test(c.cap)) { const w = norm(c.cap); if (w.length >= 4 && w.length <= 8 && !m.has(w)) m.set(w, c); } m.set('KIEV', byCode.get('UKR')); return m; })();
+  const ANSWERS = (() => shuffle(GK.rng(GK.hash('capital-letters')), [...CAPS.entries()].filter(([w, c]) => (c.t || 3) <= 2 && w !== 'KIEV').map(([w]) => w)))();
+  const CL_FROM = 23, answer = d => ANSWERS[((d - CL_FROM) % ANSWERS.length + ANSWERS.length) % ANSWERS.length];
+  function clState() { const s = st(); return s.cl || (s.cl = {g: [], cur: ''}); }
+  const marks = (w, A) => { const res = Array(A.length).fill('miss'), left = [...A]; [...w].forEach((ch, i) => { if (ch === A[i]) { res[i] = 'hit'; left[i] = null; } }); [...w].forEach((ch, i) => { if (res[i] !== 'hit') { const j = left.indexOf(ch); if (j >= 0) { res[i] = 'near'; left[j] = null; } } }); return res; };
+  const clOver = c => c.g.includes(answer(day())) || c.g.length >= 6;
+  function renderCL(box, flip = -1) {
+    const A = answer(day()), T = CAPS.get(A), c = clState(), n = A.length, over = clOver(c), won = c.g.includes(A);
+    const keys = {}; c.g.forEach(w => marks(w, A).forEach((m, i) => { const r = {hit: 3, near: 2, miss: 1}; if (!keys[w[i]] || r[m] > r[keys[w[i]]]) keys[w[i]] = m; }));
+    const tw = Math.min(56, Math.floor(300 / n));
+    box.innerHTML = '<button class="back" data-lg="hub">‹ The Lounge</button><h2>Capital Letters</h2><p class="sub">Today’s capital has ' + n + ' letters. Six guesses.</p><div class="cgw" style="width:' + (tw * n + 5 * (n - 1)) + 'px">' +
+      [0, 1, 2, 3, 4, 5].map(i => { const w = c.g[i] || (i === c.g.length && !over ? c.cur : ''), m = c.g[i] ? marks(w, A) : null, G = c.g[i] && CAPS.get(w);
+        return '<div class="cgr" style="grid-template-columns:repeat(' + n + ',minmax(0,1fr))">' + [...Array(n)].map((_, j) => '<div class="ct' + (w[j] ? ' full' : '') + (m ? ' ' + m[j] + (i === flip ? ' flip' : '') : '') + '"' + (i === flip ? ' style="animation-delay:' + j * 80 + 'ms"' : '') + '>' + (w[j] || '') + '</div>').join('') + '</div>' +
+          '<div class="cdist">' + (G ? (w === A ? 'You’re there: ' + esc(T.n) : esc(G.n) + ' · ' + fmtKm(distKm(G.ll, T.ll)) + ' ' + arrow(GK.bearing(G.ll, T.ll))) : '') + '</div>'; }).join('') + '</div>' +
+      (over ? doneBox(won ? 'Landed in ' + c.g.length + '. It was ' + esc(T.cap) + ', ' + esc(T.n) : 'It was ' + esc(T.cap) + ', capital of ' + esc(T.n), shareCL(c, A))
+        : '<div class="kbd">' + ['QWERTYUIOP', 'ASDFGHJKL', '+ZXCVBNM-'].map(r => '<div class="kbr">' + [...r].map(k => k === '+' ? '<button class="wide" data-k="ENTER">Enter</button>' : k === '-' ? '<button class="wide" data-k="DEL" aria-label="Delete">⌫</button>' : '<button data-k="' + k + '" class="' + (keys[k] ? 'k-' + keys[k] : '') + '">' + k + '</button>').join('') + '</div>').join('') + '</div>');
+  }
+  const shareCL = (c, A) => 'Passport Capital Letters No. ' + day() + ' ' + (c.g.includes(A) ? c.g.length : 'X') + '/6\n' + c.g.map(w => marks(w, A).map(m => ({hit: '🟩', near: '🟨', miss: '⬜'})[m]).join('')).join('\n') + '\n' + shareUrl();
+  function clKey(k, box) {
+    const A = answer(day()), c = clState(); if (clOver(c)) return;
+    if (k === 'DEL') c.cur = c.cur.slice(0, -1);
+    else if (k === 'ENTER') { if (c.cur.length < A.length) { toastL(A.length + ' letters, please'); return; } if (!CAPS.has(c.cur)) { toastL('Not a capital we know'); return; }
+      if (c.g.includes(c.cur)) { toastL('Already guessed'); return; } c.g.push(c.cur); c.cur = ''; if (clOver(c)) { c.done = true; c.g.includes(A) ? FX.sfx.right() : FX.sfx.wrong(); } save(); return renderCL(box, c.g.length - 1); }
+    else if (c.cur.length < A.length) c.cur += k;
+    renderCL(box);
+  }
+
+  /* ---------- the room itself ---------- */
+  const doneBox = (h, share) => '<div class="lgdone"><h3>' + h + '</h3><pre class="lgshare">' + esc(share) + '</pre><div class="lgacts"><button class="go" data-lgshare>' + (canShare() ? 'Share' : 'Copy result') + '</button><button data-lg="hub">The Lounge</button></div></div>';
+  const blStatus = () => { const b = (st().bl) || null; return !b || (!b.hist.length) ? '' : b.done ? (b.lost ? 'Done' : 'Solved') : b.solved.length + ' of 4'; };
+  const clStatus = () => { const c = st().cl; return !c || !c.g.length ? '' : clOver(c) ? (c.g.includes(answer(day())) ? 'Solved' : 'Done') : (6 - c.g.length) + ' left'; };
+  const streakOf = g => { let n = 0; for (let d = day(); ; d--) { const s = P.lounge && P.lounge[d], x = s && s[g]; if (x && x.done && !x.lost && (g !== 'cl' || x.g.includes(answer(d)))) n++; else if (d === day()) continue; else break; if (n > 999) break; } return n; };
+  function renderHub(box) {
+    const card = (k, n, d, t, s) => '<button class="lgc" data-lg="' + k + '"><div class="gi" style="background:' + BG[k] + '">' + SVG[k] + '</div><div><h3>' + n + '</h3><p>' + d + '</p></div><em class="' + (s === 'Solved' ? 'ok' : '') + '">' + (s || t) + (streakOf(k) > 1 ? '<br>🔥 ' + streakOf(k) : '') + '</em></button>';
+    box.innerHTML = '<h2>The Lounge</h2><p class="sub">Bonus games for between flights. New at midnight with the trip, and they never touch your trip score or streak.</p>' +
+      card('bl', 'Borderline', 'Sort 16 countries into four hidden groups. Four mistakes allowed.', '5 min', blStatus()) +
+      card('cl', 'Capital Letters', 'Guess the capital in six. Each guess says how far away you are, and which way.', '2 min', clStatus()) +
+      '<button class="lgc" disabled><div class="gi" style="background:' + BG.gr + '">' + SVG.gr + '</div><div><h3>Grid Ref</h3><p>A mini crossword with geography clues.</p></div><em>Coming soon</em></button>';
+  }
+  function render() {
+    const box = $('lgBody'); if (!box) return;
+    if (view === 'bl') renderBL(box); else if (view === 'cl') renderCL(box); else renderHub(box);
+  }
+  function toastL(t) { const el = $('lgToast'); if (!el) return; el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 1500); }
+  function open(v = 'hub') {
+    view = v; sel.clear();
+    $('dLounge').innerHTML = '<div class="sheet lg" tabindex="-1" autofocus><button class="ib x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="lgBody"></div><div class="lgtoast" id="lgToast"></div></div>';
+    openDlg($('dLounge')); render();
+  }
+  document.addEventListener('click', async e => {
+    const t = e.target.closest('[data-lg],[data-bl],[data-blact],[data-k],[data-lgshare],[data-lgopen]'); if (!t) return;
+    if (t.dataset.lgopen != null) return open(t.dataset.lgopen || 'hub');
+    if (!t.closest('#dLounge')) return;
+    const box = $('lgBody');
+    if (t.dataset.lg) { view = t.dataset.lg; sel.clear(); render(); box.parentNode.scrollTop = 0; return; }
+    if (t.dataset.bl) { const c = t.dataset.bl; sel.has(c) ? sel.delete(c) : sel.size < 4 && sel.add(c); return renderBL(box); }
+    if (t.dataset.blact) return blAct(t.dataset.blact, box);
+    if (t.dataset.k) return clKey(t.dataset.k, box);
+    if (t.dataset.lgshare != null) { const txt = $('dLounge').querySelector('.lgshare').textContent;
+      if (canShare()) { try { await navigator.share({text: txt}); } catch (err) {} } else { const ok = await GK.copy(txt, true); toastL(ok ? 'Copied' : 'Press and hold the result to copy it'); } }
+  });
+  document.addEventListener('keydown', e => { if (!$('dLounge').open || view !== 'cl' || e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key === 'Backspace' ? 'DEL' : e.key === 'Enter' ? 'ENTER' : /^[a-z]$/i.test(e.key) ? e.key.toUpperCase() : null; if (k) { e.preventDefault(); clKey(k, $('lgBody')); } });
+  function dot() { const b = $('bLounge'); if (!b) return; const s = (P.lounge || {})[key()] || {}; b.classList.toggle('dot', !(s.bl && s.bl.done) || !(s.cl && clOver(s.cl))); }
+  function offer() {
+    if (!S || S.day !== dayNum() || S.archive || S.bonus) return '';
+    return '<div class="lgoffer"><div class="k">WHILE YOU’RE HERE</div><b>The Lounge</b><p>Two quick bonus games, new every day.</p><div class="row3">' +
+      '<button data-lgopen="bl"><b>Borderline</b><br><small>' + (blStatus() || 'Sort into four groups') + '</small></button><button data-lgopen="cl"><b>Capital Letters</b><br><small>' + (clStatus() || 'Guess the capital') + '</small></button></div></div>';
+  }
+  return {open, dot, offer, puzzle, answer, title, CAPS};
+})();
+
+Lounge.dot();
+// in Bigger the shapes themselves are buttons too
+document.addEventListener('click', e => { const sd = e.target.closest('#pane .side[data-pick]'); if (!sd) return; const b = document.querySelector('#opts .opt[data-c="' + sd.dataset.pick + '"]'); if (b && !b.disabled) b.click(); });
 // pins that were scored against the old outlines (Northern Cyprus left out of Cyprus, Hong Kong out of China and so on) get the score they earned
 { let fixed = false;
   for (const g of Object.values(P.games || {})) { if (!g || !g.levels || g.day < PIN_V3_FROM) continue;
@@ -2101,7 +2304,7 @@ addEventListener('pageshow', newDayCheck); addEventListener('focus', newDayCheck
       const q = pinGap(L.code, L.pin); L.pinFix = 1; if (q.km >= L.km - .5) continue;
       L.km = q.km; L.at = q.at; L.pts = Math.max(L.pts, Math.round(L.max * pinFactor(q.km, L.code, g.day) * (L.hint ? 1 - HINT_COST : 1))); fixed = true; } }
   if (fixed) { persist(); if (S) { lastIdx = -1; render(false); } } }
-window.__proto = {pinGap, newDayCheck, rarePrompts, capMatch, pinFactor, pinScale, BIGGER_PAY, P, build, buildDay, setS: s => { S = s; render(true); }, rankOf, xpTotal, streak, S: () => S, render, pinAt: (lon, lat) => Pin.placeLL(lon, lat), pin: () => Pin.state(), book};
+window.__proto = {pinGap, Lounge, newDayCheck, rarePrompts, capMatch, pinFactor, pinScale, BIGGER_PAY, P, build, buildDay, setS: s => { S = s; render(true); }, rankOf, xpTotal, streak, S: () => S, render, pinAt: (lon, lat) => Pin.placeLL(lon, lat), pin: () => Pin.state(), book};
 })();
 </script>
 <!-- Cloudflare Web Analytics: cookie-free visit counts --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6981753c62914dfb8b42e788bb20b73f"}'></script>
