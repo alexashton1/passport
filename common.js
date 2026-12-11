@@ -143,7 +143,8 @@ window.GK = (() => {
     // once the map has zoomed out (after a wrong guess, or when reviewing) players can spin and zoom it themselves
     let baseRot = [0, 0], user = {rot: null, k: 1};
     const live = () => st.others > 0;
-    const st = {code: null, zoom: 0, others: 0, labels: [], tint: {}, reveal: false};
+    const st = {code: null, zoom: 0, others: 0, labels: [], tint: {}, reveal: false, hide: false, focus: null};   // hide: keep the answer secret (Homing in); focus: centre on another country
+    const F = () => st.focus || st.code;
     function levels(code) {
       const cl = cluster(code); baseRot = [-cl.center[0], -cl.center[1]]; proj.rotate(baseRot);
       const pad = Math.min(W, H) * 0.13; proj.fitExtent([[pad, pad], [W - pad, H - pad]], cl.geom);
@@ -159,11 +160,11 @@ window.GK = (() => {
         ctx.globalAlpha = view.others;
         ctx.beginPath(); path({type: 'Sphere'}); ctx.fillStyle = colors.ocean; ctx.fill();
         ctx.beginPath(); path(grat); ctx.strokeStyle = colors.grat; ctx.lineWidth = .6; ctx.stroke();
-        ctx.beginPath(); for (const f of feats) if (f !== cl.f) path(f); ctx.fillStyle = colors.land; ctx.fill(); ctx.strokeStyle = colors.landEdge; ctx.lineWidth = .8; ctx.stroke();
+        ctx.beginPath(); for (const f of feats) if (f !== cl.f || (st.hide && !st.reveal)) path(f); ctx.fillStyle = colors.land; ctx.fill(); ctx.strokeStyle = colors.landEdge; ctx.lineWidth = .8; ctx.stroke();
         for (const [code, col] of Object.entries(st.tint)) { const c = cluster(code); if (!c || code === st.code) continue; ctx.beginPath(); path(c.f); ctx.fillStyle = colors[col] || col; ctx.fill(); }
         ctx.globalAlpha = 1;
       }
-      ctx.beginPath(); path(view.others > .5 ? cl.f : cl.geom); ctx.fillStyle = st.reveal ? colors.hit : colors.target; ctx.fill();   // close-up: main landmass only
+      if (!st.hide || st.reveal) { ctx.beginPath(); path(view.others > .5 ? cl.f : cl.geom); ctx.fillStyle = st.reveal ? colors.hit : colors.target; ctx.fill(); }   // close-up: main landmass only
       // labels
       const centerLL = proj.invert([W / 2, H / 2]); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; const placed = [];
       const labs = [...st.labels.map(c => [c, false]), ...(st.reveal ? [[st.code, true]] : [])];
@@ -180,19 +181,19 @@ window.GK = (() => {
     }
     function set(next, animate = true) {
       Object.assign(st, next); user = {rot: null, k: 1}; ctrls.hidden = !live(); if (!W) return;
-      const sc = levels(st.code)(st.zoom), target = {scale: sc, others: st.others};
+      const sc = levels(F())(st.zoom), target = {scale: sc, others: st.others};
       if (!animate || matchMedia('(prefers-reduced-motion: reduce)').matches) { Object.assign(view, target); draw(); return; }
       cancelAnimationFrame(raf); const from = {...view}, t0 = performance.now(), ms = 850, ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
       const step = now => { const t = Math.min(1, (now - t0) / ms), e = ease(t); view.scale = Math.exp(Math.log(from.scale) + (Math.log(target.scale) - Math.log(from.scale)) * e); view.others = from.others + (target.others - from.others) * e; draw(); if (t < 1) raf = requestAnimationFrame(step); };
       raf = requestAnimationFrame(step);
     }
-    function resize() { const r = canvas.getBoundingClientRect(); DPR = Math.min(devicePixelRatio || 1, 2.5); W = r.width; H = r.height; canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR); if (st.code) { view.scale = levels(st.code)(st.zoom); view.others = st.others; draw(); } }
+    function resize() { const r = canvas.getBoundingClientRect(); DPR = Math.min(devicePixelRatio || 1, 2.5); W = r.width; H = r.height; canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR); if (st.code) { view.scale = levels(F())(st.zoom); view.others = st.others; draw(); } }
     new ResizeObserver(resize).observe(canvas);
     // drag to spin, pinch or scroll to zoom, plus the same zoom buttons as the pin game
     const ctrls = document.createElement('div'); ctrls.className = 'zoom ozoom'; ctrls.hidden = true;
     ctrls.innerHTML = '<button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="home" aria-label="Back to the start" style="font-size:14px">⤢</button>';
     canvas.parentElement.appendChild(ctrls);
-    const kRange = k => { const whole = (Math.min(W, H) / 2 - 14) * .85, close = levels(st.code)(0) * 2.5; return Math.max(whole / view.scale, Math.min(close / view.scale, k)); };
+    const kRange = k => { const whole = (Math.min(W, H) / 2 - 14) * .85, close = st.hide ? (Math.min(W, H) / 2) * 16 : levels(F())(0) * 2.5; return Math.max(whole / view.scale, Math.min(close / view.scale, k)); };
     const zoomBy = (f, ease) => { if (!live()) return; const to = kRange(user.k * f);
       if (!ease || matchMedia('(prefers-reduced-motion: reduce)').matches) { user.k = to; draw(); return; }
       const from = user.k, t0 = performance.now(); cancelAnimationFrame(raf); const step = now => { const t = Math.min(1, (now - t0) / 260); user.k = from * Math.pow(to / from, 1 - Math.pow(1 - t, 3)); draw(); if (t < 1) raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); };

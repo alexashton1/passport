@@ -69,6 +69,8 @@
 .sugg{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--accent);text-decoration:underline;cursor:pointer}
 .cd.tease{margin-top:6px}.cd.tease b{display:inline;font:700 13px var(--sans);color:var(--ink)}
 .nst{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:700;color:var(--accent);animation:pop .35s ease}
+.chips.hs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;padding-bottom:2px}.chips.hs::-webkit-scrollbar{display:none}.chips.hs .chip{flex:none}
+.chip.c-start{background:color-mix(in srgb,var(--accent) 14%,transparent)}.chip small{color:var(--muted);font-weight:500}
 .gtries{display:flex;align-items:center;gap:8px;margin:0 2px 8px;font-size:13px;font-weight:600;color:var(--muted)}.gtries b{color:var(--ink)}.gtries i{width:10px;height:10px;border-radius:50%;background:var(--surface2)}.gtries i.used{background:var(--far)}.gtries i.now{outline:2px solid var(--ink);outline-offset:1px}
 .stamp{position:absolute;right:16px;bottom:96px;transform:rotate(-12deg);border:3px solid var(--accent);color:var(--accent);border-radius:10px;padding:4px 10px;font:800 13px var(--sans);letter-spacing:.12em;text-transform:uppercase;opacity:.9;animation:stamp .35s cubic-bezier(.2,1.6,.4,1);z-index:3;pointer-events:none}
 @keyframes stamp{0%{transform:rotate(-12deg) scale(2.2);opacity:0}100%{transform:rotate(-12deg) scale(1);opacity:.9}}
@@ -573,7 +575,7 @@ main{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}main::-web
   <p>Every day is a trip in five legs, each a different geography challenge. Each leg is harder than the last and worth more: <b>100, 150, 200, 250, 300</b>. Up to <b>1,000</b> points a day.</p>
   <div class="how">
     <div><i>__explorer__</i><span><b>Climb the ranks.</b> Every point is XP. Start as a Tourist, finish as a Legend.</span></div>
-    <div><i>__outline__</i><span><b>Lots of kinds of challenge.</b> Outlines, flags that start blurred, capitals, borders, neighbours, bigger or smaller, putting countries in order, Rare find (where the less obvious answer scores more) and dropping a pin on the globe.</span></div>
+    <div><i>__outline__</i><span><b>Lots of kinds of challenge.</b> Outlines, flags that start blurred, capitals, borders, neighbours, bigger or smaller, putting countries in order, Rare find (where the less obvious answer scores more), Homing in (find a country from how far away and which way each guess is) and dropping a pin on the globe.</span></div>
     <div><i>__check__</i><span><b>How scoring works.</b> Full points first time. Outlines give you three guesses and zoom out after each miss; the other questions give you two tries. Second tries and wrong guesses still earn something if you were close. Every day ends with a pin worth 300: the closer you land, the more you score. The pin starts the week friendly and saves the tiny countries for the weekend.</span></div>
     <div><i>__hint__</i><span><b>Stuck?</b> A hint costs a quarter of that leg’s points. It gives you something new for where you are, and gets stronger with each wrong guess.</span></div>
     <div><i>__book__</i><span><b>Fill your passport.</b> Get a country right and it’s stamped into your passport for good. In Bigger, the winner of every pair you get right is stamped. Can you collect all 195?</span></div>
@@ -624,7 +626,7 @@ const {$, esc, byCode, UN, tier, featById, feats, dailyRng, shuffle, pick, dayNu
 const GAME = 'passport2', KEY = 'proto-passport2', BOOK_KEY = 'passport-book', HIST_KEY = 'passport-hist', PREF_KEY = 'passport-prefs';
 const LMAX = [100, 150, 200, 250, 300], HINT_COST = .25, STAMP_SHARE = .6;
 const BIG3_FROM = 15;   // friendlier Bigger leg from No. 15
-const V4_FROM = 16, HINT2_FROM = 17, RARE2_FROM = 17, REVEAL_S = 12;   // from No. 16: Flag reveal, Neighbours replaces Odd one out, Bigger shows true sizes
+const V4_FROM = 16, HINT2_FROM = 17, RARE2_FROM = 17, HOME_FROM = 24, HOME_WORTH = [1, 1, 1, .85, .7, .55, .4, .25], HOME_MAX = 8, REVEAL_S = 12;   // from No. 16: Flag reveal, Neighbours replaces Odd one out, Bigger shows true sizes
 const OLD_KINDS = ['outline', 'flag', 'capital', 'whose', 'borders', 'odd', 'bigger', 'pin'], V4_KINDS = ['outline', 'flag', 'capital', 'whose', 'borders', 'nb', 'bigger', 'rare', 'ns'];
 const RARE_S = 30;   // Rare find: seconds to answer
 // Rare find: the rarer the right answer, the more it's worth (rarity = how well known the country is, within that prompt's answers)
@@ -634,7 +636,7 @@ const isGem = (L, c) => c === L.ok[L.ok.length - 1], rareName = (L, c) => isGem(
 const GAMES = {
   outline: {name: 'Outline', short: 'Outline'}, flag: {name: 'Flag', short: 'Flag'}, capital: {name: 'Capital', short: 'Capital'},
   whose: {name: 'Whose capital?', short: 'Whose?'}, borders: {name: 'Borders', short: 'Borders'}, odd: {name: 'Odd one out', short: 'Odd one'},
-  bigger: {name: 'Bigger', short: 'Bigger'}, pin: {name: 'Pin it', short: 'Pin it'}, nb: {name: 'Neighbours', short: 'Neighbours'}, rare: {name: 'Rare find', short: 'Rare find'}, ns: {name: 'Line up', short: 'Line up'},
+  bigger: {name: 'Bigger', short: 'Bigger'}, pin: {name: 'Pin it', short: 'Pin it'}, nb: {name: 'Neighbours', short: 'Neighbours'}, rare: {name: 'Rare find', short: 'Rare find'}, home: {name: 'Homing in', short: 'Homing'}, ns: {name: 'Line up', short: 'Line up'},
 };
 /* ================= one save object, synced to the player's account ================= */
 const STORE_KEY = 'passport:v3';
@@ -851,6 +853,7 @@ const SVGI = {
   borders: '<path d="M4 6.5 9 4l2.5 3.5-1 5L5.5 15 3 11z"/><path d="M20.5 9 16 6l-3 2.5 1 5.5 4.5 3 3-3.5z"/><path d="M12 3v18" stroke-dasharray="2 2.4"/>',
   rare: '<path d="M6.5 4h11l3.5 5-9 11-9-11z"/><path d="M3 9h18M9.5 4 8 9l4 11 4-11-1.5-5"/>',
   ns: '<path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/>',
+  home: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/>',
   nb: '<circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="3.8" r="1.9"/><circle cx="12" cy="20.2" r="1.9"/><circle cx="3.8" cy="12" r="1.9"/><circle cx="20.2" cy="12" r="1.9"/>',
   odd: '<circle cx="6" cy="7" r="2.6"/><circle cx="18" cy="7" r="2.6"/><circle cx="6" cy="17" r="2.6"/><path d="m15.3 14.3 5.4 5.4M20.7 14.3l-5.4 5.4"/>',
   bigger: '<path d="M12 4v16M7 20.5h10M4.5 7.5h15M12 4.5 4.5 7.5M12 4.5l7.5 3"/><path d="M4.5 7.5 2 13.5a2.6 2.6 0 0 0 5 0zM19.5 7.5 17 13.5a2.6 2.6 0 0 0 5 0z"/>',
@@ -980,7 +983,7 @@ function buildDay(day, seen, bonus) {
   const kinds = day >= V4_FROM ? (() => { const first = pick(r, ['flag', 'outline']), cap = pick(r, ['capital', 'whose']), bord = pick(r, ['borders', 'nb']);
       // a quick visual leg first, then one capital leg, one border leg and one more, so no two legs feel alike
       // Rare find is in about three days out of four
-      const pool = V4_KINDS.filter(k => k !== first && k !== 'rare' && (k === cap || (k !== 'capital' && k !== 'whose')) && (k === bord || (k !== 'borders' && k !== 'nb')));
+      const pool = (day >= HOME_FROM ? [...V4_KINDS, 'home'] : V4_KINDS).filter(k => k !== first && k !== 'rare' && (k === cap || (k !== 'capital' && k !== 'whose')) && (k === bord || (k !== 'borders' && k !== 'nb')));
       // Rare find is always worth 200 or more, so it only ever sits third or fourth
       if (r() < .75) { const mid = shuffle(r, pool).slice(0, 2); mid.splice(r() < .5 ? 1 : 2, 0, 'rare'); return [first, ...mid, 'pin']; }
       return [first, ...shuffle(r, pool).slice(0, 3), 'pin']; })()
@@ -989,6 +992,10 @@ function buildDay(day, seen, bonus) {
     const L = {kind, lv, max: LMAX[lv], done: false, pts: 0, tries: [], hint: false};
     const n = nOpts(bonus ? T(lv) : lv);
     if (kind === 'outline') L.code = take(OUTLINE_POOL[T(lv)]).c;
+    // Homing in: find a well-known country from distance and direction. The game makes the blind first guess for you
+    if (kind === 'home') { const a = take(UN.filter(c => c.g && (c.t || 3) <= 2 && c.ar >= 10000)); L.code = a.c;
+      const st = shuffle(r, UN.filter(c => c.g && (c.t || 3) <= 2 && c.c !== a.c && !a.b.includes(c.c))).find(c => { const k = GK.gapKm(c.c, a.c); return k > 2500 && k < 6000; });
+      L.start = (st || shuffle(r, UN.filter(c => c.g && c.c !== a.c))[0]).c; }
     if (kind === 'flag') { const a = take(FAME[T(lv)]); L.code = a.c; L.options = shuffle(r, [a, ...distract(a, n - 1)]).map(c => c.c); if (day >= V4_FROM) { L.reveal = true; L.el = 0; } }
     // Rare find: an open question with many right answers; the less famous yours is, the more it scores
     // pick a kind of question first so no one kind dominates, then a question not asked in the last 90 days
@@ -1369,12 +1376,12 @@ function render(animate) {
   $('bHint').hidden = L.done || !hintable;
   $('bHint').disabled = L.hint; const offer = hint2() && !L.hint ? hintOffer(L, ex) : ''; $('bHint').innerHTML = ico('hint') + (L.hint ? 'Hint used' : '<span>Hint' + (offer ? '<span class="hoff">: ' + offer + '</span>' : '') + ' · −' + Math.round(L.max * HINT_COST) + '</span>');
   // surfaces
-  $('map').style.visibility = L.kind === 'outline' ? 'visible' : 'hidden';
-  if (L.kind !== 'outline') { const oz = document.querySelector('.ozoom'); if (oz) oz.hidden = true; }
+  $('map').style.visibility = L.kind === 'outline' || L.kind === 'home' ? 'visible' : 'hidden';
+  if (L.kind !== 'outline' && L.kind !== 'home') { const oz = document.querySelector('.ozoom'); if (oz) oz.hidden = true; }
   $('pinWrap').hidden = L.kind !== 'pin';
-  $('pane').innerHTML = ''; $('pane').classList.remove('scroll'); $('pane').hidden = ['outline', 'pin'].includes(L.kind); $('chips').innerHTML = '';
-  $('form').hidden = L.done || !(L.kind === 'outline' || L.kind === 'rare' || (ex && L.kind !== 'capital'));
-  $('gtries').hidden = L.done || L.kind !== 'outline';
+  $('pane').innerHTML = ''; $('pane').classList.remove('scroll'); $('pane').hidden = ['outline', 'pin', 'home'].includes(L.kind); $('chips').innerHTML = ''; $('chips').classList.toggle('hs', L.kind === 'home');
+  $('form').hidden = L.done || !(L.kind === 'outline' || L.kind === 'home' || L.kind === 'rare' || (ex && L.kind !== 'capital'));
+  $('gtries').hidden = L.done || (L.kind !== 'outline' && L.kind !== 'home');
   $('capForm').hidden = L.done || !(ex && L.kind === 'capital');
   $('opts').hidden = !['flag', 'capital', 'whose', 'borders', 'odd', 'bigger', 'nb', 'ns'].includes(L.kind) || ex;
   $('bLock').hidden = L.kind !== 'pin' || L.done; $('bLock').disabled = L.kind === 'pin' && Pin.busy();
@@ -1398,6 +1405,7 @@ function doneTitle(L) {
   if (L.kind === 'nb') return flag(L.code) + ' ' + esc(byCode.get(L.code).n) + ' · ' + L.right + ' of ' + L.nbs.length + ' neighbours' + (L.pts ? ' · +' + L.pts : '');
   if (L.kind === 'rare') return L.pick ? flag(L.pick) + ' ' + esc(byCode.get(L.pick).n) + ' · ' + rareName(L, L.pick) + ' · +' + L.pts : 'No answer this time';
   if (L.kind === 'ns') return L.pairs + ' of 6 pairs in order' + (L.pts ? ' · +' + L.pts : '');
+  if (L.kind === 'home') return flag(L.code) + ' ' + esc(byCode.get(L.code).n) + (L.pts ? ' in ' + L.tries.length + ' · +' + L.pts : '');
   const c = byCode.get(L.code), head = L.kind === 'capital' ? esc(c.cap) + ', ' + esc(c.n) : L.kind === 'whose' ? esc(c.cap) + ' → ' + esc(c.n) : L.kind === 'odd' ? esc(c.n) + ' doesn’t border ' + esc(byCode.get(L.subject).n) : esc(c.n);
   return flag(L.code) + ' ' + head + (L.pts ? ' · +' + L.pts : '');
 }
@@ -1407,6 +1415,7 @@ function verdictLine(L) {
   const right = L.pts > 0 && (L.kind !== 'outline' || L.tries.includes(L.code)), first = L.tries.length <= 1, clean = !L.hint;
   if (L.kind === 'pin') return L.km === 0 ? 'Bullseye. Right inside the border.' : fmtKm(L.km) + ' off. ' + (L.km <= 100 ? 'Close enough to wave.' : L.km <= 400 ? 'Same neighbourhood.' : L.km <= 1500 ? 'Wrong turn somewhere.' : 'A long way from home.');
   if (L.kind === 'rare') return !L.pick ? (L.timeout ? 'Out of time. The answers are below.' : 'Not on the list this time. The answers are below.') : isGem(L, L.pick) ? 'The Gem of the day. The rarest answer there is.' : ['Everyone says that one. Safe, though.', 'Good pick. Not the obvious one.', 'Off the beaten track. Nice.', 'A hidden gem. Not many get that.', 'Uncharted. So close to the Gem.'][rareTier(L, L.pick)];
+  if (L.kind === 'home') return !L.pts ? 'Out of fuel. That’s where it was.' : L.tries.length <= 3 ? pickLine(L, ['Straight there. Lovely navigating.', 'Homed right in.', 'Full marks. Like a pigeon.']) : 'Found it on guess ' + L.tries.length + '.';
   if (L.kind === 'ns') return L.pairs === 6 ? pickLine(L, ['Perfect order. Compass in your head.', 'Spot on, every one.']) : L.pairs === 5 ? 'One swap away from perfect.' : L.pairs >= 4 ? 'Close. A couple out of place.' : 'Tricky one. Maps can surprise you.';
   if (L.kind === 'nb') return L.right === L.nbs.length && !L.wrongN ? pickLine(L, ['Every neighbour. Like a border guard.', 'All of them, no strays. Lovely.']) : L.pts >= L.max * .6 ? (L.wrongN ? 'Most of them, plus a stray.' : 'Most of them. Good eye.') : L.pts > 0 ? 'Some of them. Borders are tricky.' : 'Borders are tricky. Now you know.';
   if (L.kind === 'bigger') { const n = L.tries.filter(Boolean).length; return n === 5 ? 'A perfect five. Sharp eye.' : n === 4 ? 'Four out of five. Nearly flawless.' : n === 3 ? 'Three out of five. Maps lie, don’t they?' : 'Maps are tricky. Tomorrow’s another day.'; }
@@ -1437,6 +1446,7 @@ const HINT_TEXT = {
   nb: () => 'Two wrong answers removed',
   rare: L => 'The Gem of the day starts with “' + esc(byCode.get(L.code).n[0]) + '”',
   ns: () => 'The first one is placed for you',
+  home: L => 'Somewhere in ' + esc(byCode.get(L.code).r === 'Americas' ? 'the Americas' : byCode.get(L.code).r),
   pin: L => 'Look in ' + esc(byCode.get(L.code).sr),
 };
 /* From No. 16 the hint adapts to where you are. It never tells you something the game has already shown you,
@@ -1464,6 +1474,7 @@ const HINT2 = {
   capital: (L, ex) => { const c = byCode.get(L.code).cap; return ex ? (hintStage(L) ? 'Looks like <b class="pat">' + esc(pattern(c)) + '</b>' : starts(c) + ' · ' + letters(c)) : hintStage(L) ? 'Down to the last two' : 'Half the wrong answers removed'; },
   whose: (L, ex) => { const A = byCode.get(L.code); return ex ? (hintStage(L) ? 'In ' + esc(A.sr) + ' · ' + starts(A.n, true) : 'Somewhere in ' + esc(A.sr)) : hintStage(L) ? 'Down to the last two' : 'Half the wrong answers removed'; },
   borders: (L, ex) => { const A = byCode.get(L.code); return ex ? (hintStage(L) ? 'Looks like <b class="pat">' + esc(pattern(A.n)) + '</b>' : starts(A.n) + ' · ' + letters(A.n)) : hintStage(L) ? 'Down to the last two' : 'Half the wrong answers removed'; },
+  home: L => { const A = byCode.get(L.code); return hintStage(L) ? 'Somewhere in ' + esc(A.sr) : 'Somewhere in ' + esc(A.r === 'Americas' ? 'the Americas' : A.r); },
   rare: L => { const g = byCode.get(L.code).n; return 'The Gem of the day ' + (hintStage(L) ? 'looks like <b class="pat">' + esc(pattern(g)) + '</b>' : starts(g, true) + ' · ' + letters(g)); },
 };
 // what the button offers right now, so you know whether it is worth it
@@ -1474,6 +1485,7 @@ const hintOffer = (L, ex) => {
   if (k === 'capital' || k === 'borders') return ex ? (st ? 'pattern' : 'first letter') : st ? '50:50' : 'fewer';
   if (k === 'whose') return ex ? (st ? 'letter' : 'region') : st ? '50:50' : 'fewer';
   if (k === 'rare') return st ? 'Gem pattern' : 'Gem letter';
+  if (k === 'home') return st ? 'region' : 'continent';
   return '';
 };
 $('bHint').onclick = () => { const L = lvl(); if (L.done || L.hint) return; L.hint = true; if (HINT_TEXT[L.kind] && !hint2()) L.hintNote = HINT_TEXT[L.kind](L, expertFor(L)); save(); render(false); toast('Hint used: −' + Math.round(L.max * HINT_COST) + ' points max'); };
@@ -1503,10 +1515,20 @@ const VIEWS = {
   outline(L, animate) {
     const misses = L.tries.filter(g => g !== L.code).length, A = byCode.get(L.code), tint = {};
     for (const g of L.tries) if (g !== L.code) tint[g] = guessFeedback(g, L.code).cls;
-    outline.set({code: L.code, zoom: L.done ? .5 : [0, .4, .75][Math.min(misses, 2)], others: misses || L.done ? 1 : 0, labels: [...L.tries.filter(g => g !== L.code), ...(misses >= 2 || L.done ? A.b : [])], tint, reveal: L.done && L.pts > 0}, animate);
+    outline.set({hide: false, focus: null, code: L.code, zoom: L.done ? .5 : [0, .4, .75][Math.min(misses, 2)], others: misses || L.done ? 1 : 0, labels: [...L.tries.filter(g => g !== L.code), ...(misses >= 2 || L.done ? A.b : [])], tint, reveal: L.done && L.pts > 0}, animate);
     $('chips').innerHTML = L.tries.filter(g => g !== L.code).map(g => { const f = guessFeedback(g, L.code), c = byCode.get(g); return '<span class="chip c-' + f.cls + '">' + flag(g) + ' ' + esc(c.n) + ' · ' + (f.border ? 'touching' : fmtKm(f.km)) + ' ' + arrow(f.deg) + '</span>'; }).join('');
     $('inp').placeholder = L.tries.length ? 'Try again' : 'Name this country';
     const g = L.tries.length; $('gtries').innerHTML = 'Guess <b>' + Math.min(g + 1, 3) + ' of 3</b>' + [0, 1, 2].map(j => '<i class="' + (j < g ? 'used' : j === g ? 'now' : '') + '"></i>').join('') + (g === 2 ? '<span>Last guess</span>' : '');
+  },
+  home(L, animate) {
+    const tint = {[L.start]: 'accent'}, all = [L.start, ...L.tries], fb = c => guessFeedback(c, L.code);
+    for (const g of L.tries) tint[g] = g === L.code ? 'hit' : fb(g).cls;
+    const last = L.tries.length ? L.tries[L.tries.length - 1] : L.start;
+    outline.set({code: L.code, focus: L.done ? L.code : last, zoom: L.done ? .55 : .9, others: 1, hide: !L.done, reveal: L.done && L.pts > 0, labels: all.filter(c => c !== L.code), tint}, animate);
+    const rows = all.filter(c => c !== L.code).map(c => ({c, f: fb(c)})).sort((a, b) => a.f.km - b.f.km);
+    $('chips').innerHTML = rows.map(({c, f}) => '<span class="chip c-' + (c === L.start ? 'start' : f.cls) + '">' + flag(c) + ' ' + esc(byCode.get(c).n) + (c === L.start ? ' <small>landed here</small>' : '') + ' · ' + (f.border ? 'next door' : fmtKm(f.km)) + ' ' + arrow(f.deg) + '</span>').join('');
+    const n = L.tries.length; $('inp').placeholder = n ? 'Next guess' : 'Guess a country';
+    $('gtries').innerHTML = 'Guess <b>' + Math.min(n + 1, HOME_MAX) + ' of ' + HOME_MAX + '</b><span>Worth ' + Math.round(L.max * HOME_WORTH[Math.min(n, HOME_MAX - 1)]) + '</span>';
   },
   flag(L) {
     if (!L.reveal) { pane('<div class="k">Whose flag is this?</div><div class="flagimg" role="img" aria-label="A country’s flag" style="background-image:' + flagUrl(L.code) + '"></div>'); return choices(L, c => esc(c.n)); }
@@ -1841,9 +1863,15 @@ function capMatch(guess, code) {
 const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z]/g, '');
 
 // typed country answers (Outline, and Expert mode)
-autocomplete({input: $('inp'), list: $('list'), form: $('form'), msg: $('msg'), blind: () => lvl().kind === 'rare', used: () => lvl().tries.filter(t => typeof t === 'string'), onPick: code => {
+autocomplete({input: $('inp'), list: $('list'), form: $('form'), msg: $('msg'), blind: () => lvl().kind === 'rare', used: () => [...lvl().tries.filter(t => typeof t === 'string'), ...(lvl().start ? [lvl().start] : [])], onPick: code => {
   const L = lvl(); if (L.done) return;
   if (L.kind === 'rare') return rareAnswer(L, code);
+  if (L.kind === 'home') {
+    L.tries.push(code); const n = L.tries.length;
+    if (code === L.code) return finish(L, HOME_WORTH[n - 1], L.code);
+    if (n >= HOME_MAX) return finish(L, 0, null);
+    save(); render(true); FX.sfx.wrong(); return;
+  }
   if (L.kind === 'outline') {
     L.tries.push(code);
     const c = newRules() ? outlinePay(L) : 0, n = L.tries.length;
@@ -2057,10 +2085,10 @@ async function showResults() {
   const msBonus = onRecord() && S.milestone ? MILESTONES.find(([n]) => n === S.milestone)[2] : 0;
   const gained = S.bonus ? 0 : S.archive ? Math.round(t / 2) : onRecord() ? t + msBonus : 0, xpAfter = xpTotal(), xpBefore = xpAfter - gained, rB = rankOf(xpBefore), rA = rankOf(xpAfter), seen = !!S.seenResults, animate = !seen && !FX.calm;
   // what gets copied: cabin label, points per game, total
-  const EMO_G = {outline: '🌍', flag: '🏳️', capital: '🏛️', whose: '🏙️', borders: '🗺️', odd: '🧩', bigger: '⚖️', pin: '📍', nb: '🤝', rare: '💎', ns: '🧭'};
+  const EMO_G = {outline: '🌍', flag: '🏳️', capital: '🏛️', whose: '🏙️', borders: '🗺️', odd: '🧩', bigger: '⚖️', pin: '📍', nb: '🤝', rare: '💎', ns: '🧭', home: '🎯'};
   const BONUS_NAME = {easy: 'Easy', hard: 'Hard'};
   const shareLines = ['Passport No. ' + S.day + (S.archive ? ' (archive)' : S.bonus ? ' ' + BONUS_NAME[S.bonus] + ' bonus' : '') + ' · ' + cabin(t) + ' ✈️', S.levels.map(l => EMO_G[l.kind] + l.pts).join(' · '), 'Final Score: ' + t.toLocaleString('en-GB') + ' / 1,000'];
-  const subj = l => l.kind === 'bigger' ? 'Five head-to-heads' : l.kind === 'rare' ? (l.pick ? byCode.get(l.pick).n : l.q) : l.kind === 'ns' ? (l.axis === 'ns' ? 'North to south' : 'West to east') : l.kind === 'odd' ? byCode.get(l.subject).n : byCode.get(l.code).n;
+  const subj = l => l.kind === 'bigger' ? 'Five head-to-heads' : l.kind === 'rare' ? (l.pick ? byCode.get(l.pick).n : l.q) : l.kind === 'home' ? byCode.get(l.code).n : l.kind === 'ns' ? (l.axis === 'ns' ? 'North to south' : 'West to east') : l.kind === 'odd' ? byCode.get(l.subject).n : byCode.get(l.code).n;
   $('dRes').innerHTML = '<div class="sheet res" tabindex="-1" autofocus><button class="ib x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
     '<div class="res-kicker">' + (S.archive ? 'Archive · ' : S.bonus ? BONUS_NAME[S.bonus] + ' bonus trip · ' : '') + 'Passport No. ' + S.day + ' · ' + esc(dateOf(S.day)) + '</div>' +
     '<div class="page">' + S.levels.map((l, i) => { const q = clsFor(l.pts, l.max); return '<div class="ink q-' + q + (animate ? '' : ' in') + '" style="--r:' + [-8, 6, -4, 9, -6][i] + 'deg"><span class="ik">' + ICON[l.kind] + '</span><span class="iname">' + esc(GAMES[l.kind].short) + '</span><b>' + l.pts + '</b><span class="iq">' + qualFor(l) + '</span></div>'; }).join('') + '</div>' +
