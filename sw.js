@@ -1,7 +1,7 @@
 // Passport service worker: pages and settings are network-first (a new day or release always loads online),
 // the big static files are cache-first. Bump VERSION whenever you upload new geo.js, data.js, flags.js or common.* files.
-const VERSION = 'passport-v54';
-const ASSETS = ['./', 'index.html', 'config.js', 'common.css', 'common.js', 'geo.js', 'data.js', 'flags.js', 'favicon.svg', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest'];
+const VERSION = 'passport-v56', REL = '?v=56';
+const ASSETS = ['./', 'index.html', 'config.js', 'common.css' + REL, 'common.js' + REL, 'geo.js' + REL, 'data.js' + REL, 'flags.js' + REL, 'favicon.svg', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

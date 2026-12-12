@@ -291,5 +291,5 @@ window.GK = (() => {
   function fit() { const root = document.documentElement.style; root.setProperty('--app-h', Math.round(vv ? vv.height : innerHeight) + 'px'); root.setProperty('--app-top', Math.round(vv ? vv.offsetTop : 0) + 'px'); }
   if (vv) { vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); } addEventListener('resize', fit); fit();
 
-  return {EPOCH, dayDate, C, UN, byCode, feats, featById, tier, $, esc, dayNum, fmtDate, dailyRng, rng, hash, shuffle, pick, cluster, centre, points, pointGapKm, gapKm, distKm, bearing, arrow, dirWord, fmtKm, guessFeedback, search, autocomplete, Outline, readColors, roundRect, store, toast, copy, openDlg, clsFor, EMO, results};
+  return {BUILD: 56, EPOCH, dayDate, C, UN, byCode, feats, featById, tier, $, esc, dayNum, fmtDate, dailyRng, rng, hash, shuffle, pick, cluster, centre, points, pointGapKm, gapKm, distKm, bearing, arrow, dirWord, fmtKm, guessFeedback, search, autocomplete, Outline, readColors, roundRect, store, toast, copy, openDlg, clsFor, EMO, results};
 })();

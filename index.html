@@ -22,7 +22,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Passport","description":"Free daily geography game: five challenges a day, collect all 195 countries.","genre":["Puzzle","Educational"],"gamePlatform":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="common.css?v=56">
 <style>
 [hidden]{display:none!important}
 :root{--accent:#7A2E3B}
@@ -651,7 +651,9 @@ main{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}main::-web
 <dialog id="dLounge"></dialog>
 <dialog id="dHow" class="howdlg"></dialog>
 
-<script src="config.js"></script><script src="geo.js"></script><script src="data.js"></script><script src="flags.js"></script><script src="common.js"></script>
+<script src="config.js"></script><script src="geo.js?v=56"></script><script src="data.js?v=56"></script><script src="flags.js?v=56"></script><script src="common.js?v=56"></script>
+<script>/* every release asks for its own copy of each file (?v=), so a phone can never mix a new page with old code. If that ever still happens, reload once. */
+if (!window.GK || GK.BUILD !== 56) { try { if (sessionStorage.getItem('pp-fix') !== '56') { sessionStorage.setItem('pp-fix', '56'); location.reload(); } } catch (e) {} }</script>
 <script>
 (() => {
 'use strict';
@@ -985,7 +987,17 @@ const pun = (t, day) => { const l = PUNS.find(([m]) => t >= m)[1]; return l[day 
 
 /* ---------- today's itinerary: five of eight games, each harder than the last ---------- */
 const T1 = tier(1), T2 = tier(2), T3 = tier(3), isT1 = new Set(T1.map(c => c.c));
-const FAME = [T1, [...T1, ...T2.filter(c => c.rank <= 60)], T2, UN.filter(c => !isT1.has(c.c) && c.rank > 40), UN.filter(c => !isT1.has(c.c) && c.rank > 90)];
+const FAME_V1 = [T1, [...T1, ...T2.filter(c => c.rank <= 60)], T2, UN.filter(c => !isT1.has(c.c) && c.rank > 40), UN.filter(c => !isT1.has(c.c) && c.rank > 90)];
+// From No. 25 the list rounds (flags, capitals, borders, neighbours, line up, odd one out) go by how well known a country is,
+// not how recognisable its outline is. Small famous places like the Netherlands, Switzerland or Singapore now come up early.
+const LISTFAME_FROM = 25;
+const KNOWN = {
+  1: ['NLD', 'CHE', 'BEL', 'DNK', 'AUT', 'ISR', 'JAM', 'MAR', 'SGP', 'ARE', 'HRV', 'CZE', 'PRK', 'KOR', 'NZL', 'ISL', 'IRQ', 'AFG', 'GHA', 'ETH'],
+  2: ['SRB', 'QAT', 'MLT', 'CYP', 'LUX', 'MCO', 'KWT', 'BHS', 'VAT', 'LBN', 'CRI', 'DOM', 'SVK', 'SVN', 'EST', 'LVA', 'ALB', 'BIH', 'HTI', 'FJI', 'MDV', 'BRB', 'TTO', 'BHR', 'ARM', 'BTN', 'RWA', 'LIE', 'SMR', 'AND', 'MUS', 'SYC', 'BRN', 'SLV', 'MKD', 'MNE', 'MDA'],
+};
+const knownTier = c => KNOWN[1].includes(c.c) ? 1 : KNOWN[2].includes(c.c) ? 2 : c.t === 1 ? 1 : c.t === 2 ? 2 : 3;
+const F1 = UN.filter(c => knownTier(c) === 1), F2 = UN.filter(c => knownTier(c) === 2), isF1 = new Set(F1.map(c => c.c));
+const FAME_V2 = [F1, [...F1, ...F2.filter(c => c.rank <= 60 || KNOWN[2].includes(c.c))], F2, UN.filter(c => !isF1.has(c.c) && c.rank > 40), UN.filter(c => !isF1.has(c.c) && c.rank > 90)];
 const OUTLINE_POOL = [T1, T1, T2, T2, T3];
 const nOpts = lv => lv < 3 ? 4 : 6;
 // No repeats: from day 3 each question picks a country not used for NOREP_WIN days, or failing that the one used longest ago.
@@ -1001,6 +1013,7 @@ function buildDay(day, seen, bonus) {
   // bonus trips ('easy' / 'hard') use their own seed and a fixed difficulty, and steer clear of the day's main answers
   const r = GK.rng(GK.hash(GAME + ':' + day + (bonus ? ':' + bonus : ''))), used = new Set(bonus ? levelCodes(build(day)) : []);
   const T = lv => bonus === 'easy' ? (lv < 3 ? 0 : 1) : bonus === 'hard' ? Math.max(3, lv) : lv;
+  const FAME = day >= LISTFAME_FROM ? FAME_V2 : FAME_V1;
   const age = x => seen && seen.has(x.c) ? day - seen.get(x.c) : 1e9, fresh = x => age(x) > NOREP_WIN;
   const take = (pool, ok = () => true) => {
     if (!seen) { const c = shuffle(r, pool).find(x => !used.has(x.c) && ok(x)) || shuffle(r, UN).find(x => !used.has(x.c) && ok(x)); used.add(c.c); return c; }
@@ -1459,7 +1472,7 @@ const HOW = {
 const HOW_SHOWS = 2, HOW_SHOWS_NEW = 3, HOW_NEW = new Set(['home']);
 const playedKind = kind => Object.values(P.games || {}).some(g => g && g.levels && g.levels.some(l => l.kind === kind && l.done));   // it pops up by itself the first couple of times only, after that it waits behind the ?
 const howOff = kind => ((P.prefs.how || {})[kind] || 0) >= 99;
-let howTouched = 0;   // the last time the player touched the game itself (not a dialog)
+let howTouched = 0, howPending = null;   // howPending: the leg whose guide is on its way, so its clock has not started   // the last time the player touched the game itself (not a dialog)
 ['pointerdown', 'keydown'].forEach(t => document.addEventListener(t, e => { if (!(e.target.closest && e.target.closest('dialog'))) howTouched = performance.now(); }, true));
 function howCard(kind) {
   const h = HOW[kind]; if (!h) return;
@@ -1474,10 +1487,10 @@ function maybeHow(L) {
   const seen = (P.prefs.how = P.prefs.how || {})[L.kind] || 0, isNewRound = HOW_NEW.has(L.kind);
   if (seen >= (isNewRound ? HOW_SHOWS_NEW : 1) || (!isNewRound && playedKind(L.kind))) return;
   // wait for the boarding pass and any other screen to be dealt with first, then show it once
-  const t0 = performance.now();
-  const go = () => { if (lvl() !== L || L.done || L.tries && L.tries.length > (L.kind === 'home' ? 1 : 0) || howTouched > t0 || ($('inp') && $('inp').value)) return;   // already playing: never interrupt
+  const t0 = performance.now(); howPending = L;
+  const go = () => { if (lvl() !== L || L.done || L.tries && L.tries.length > (L.kind === 'home' ? 1 : 0) || howTouched > t0 || ($('inp') && $('inp').value)) { if (howPending === L) howPending = null; return; }   // already playing: never interrupt
     if (document.querySelector('dialog[open]') || (!isPast() && P.prefs.boarded !== S.day) || (typeof Pin !== 'undefined' && Pin.flying && Pin.flying())) return setTimeout(go, 400);
-    P.prefs.how[L.kind] = seen + 1; persist(); howCard(L.kind); };
+    P.prefs.how[L.kind] = seen + 1; persist(); howCard(L.kind); $('dHow').addEventListener('close', () => { if (howPending === L) howPending = null; }, {once: true}); };
   setTimeout(go, 300);
 }
 function render(animate) {
@@ -1505,7 +1518,10 @@ function render(animate) {
   $('opts').hidden = !['flag', 'capital', 'whose', 'borders', 'odd', 'bigger', 'nb', 'ns'].includes(L.kind) || ex;
   $('bLock').hidden = L.kind !== 'pin' || L.done; $('bLock').disabled = L.kind === 'pin' && Pin.busy();
   $('msg').textContent = '';
-  VIEWS[L.kind](L, animate, isNew);
+  try { VIEWS[L.kind](L, animate, isNew); }
+  catch (e) {   // a round that fails to draw must never leave the last round's screen behind: reload once, cleanly
+    console.error(e); try { if (sessionStorage.getItem('pp-err') !== String(S.day)) { sessionStorage.setItem('pp-err', String(S.day)); toast('Refreshing the game…'); return setTimeout(() => location.reload(), 600); } } catch (_) {}
+    throw e; }
   if (HOW[L.kind] && !L.done) $('lvtag').insertAdjacentHTML('afterbegin', '<button class="lvhow" id="bHowK" aria-label="How to play this round">?</button>');
   if ($('bHowK')) $('bHowK').onclick = e => { e.stopPropagation(); howCard(L.kind); };
   if (isNew) maybeHow(L);
@@ -1789,7 +1805,7 @@ function revealLoop() {
   clearInterval(revealTick);
   revealTick = setInterval(() => {
     const L = S && lvl(); if (!L || L.done || !((L.kind === 'flag' && L.reveal) || L.kind === 'rare')) return clearInterval(revealTick);
-    if (document.visibilityState !== 'visible' || document.querySelector('dialog[open]')) return;
+    if (document.visibilityState !== 'visible' || document.querySelector('dialog[open]') || howPending === L) return;   // the clock waits while a guide is about to show or is up
     if (L.kind === 'rare') { L.el = Math.min(RARE_S, (L.el || 0) + .1); paintRare(L); if (L.el >= RARE_S) { L.timeout = true; clearInterval(revealTick); return finish(L, 0, null); } if (Math.round(L.el * 10) % 20 === 0) save(); return; }
     L.el = Math.min(REVEAL_S, (L.el || 0) + .1); paintReveal(L); if (Math.round(L.el * 10) % 20 === 0) save();
   }, 100);
