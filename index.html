@@ -76,6 +76,36 @@
 @keyframes stamp{0%{transform:rotate(-12deg) scale(2.2);opacity:0}100%{transform:rotate(-12deg) scale(1);opacity:.9}}
 .lvtag{position:absolute;left:10px;top:10px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:5px 10px;border-radius:99px;font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;z-index:4}
 .lvtag b{color:var(--ink)}
+/* Homing in: hot and cold meter */
+.hmeter{margin:10px 0 2px;padding:10px 12px 11px;border-radius:16px;background:var(--surface);box-shadow:var(--shadow)}
+.hmeter .hm-line{display:flex;align-items:center;gap:10px;font:600 15px/1.3 var(--sans);color:var(--ink)}
+.hmeter .hm-dir{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 20px var(--sans);transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.hmeter .hm-dir svg{width:22px;height:22px}
+.hmeter .hm-txt{min-width:0}.hmeter .hm-txt small{display:block;font:500 13px var(--sans);color:var(--muted);margin-top:1px}
+.hmeter .hm-v{font-weight:800}
+.hmeter .hm-track{position:relative;height:10px;margin:12px 4px 4px;border-radius:99px;background:linear-gradient(90deg,#7C9CC6,#9DB7C9 30%,#E2A93B 65%,#E07B39 82%,#C8553D)}
+.hmeter .hm-track i{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--surface);border:2px solid var(--muted);opacity:.8;transition:left .7s cubic-bezier(.3,1.3,.5,1)}
+.hmeter .hm-track i.now{width:20px;height:20px;margin:-10px 0 0 -10px;border:3px solid var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.3);opacity:1;z-index:2}
+.hmeter .hm-ends{display:flex;justify-content:space-between;font:700 10.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 2px}
+html{touch-action:manipulation}
+/* header: six icons always fit; the score pill below opens the results */
+#bScore{display:none}#scorePill{cursor:pointer}
+@media (max-width:430px){.bar{gap:2px;padding-left:10px;padding-right:10px}.bar .ib{width:34px;height:36px}.brand .proto{display:none}}
+.zoom,.zoom button{touch-action:none}
+.howdlg .sheet{max-width:360px;text-align:center;padding:26px 22px 20px}
+.howdlg .hico{width:56px;height:56px;margin:0 auto 10px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent)}
+.howdlg .hico .ico{width:30px;height:30px}
+.howdlg .k{font:700 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.howdlg h2{margin:0 0 12px;text-transform:none}
+.howdlg ol{list-style:none;margin:0 0 18px;padding:0;text-align:left;display:grid;gap:10px;counter-reset:h}
+.howdlg li{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;font:500 15px/1.4 var(--sans);color:var(--ink)}
+.howdlg li:before{counter-increment:h;content:counter(h);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--surface);font:700 13px var(--sans)}
+.howdlg .hnew{display:inline-block;padding:3px 9px;border-radius:99px;background:var(--accent);color:#fff;letter-spacing:.1em}
+.howdlg .howq{margin:6px 0 0;font:500 12.5px var(--sans);color:var(--muted)}.howdlg .howq b{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;border:1.5px solid currentColor;font-size:11px}
+.howdlg .skip{display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);font:500 13px var(--sans);text-decoration:underline;cursor:pointer;padding:6px}
+.lvhow{margin:-3px 6px -3px -5px;width:19px;height:19px;border-radius:50%;border:1.5px solid currentColor;background:none;color:var(--muted);font:700 12px var(--sans);display:inline-grid;place-items:center;cursor:pointer;vertical-align:middle;padding:0;pointer-events:auto}
+.lvhow:hover{color:var(--ink)}
+
 .hintbtn{position:absolute;right:10px;top:8px;z-index:4;height:32px;border-radius:99px;border:1px solid var(--line);background:var(--surface);font-size:13px;font-weight:600;padding:0 12px;box-shadow:var(--shadow)}
 .hintbtn:disabled{opacity:.55}
 .step small{font-size:9.5px;opacity:.8;letter-spacing:0;text-transform:none;font-weight:600}
@@ -84,7 +114,7 @@
 .opts.six .opt{min-height:48px;font-size:13.5px}
 .opt .fl{margin-right:6px}
 /* pin map */
-:root{--gOcean:#B9D2D8;--oceanLit:#EAF3F2;--glow:rgba(120,170,190,.28);--limb:rgba(20,45,60,.28);--rim:rgba(20,45,60,.18)}
+:root{--gOcean:#A3C5D3;--oceanLit:#E6F1F3;--glow:rgba(120,170,190,.28);--limb:rgba(20,45,60,.28);--rim:rgba(20,45,60,.18)}
 @media (prefers-color-scheme:dark){:root{--gOcean:#0F2230;--oceanLit:#24465A;--glow:rgba(90,160,200,.22);--limb:rgba(0,0,0,.45);--rim:rgba(150,200,230,.22)}}
 #pinWrap{position:absolute;inset:0}
 #pinWrap canvas{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#pinWrap canvas:active{cursor:grabbing}
@@ -535,7 +565,7 @@ main{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}main::-web
 </div></header>
 
 <main>
-  <div class="top"><div class="day">No. <span id="no"></span><small id="date"></small><span class="hstreak" id="hstreak" hidden></span></div><div class="score" id="scorePill" aria-live="polite">Score <b id="total">0</b><span style="color:var(--muted);font-weight:600"> / 1,000</span></div></div>
+  <div class="top"><div class="day">No. <span id="no"></span><small id="date"></small><span class="hstreak" id="hstreak" hidden></span></div><div class="score" id="scorePill" aria-live="polite" role="button" tabindex="0">Score <b id="total">0</b><span style="color:var(--muted);font-weight:600"> / 1,000</span></div></div>
   <div class="archbar" id="archbar" hidden></div>
   <ol class="flight" id="steps" aria-label="Today's five legs"></ol>
   <div class="stage card" id="stage">
@@ -553,6 +583,7 @@ main{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}main::-web
     <div id="stampBox"></div>
     <div id="nextBox"></div>
   </div>
+  <div class="hmeter" id="hmeter" hidden></div>
   <div class="chips" id="chips" aria-live="polite"></div>
 </main>
 
@@ -592,6 +623,7 @@ main{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}main::-web
   <h3>Difficulty</h3>
   <div class="switch"><span><b>Expert mode</b>No multiple choice. Type your answers for flags, capitals and borders, and wear the Expert badge when you share.</span><button class="tog" id="tExpert" role="switch" aria-checked="false" aria-label="Expert mode"></button></div>
   <div class="switch" style="margin-top:8px"><span><b>Sound and vibration</b>Stamp thuds, chimes and a little buzz on your phone.</span><button class="tog" id="tSound" role="switch" aria-checked="true" aria-label="Sound"></button></div>
+  <div class="switch" style="margin-top:8px"><span><b>How-to cards</b>A quick card the first couple of times you meet each kind of round. The <b>?</b> next to the leg number always shows it.</span><button class="tog" id="tHow" role="switch" aria-checked="true" aria-label="How-to cards"></button></div>
   <h3>Account</h3>
   <div class="js-acct" data-where="settings"></div>
   <div class="js-proto"><h3>Prototype</h3>
@@ -617,6 +649,7 @@ main{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}main::-web
 <dialog id="dRes"></dialog>
 <dialog id="dArch"></dialog>
 <dialog id="dLounge"></dialog>
+<dialog id="dHow" class="howdlg"></dialog>
 
 <script src="config.js"></script><script src="geo.js"></script><script src="data.js"></script><script src="flags.js"></script><script src="common.js"></script>
 <script>
@@ -1182,10 +1215,14 @@ const Pin = (() => {
   const mix = (a, b, t) => { const x = hex(a), y = hex(b); return 'rgb(' + x.map((v, i) => Math.round(v + (y[i] - v) * t)).join(',') + ')'; };
   function paletteFor(c) { const dark = matchMedia('(prefers-color-scheme: dark)').matches;
     c.tones = dark ? [mix(c.land, '#4F7A63', .42), mix(c.land, '#7A6450', .40), mix(c.land, '#5B6A8E', .42), mix(c.land, '#857A4A', .36), mix(c.land, '#5F8288', .40)]
-                   : [mix(c.land, '#B9C7A5', .45), mix(c.land, '#E2C9A2', .55), mix(c.land, '#D6B7A6', .45), mix(c.land, '#C9C3A0', .50), mix(c.land, '#BFC9C4', .45)];
-    c.ice = dark ? mix(c.land, '#D8E4EA', .35) : '#F7F8F6'; c.shallow = dark ? 'rgba(120,180,210,.16)' : 'rgba(255,255,255,.55)'; c.coast = dark ? 'rgba(170,210,230,.35)' : 'rgba(60,90,100,.35)'; return c; }
+                   : [mix(c.land, '#AFC096', .55), mix(c.land, '#E3C597', .62), mix(c.land, '#D9AE9B', .52), mix(c.land, '#CBC294', .58), mix(c.land, '#B5C4BC', .55)];
+    c.ice = dark ? mix(c.land, '#D8E4EA', .35) : '#F7F8F6'; c.shallow = dark ? 'rgba(120,180,210,.10)' : 'rgba(255,255,255,.38)'; c.coast = dark ? 'rgba(170,210,230,.30)' : 'rgba(55,95,110,.38)'; c.border = dark ? 'rgba(225,238,245,.17)' : 'rgba(255,255,255,.8)'; return c; }
   colors = paletteFor(colors);
   const landFor = k => LOD.filter(([min]) => k >= min).pop()[1];
+  // small islands vanish when zoomed out, so every one gets a dot that stays visible (Micronesia, Tuvalu, the Maldives...)
+  const ISLES = (() => { const out = []; for (const f of feats) { const g = f.geometry; if (!g) continue; const id = String(f.id), cc = byG.get(id); if (!cc || !(cc.ar < 30000)) continue;   // only island nations and other small countries, not every rock off a big coast
+    for (const pl of g.type === 'Polygon' ? [g.coordinates] : g.coordinates) { const poly = {type: 'Polygon', coordinates: pl}, a = G.geoArea(poly); if (a < 4e-5) { const dot = a < 1e-9; out.push({poly, dot, c: dot ? pl[0][0] : G.geoCentroid(poly), r: dot ? 4e-4 : Math.sqrt(a / Math.PI), t: ICE.has(id) ? 5 : tone.get(id) || 0}); } } }   // a few atolls are stored as a single point: those get a little round island }
+    return out; })();
   const R = () => R0 * view.k;
   function apply() { proj.rotate([view.rot[0], view.rot[1], 0]).scale(R()).translate([W / 2, H / 2]); }
   const center = () => [-view.rot[0], -view.rot[1]];
@@ -1204,8 +1241,23 @@ const Pin = (() => {
     ctx.lineJoin = 'round'; ctx.strokeStyle = colors.shallow; ctx.lineWidth = Math.min(6, 2.5 + k * .5); for (const p of P5) ctx.stroke(p);
     ctx.strokeStyle = colors.coast; ctx.lineWidth = 1.6; for (const p of P5) ctx.stroke(p);
     P5.forEach((p, i) => { ctx.fillStyle = i === 5 ? colors.ice : colors.tones[i]; ctx.fill(p); });
-    ctx.strokeStyle = colors.landEdge; ctx.lineWidth = k > 6 ? 1 : .7; for (const p of P5) ctx.stroke(p);
-    if (L.done) { const f = featById.get(byCode.get(L.code).g), a = fx.land ? Math.min(1, (performance.now() - fx.land) / 450) : 1; ctx.globalAlpha = a; ctx.beginPath(); path(f); if (L.code === 'UKR' && crimeaPoly()) path(crimeaPoly()); ctx.fillStyle = L.km === 0 ? colors.gold : colors.target; ctx.fill(); ctx.lineWidth = 1.4; ctx.strokeStyle = L.km === 0 ? colors.gold : colors.hit; ctx.stroke(); ctx.globalAlpha = 1; }
+    ctx.strokeStyle = colors.border; ctx.lineWidth = k > 6 ? 1 : .6; for (const p of P5) ctx.stroke(p);
+    // small islands: drawn as their real shape, grown just enough to see, never as a blob of dots
+    { const c0 = center(), min = 2.1, seen = new Set(), paths = [0, 1, 2, 3, 4, 5].map(() => new Path2D());
+      for (const s of ISLES) { const px = s.r * r; if ((px >= min && !s.dot) || G.geoDistance(s.c, c0) > 1.5) continue; const q = proj(s.c); if (!q || q[0] < -6 || q[1] < -6 || q[0] > W + 6 || q[1] > H + 6) continue;
+        const key = Math.round(q[0] / 3) + ':' + Math.round(q[1] / 3); if (seen.has(key)) continue; seen.add(key);
+        if (s.dot) { const p = new Path2D(); p.arc(q[0], q[1], Math.max(min * .8, px), 0, 7); paths[s.t].addPath(p); continue; }
+        const sc = Math.min(40, min / Math.max(px, .02)), m = new DOMMatrix().translate(q[0], q[1]).scale(sc).translate(-q[0], -q[1]), p = new Path2D(); path.context(p); path(s.poly); path.context(ctx); paths[s.t].addPath(p, m); }
+      ctx.lineJoin = 'round'; ctx.lineWidth = 1.6; ctx.strokeStyle = colors.coast; for (const p of paths) ctx.stroke(p);   // a soft coastline that also rounds off the little shapes
+      paths.forEach((p, i) => { ctx.fillStyle = ctx.strokeStyle = i === 5 ? colors.ice : colors.tones[i]; ctx.lineWidth = .9; ctx.stroke(p); ctx.fill(p); }); }
+    if (L.done) { const f = featById.get(byCode.get(L.code).g), a = fx.land ? Math.min(1, (performance.now() - fx.land) / 450) : 1; ctx.globalAlpha = a; ctx.beginPath(); path(f); if (L.code === 'UKR' && crimeaPoly()) path(crimeaPoly()); ctx.fillStyle = L.km === 0 ? colors.gold : colors.target; ctx.fill(); ctx.lineWidth = 1.4; ctx.strokeStyle = L.km === 0 ? colors.gold : colors.hit; ctx.stroke();
+      // small countries and islands get a beacon and a name tag, so you always see where it really is
+      const cl = GK.cluster(L.code), T = landPt() || (cl && cl.center), pc = T && G.geoDistance(T, center()) < Math.PI / 2 - .05 ? proj(T) : null;
+      if (pc && cl) { const bb = path.bounds(cl.geom), small = L.km > 0 || (bb[1][0] - bb[0][0] < 22 && bb[1][1] - bb[0][1] < 22), pulse = (performance.now() / 900) % 1, col = L.km === 0 ? colors.gold : colors.hit;
+        if (small) { ctx.beginPath(); ctx.arc(pc[0], pc[1], 13, 0, 7); ctx.lineWidth = 2.5; ctx.strokeStyle = col; ctx.stroke(); ctx.globalAlpha = a * (1 - pulse); ctx.beginPath(); ctx.arc(pc[0], pc[1], 13 + pulse * 16, 0, 7); ctx.lineWidth = 2; ctx.stroke(); ctx.globalAlpha = a; }
+        const nm = byCode.get(L.code).n; ctx.font = '700 13px ' + getComputedStyle(document.body).fontFamily; const tw = ctx.measureText(nm).width + 16, pp = L.pin && L.km > 0 ? proj(L.pin) : null, up = pp && pp[1] > pc[1] - 4, ty = up ? pc[1] - (small ? 20 : 12) - 22 : pc[1] + (small ? 20 : 12);
+        ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(pc[0] - tw / 2, ty, tw, 22, 11) : ctx.rect(pc[0] - tw / 2, ty, tw, 22); ctx.fill(); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(nm, pc[0], ty + 11.5); }
+      ctx.globalAlpha = 1; }
     // shading: darker limb, soft highlight
     const shade = ctx.createRadialGradient(cx - r * .3, cy - r * .35, r * .1, cx, cy, r); shade.addColorStop(0, 'rgba(255,255,255,.10)'); shade.addColorStop(.55, 'rgba(255,255,255,0)'); shade.addColorStop(1, colors.limb);
     ctx.beginPath(); path({type: 'Sphere'}); ctx.fillStyle = shade; ctx.fill(); ctx.lineWidth = 1; ctx.strokeStyle = colors.rim; ctx.stroke();
@@ -1289,7 +1341,8 @@ const Pin = (() => {
     const arrive = () => { fx.fly = null; fx.flying = false; fx.land = performance.now(); fx.kmUntil = performance.now() + (inside ? 0 : 1800);
       fx.label = {text: verdict[0], c: verdict[1], t0: performance.now(), until: performance.now() + 2200};
       if (inside) { const t = performance.now(); fx.spin = t; [0, 140, 280].forEach((d, i) => fx.rings.push({t0: t + d, ms: 900, r: 60 + i * 18, w: 3, c: colors.gold})); }
-      land(); fxRun(2300); };
+      land(); fxRun(2300);
+      if (!calmFx()) setTimeout(() => { if (L && L.done && !fx.dropping) { frameTarget(1100); fxRun(4000); } }, 650); };
     if (calmFx()) { reveal(false); fx.km = L.km; arrive(); return; }
     reveal('fast', () => {
       if (inside) { arrive(); return; }
@@ -1297,7 +1350,14 @@ const Pin = (() => {
       const step = now => { const p = Math.min(1, (now - t0) / ms); fx.fly.t = ease(p); fx.km = L.km * fx.fly.t; FX.sfx.tick(); draw(); if (p < 1) requestAnimationFrame(step); else arrive(); };
       requestAnimationFrame(step); });
   }
-  function resize() { const r = canvas.getBoundingClientRect(); if (!r.width) return; stopAll(); DPR = Math.min(devicePixelRatio || 1, 2.5); W = r.width; H = r.height; canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR); R0 = Math.min(Math.min(W, H) * .56, Math.max(W, H) * .42); if (L && L.done) reveal(false); else draw(); }
+  const landPt = () => L.km === 0 ? L.pin : L.at;
+  function frameTarget(ms) {
+    // close in on the spot the plane landed (the nearest bit of coast or border), with your pin still in shot when it was close
+    const T = landPt(); if (!T) return; const d = L.pin ? G.geoDistance(L.pin, T) : 0;
+    const mid = d ? G.geoInterpolate(L.pin, T)(.5) : T, a = Math.min(Math.PI / 2, Math.max(d / 2 * 1.35, .035));
+    animateTo({rot: [-mid[0], -mid[1]], k: Math.min(KMAX, Math.max(1, .34 / Math.sin(a) * Math.min(W, H) / 2 / R0))}, ms);
+  }
+  function resize() { const r = canvas.getBoundingClientRect(); if (!r.width) return; stopAll(); DPR = Math.min(devicePixelRatio || 1, 2.5); W = r.width; H = r.height; canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR); R0 = Math.min(W, H) / 2 - 20;   /* the whole globe fits, with room for its glow */ if (L && L.done) reveal(false); else draw(); }
   new ResizeObserver(resize).observe(canvas);
   // gestures: one finger spins, two fingers pinch and spin, a tap drops the pin
   const ptrs = new Map(); let g = null, lastTap = 0, vel = [0, 0], lastMove = 0;
@@ -1361,6 +1421,65 @@ const Pin = (() => {
 
 /* ---------- rendering ---------- */
 let lastIdx = -1;
+// Safari: a pinch on the maps or their buttons zooms the map, never the whole page
+['gesturestart', 'gesturechange'].forEach(t => document.addEventListener(t, e => { if (e.target && e.target.closest && e.target.closest('#map, #pinWrap, .stage, .zoom')) e.preventDefault(); }, {passive: false}));
+/* ================= Homing in: hot and cold ================= */
+const HEAT_MAX = 10000;
+const heat = f => f.border ? .97 : Math.max(0, Math.min(.94, 1 - Math.log(1 + f.km / 400) / Math.log(1 + HEAT_MAX / 400)));   // 0 cold, 1 on top of it
+const HEAT_STOPS = [[0, [124, 156, 198]], [.3, [157, 183, 201]], [.65, [226, 169, 59]], [.82, [224, 123, 57]], [1, [200, 85, 61]]];
+function heatCol(f) { const h = heat(f); let i = 1; while (i < HEAT_STOPS.length - 1 && HEAT_STOPS[i][0] < h) i++; const [a, ca] = HEAT_STOPS[i - 1], [b, cb] = HEAT_STOPS[i], t = (h - a) / (b - a || 1); return 'rgb(' + ca.map((v, j) => Math.round(v + (cb[j] - v) * t)).join(',') + ')'; }
+const heatWord = f => f.border || f.km < 250 ? 'Red hot' : f.km < 800 ? 'Hot' : f.km < 1800 ? 'Warm' : f.km < 3500 ? 'Lukewarm' : f.km < 6500 ? 'Cold' : 'Freezing';
+function homeMeter(L, last) {
+  const m = $('hmeter'); m.hidden = L.done; if (L.done) return;
+  const fb = c => guessFeedback(c, L.code), f = fb(last), h = heat(f), dir = GK.dirWord(f.deg).replace('-', ' '), prev = L.tries.length > 1 ? L.tries[L.tries.length - 2] : L.tries.length ? L.start : null;
+  let head, sub;
+  if (!L.tries.length) { head = 'We start you in <span class="hm-v">' + esc(byCode.get(L.start).n) + '</span>'; sub = 'It’s ' + fmtKm(f.km) + ' away. Head ' + dir + '.'; }
+  else { const pf = prev && fb(prev), d = pf ? pf.km - f.km : 0, nm = esc(byCode.get(last).n);
+    head = f.border ? 'Next door! <span class="hm-v">' + nm + '</span> shares a border with it' : (d > 50 ? 'Warmer. ' : d < -50 ? 'Colder. ' : 'About the same. ') + '<span class="hm-v">' + nm + '</span> is ' + fmtKm(f.km) + ' away';
+    sub = f.border ? 'Look at the countries around ' + nm + '.' : 'Head ' + dir + (d > 50 ? '. You got ' + fmtKm(d) + ' closer.' : d < -50 ? '. That was ' + fmtKm(-d) + ' further away.' : '.'); }
+  const dots = [L.start, ...L.tries].filter(c => c !== L.code).map(c => { const g = fb(c), now = c === last; return '<i' + (now ? ' class="now"' : '') + ' style="left:' + (heat(g) * 100).toFixed(1) + '%' + (now ? ';background:' + heatCol(g) : '') + '" title="' + esc(byCode.get(c).n) + '"></i>'; }).join('');
+  m.innerHTML = '<div class="hm-line"><span class="hm-dir" style="background:' + heatCol(f) + ';transform:rotate(' + Math.round(f.deg) + 'deg)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l6.5 15.5L12 15l-6.5 3.5z"/></svg></span><span class="hm-txt">' + head + '<small>' + heatWord(f) + ' · ' + sub + '</small></span></div>' +
+    '<div class="hm-track" role="img" aria-label="' + heatWord(f) + '">' + dots + '</div><div class="hm-ends"><span>Cold</span><span>Hot</span></div>';
+}
+/* ================= a quick how-to card before a kind of round you haven't played much ================= */
+const HOW = {
+  outline: ['Name the country', ['Type the country this shape belongs to.', 'You get three guesses. After each miss the map zooms out to show more of the area.', 'Once it zooms out you can spin the map and zoom in and out.']],
+  flag: ['Name the flag', ['The flag starts blurred and sharpens as the clock runs.', 'Answer in the first few seconds for full points.', 'You get two tries.']],
+  capital: ['Pick the capital', ['Choose the capital city of the country shown.', 'You get two tries. A second try still scores.']],
+  whose: ['Whose capital?', ['Choose the country this city is the capital of.', 'You get two tries. A second try still scores.']],
+  borders: ['Borders', ['Find the one country that touches every country listed.', 'You get two tries.']],
+  odd: ['Odd one out', ['All but one of these border the country shown.', 'Tap the one that doesn’t.']],
+  bigger: ['Bigger', ['Five quick pairs.', 'Each time, tap the country with the bigger area.', 'Every one you get right scores.']],
+  nb: ['Neighbours', ['Tap every country that borders the one shown.', 'Then press Check.', 'Wrong picks cost you, so only tap the ones you believe.']],
+  ns: ['Line up', ['Tap the countries in the order asked, one at a time.', 'Tap one again to undo it.', 'You score for every pair in the right order.']],
+  rare: ['Rare find', ['Type any right answer within 30 seconds.', 'The less obvious your answer, the more it’s worth.', 'Find the Gem of the day for the top score.']],
+  home: ['Homing in', ['Find the mystery country. We make the first guess for you.', 'After each guess you see how far away it is and which way to head.', 'Fewer guesses, more points. Zoom in to see the smaller countries.']],
+  pin: ['Pin it', ['Spin the globe until the crosshair is on the country.', 'Press Drop pin here.', 'Inside the border is a bullseye. Otherwise, the closer you land the more you score.']],
+};
+const HOW_SHOWS = 2, HOW_SHOWS_NEW = 3, HOW_NEW = new Set(['home']);
+const playedKind = kind => Object.values(P.games || {}).some(g => g && g.levels && g.levels.some(l => l.kind === kind && l.done));   // it pops up by itself the first couple of times only, after that it waits behind the ?
+const howOff = kind => ((P.prefs.how || {})[kind] || 0) >= 99;
+let howTouched = 0;   // the last time the player touched the game itself (not a dialog)
+['pointerdown', 'keydown'].forEach(t => document.addEventListener(t, e => { if (!(e.target.closest && e.target.closest('dialog'))) howTouched = performance.now(); }, true));
+function howCard(kind) {
+  const h = HOW[kind]; if (!h) return;
+  const d = $('dHow');
+  d.innerHTML = '<div class="sheet" tabindex="-1" autofocus><div class="hico">' + ico(kind) + '</div><div class="k">' + (HOW_NEW.has(kind) ? '<span class="hnew">New round</span>' : 'How to play') + '</div><h2>' + h[0] + '</h2><ol>' + h[1].map(t => '<li><span>' + t + '</span></li>').join('') + '</ol><button class="btn wide accent" data-close>Let’s play</button>' + (P.prefs.noHow || howOff(kind) ? '' : '<button class="skip" id="howOff">Don’t remind me again</button>') + '<p class="howq">You can always tap <b>?</b> next to the leg number to see this.</p></div>';
+  const off = d.querySelector('#howOff'); if (off) off.onclick = () => { (P.prefs.how = P.prefs.how || {})[kind] = 99; persist(); d.close(); toast('Got it. Tap ? on the leg any time to see it'); };
+  openDlg(d);
+}
+function maybeHow(L) {
+  if (!L || L.done || !HOW[L.kind] || P.prefs.noHow) return;
+  // Only new things pop up: a round you've never finished before, or a brand new round (Homing in) until you say no more.
+  const seen = (P.prefs.how = P.prefs.how || {})[L.kind] || 0, isNewRound = HOW_NEW.has(L.kind);
+  if (seen >= (isNewRound ? HOW_SHOWS_NEW : 1) || (!isNewRound && playedKind(L.kind))) return;
+  // wait for the boarding pass and any other screen to be dealt with first, then show it once
+  const t0 = performance.now();
+  const go = () => { if (lvl() !== L || L.done || L.tries && L.tries.length > (L.kind === 'home' ? 1 : 0) || howTouched > t0 || ($('inp') && $('inp').value)) return;   // already playing: never interrupt
+    if (document.querySelector('dialog[open]') || (!isPast() && P.prefs.boarded !== S.day) || (typeof Pin !== 'undefined' && Pin.flying && Pin.flying())) return setTimeout(go, 400);
+    P.prefs.how[L.kind] = seen + 1; persist(); howCard(L.kind); };
+  setTimeout(go, 300);
+}
 function render(animate) {
   $('no').textContent = S.day; $('date').textContent = dateOf(S.day);
   { const st = streak(); $('hstreak').hidden = st < 2 || isPast(); $('hstreak').innerHTML = ico('flame') + st; $('hstreak').title = st + '-day streak'; }
@@ -1370,7 +1489,7 @@ function render(animate) {
       return '<li class="fs' + (l.done ? ' done s-' + clsFor(l.pts, l.max) + (i === S.idx ? ' viewing' : '') : now ? ' now' : '') + '"' + (l.done ? ' data-rv="' + i + '" role="button" tabindex="0"' : '') + ' aria-label="' + GAMES[l.kind].name + ', ' + (l.done ? l.pts + ' of ' + l.max + '. Review this leg' : l.max + ' points') + '"><span class="fsn">' + (l.done ? l.pts : ico(l.kind)) + '</span><span class="fsl">' + GAMES[l.kind].short + '<small>' + (l.done ? '/' + l.max : l.max) + '</small></span></li>'; }).join('');
     const el = $('steps'), prev = el._prog; el.style.setProperty('--prog', prev == null ? prog : prev); if (prev !== prog) requestAnimationFrame(() => requestAnimationFrame(() => el.style.setProperty('--prog', prog))); el._prog = prog; }
   const L = lvl(), ex = expertFor(L), isNew = lastIdx !== S.idx; lastIdx = S.idx;
-  $('lvtag').innerHTML = 'Leg <b>' + (S.idx + 1) + '</b> of 5 · ' + L.max + ' points' + (L.kind === 'bigger' && !L.done ? ' · Pair <b>' + Math.min(L.cur + 1, 5) + '</b> of 5' : '') + (ex ? ' <span class="badge">' + ico('expert') + ' Expert</span>' : '');
+  $('lvtag').innerHTML = 'Leg <b>' + (S.idx + 1) + '</b> of 5 · ' + L.max + ' pts' + (L.kind === 'bigger' && !L.done ? ' · Pair <b>' + Math.min(L.cur + 1, 5) + '</b> of 5' : '') + (ex ? ' <span class="badge">' + ico('expert') + ' Expert</span>' : '');
   // hint button
   const hintable = L.kind !== 'bigger' && !(L.kind === 'odd' && L.options.length - L.tries.length <= 2) && !(L.kind === 'nb' && L.options.length - L.nbs.length < 3);
   $('bHint').hidden = L.done || !hintable;
@@ -1379,7 +1498,7 @@ function render(animate) {
   $('map').style.visibility = L.kind === 'outline' || L.kind === 'home' ? 'visible' : 'hidden';
   if (L.kind !== 'outline' && L.kind !== 'home') { const oz = document.querySelector('.ozoom'); if (oz) oz.hidden = true; }
   $('pinWrap').hidden = L.kind !== 'pin';
-  $('pane').innerHTML = ''; $('pane').classList.remove('scroll'); $('pane').hidden = ['outline', 'pin', 'home'].includes(L.kind); $('chips').innerHTML = ''; $('chips').classList.toggle('hs', L.kind === 'home');
+  $('pane').innerHTML = ''; $('pane').classList.remove('scroll'); $('pane').hidden = ['outline', 'pin', 'home'].includes(L.kind); $('chips').innerHTML = ''; $('chips').classList.toggle('hs', L.kind === 'home'); $('hmeter').hidden = true;
   $('form').hidden = L.done || !(L.kind === 'outline' || L.kind === 'home' || L.kind === 'rare' || (ex && L.kind !== 'capital'));
   $('gtries').hidden = L.done || (L.kind !== 'outline' && L.kind !== 'home');
   $('capForm').hidden = L.done || !(ex && L.kind === 'capital');
@@ -1387,6 +1506,9 @@ function render(animate) {
   $('bLock').hidden = L.kind !== 'pin' || L.done; $('bLock').disabled = L.kind === 'pin' && Pin.busy();
   $('msg').textContent = '';
   VIEWS[L.kind](L, animate, isNew);
+  if (HOW[L.kind] && !L.done) $('lvtag').insertAdjacentHTML('afterbegin', '<button class="lvhow" id="bHowK" aria-label="How to play this round">?</button>');
+  if ($('bHowK')) $('bHowK').onclick = e => { e.stopPropagation(); howCard(L.kind); };
+  if (isNew) maybeHow(L);
   // hint chip (shared)
   const H = hint2() && !L.hintNote && HINT2[L.kind] ? HINT2[L.kind] : HINT_TEXT[L.kind];
   if (L.hint && H) $('chips').insertAdjacentHTML('beforeend', '<span class="chip hintchip">' + ico('hint') + ' ' + (L.hintNote || H(L, ex)) + '</span>');
@@ -1515,18 +1637,19 @@ const VIEWS = {
   outline(L, animate) {
     const misses = L.tries.filter(g => g !== L.code).length, A = byCode.get(L.code), tint = {};
     for (const g of L.tries) if (g !== L.code) tint[g] = guessFeedback(g, L.code).cls;
-    outline.set({hide: false, focus: null, code: L.code, zoom: L.done ? .5 : [0, .4, .75][Math.min(misses, 2)], others: misses || L.done ? 1 : 0, labels: [...L.tries.filter(g => g !== L.code), ...(misses >= 2 || L.done ? A.b : [])], tint, reveal: L.done && L.pts > 0}, animate);
+    outline.set({hide: false, focus: null, globe: 0, keep: false, code: L.code, zoom: L.done ? .5 : [0, .4, .75][Math.min(misses, 2)], others: misses || L.done ? 1 : 0, labels: [...L.tries.filter(g => g !== L.code), ...(misses >= 2 || L.done ? A.b : [])], tint, reveal: L.done && L.pts > 0}, animate);
     $('chips').innerHTML = L.tries.filter(g => g !== L.code).map(g => { const f = guessFeedback(g, L.code), c = byCode.get(g); return '<span class="chip c-' + f.cls + '">' + flag(g) + ' ' + esc(c.n) + ' · ' + (f.border ? 'touching' : fmtKm(f.km)) + ' ' + arrow(f.deg) + '</span>'; }).join('');
     $('inp').placeholder = L.tries.length ? 'Try again' : 'Name this country';
     const g = L.tries.length; $('gtries').innerHTML = 'Guess <b>' + Math.min(g + 1, 3) + ' of 3</b>' + [0, 1, 2].map(j => '<i class="' + (j < g ? 'used' : j === g ? 'now' : '') + '"></i>').join('') + (g === 2 ? '<span>Last guess</span>' : '');
   },
   home(L, animate) {
-    const tint = {[L.start]: 'accent'}, all = [L.start, ...L.tries], fb = c => guessFeedback(c, L.code);
-    for (const g of L.tries) tint[g] = g === L.code ? 'hit' : fb(g).cls;
-    const last = L.tries.length ? L.tries[L.tries.length - 1] : L.start;
-    outline.set({code: L.code, focus: L.done ? L.code : last, zoom: L.done ? .55 : .9, others: 1, hide: !L.done, reveal: L.done && L.pts > 0, labels: all.filter(c => c !== L.code), tint}, animate);
-    const rows = all.filter(c => c !== L.code).map(c => ({c, f: fb(c)})).sort((a, b) => a.f.km - b.f.km);
-    $('chips').innerHTML = rows.map(({c, f}) => '<span class="chip c-' + (c === L.start ? 'start' : f.cls) + '">' + flag(c) + ' ' + esc(byCode.get(c).n) + (c === L.start ? ' <small>landed here</small>' : '') + ' · ' + (f.border ? 'next door' : fmtKm(f.km)) + ' ' + arrow(f.deg) + '</span>').join('');
+    const all = [L.start, ...L.tries], fb = c => guessFeedback(c, L.code), tint = {};
+    for (const g of all) tint[g] = g === L.code ? 'hit' : heatCol(fb(g));
+    const last = L.tries.length ? L.tries[L.tries.length - 1] : L.start, miss = all.filter(c => c !== L.code);
+    outline.set({code: L.code, focus: L.done ? L.code : last, zoom: .55, globe: L.done ? 0 : .95, keep: !L.done && L.tries.length > 0, others: 1, hide: !L.done, reveal: L.done && L.pts > 0, labels: miss, tint}, animate);
+    const rows = miss.map(c => ({c, f: fb(c)})).sort((a, b) => a.f.km - b.f.km);
+    $('chips').innerHTML = rows.map(({c, f}, i) => '<span class="chip" style="background:color-mix(in srgb,' + heatCol(f) + ' 18%,transparent)">' + (i === 0 && rows.length > 1 ? '<b>Closest</b> ' : '') + flag(c) + ' ' + esc(byCode.get(c).n) + ' · ' + (f.border ? 'next door' : fmtKm(f.km)) + ' ' + arrow(f.deg) + '</span>').join('');
+    homeMeter(L, last);
     const n = L.tries.length; $('inp').placeholder = n ? 'Next guess' : 'Guess a country';
     $('gtries').innerHTML = 'Guess <b>' + Math.min(n + 1, HOME_MAX) + ' of ' + HOME_MAX + '</b><span>Worth ' + Math.round(L.max * HOME_WORTH[Math.min(n, HOME_MAX - 1)]) + '</span>';
   },
@@ -2144,11 +2267,13 @@ async function showResults() {
 const pctIn = (xp, r) => r.next ? Math.round((xp - r.min) / (r.next - r.min) * 100) : 100;
 const nextLine = (xp, r) => r.next ? (r.next - xp).toLocaleString() + ' XP to <b>' + r.nextName + '</b> · ' + xp.toLocaleString() + ' XP total' : 'Top rank. The world is yours.';
 
-$('bResults').onclick = showResults; $('bScore').onclick = () => allDone() ? showResults() : toast('Finish all five to see your score');
+$('bResults').onclick = showResults; $('bScore').onclick = $('scorePill').onclick = () => allDone() ? showResults() : toast('Finish all five to see your score');
+$('scorePill').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('scorePill').click(); } };
 $('bHelp').onclick = () => openDlg($('dHelp'));
 $('bBook').onclick = openBook;
 $('bLeagues').onclick = () => openLeagues();
-$('bSet').onclick = () => { $('tExpert').setAttribute('aria-checked', !!prefs.expert); $('tSound').setAttribute('aria-checked', prefs.sound !== false); openDlg($('dSet')); renderAll(); };
+$('bSet').onclick = () => { $('tExpert').setAttribute('aria-checked', !!prefs.expert); $('tSound').setAttribute('aria-checked', prefs.sound !== false); $('tHow').setAttribute('aria-checked', !prefs.noHow); openDlg($('dSet')); renderAll(); };
+$('tHow').onclick = () => { prefs.noHow = !prefs.noHow; if (!prefs.noHow) prefs.how = {}; persist(); $('tHow').setAttribute('aria-checked', !prefs.noHow); };
 $('tSound').onclick = () => { prefs.sound = prefs.sound === false; persist(); $('tSound').setAttribute('aria-checked', prefs.sound !== false); if (prefs.sound !== false) FX.sfx.right(); };
 document.querySelectorAll('.how i').forEach(el => { const m = el.textContent.match(/^__(\w+)__$/); if (m) el.innerHTML = ico(m[1]); });
 $('tExpert').onclick = () => { prefs.expert = !prefs.expert; persist(); $('tExpert').setAttribute('aria-checked', prefs.expert); render(false); toast(prefs.expert ? 'Expert mode on' : 'Expert mode off'); };

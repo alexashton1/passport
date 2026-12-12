@@ -26,7 +26,9 @@ window.GK = (() => {
   const R = 6371, rad = d => d * Math.PI / 180;
   function distKm(a, b) { const [la1, lo1] = a, [la2, lo2] = b; const h = Math.sin(rad(la2 - la1) / 2) ** 2 + Math.cos(rad(la1)) * Math.cos(rad(la2)) * Math.sin(rad(lo2 - lo1) / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); }
   function bearing(a, b) { const [la1, lo1] = a.map(rad), [la2, lo2] = b.map(rad); const y = Math.sin(lo2 - lo1) * Math.cos(la2), x = Math.cos(la1) * Math.sin(la2) - Math.sin(la1) * Math.cos(la2) * Math.cos(lo2 - lo1); return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360; }
-  const ARROWS = ['↑', '↗', '→', '↘', '↓', '↙', '←', '↖'].map(a => a + '\uFE0E')   // text arrows, not emoji, DIRS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
+  const ARROWS = ['↑', '↗', '→', '↘', '↓', '↙', '←', '↖'].map(a => a + '\uFE0E');   // text arrows, not emoji
+  const DIRS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
+  function dest(la, lo, deg, km) { const d = km / R, t = rad(deg), p1 = rad(la), l1 = rad(lo), p2 = Math.asin(Math.sin(p1) * Math.cos(d) + Math.cos(p1) * Math.sin(d) * Math.cos(t)), l2 = l1 + Math.atan2(Math.sin(t) * Math.sin(d) * Math.cos(p1), Math.cos(d) - Math.sin(p1) * Math.sin(p2)); return [p2 * 180 / Math.PI, l2 * 180 / Math.PI]; }
   const arrow = deg => ARROWS[Math.round(deg / 45) % 8], dirWord = deg => DIRS[Math.round(deg / 45) % 8];
   const fmtKm = km => km < 50 ? '<50 km' : (Math.round(km / 10) * 10).toLocaleString() + ' km';
   const clusterCache = new Map();
@@ -143,7 +145,8 @@ window.GK = (() => {
     // once the map has zoomed out (after a wrong guess, or when reviewing) players can spin and zoom it themselves
     let baseRot = [0, 0], user = {rot: null, k: 1};
     const live = () => st.others > 0;
-    const st = {code: null, zoom: 0, others: 0, labels: [], tint: {}, reveal: false, hide: false, focus: null};   // hide: keep the answer secret (Homing in); focus: centre on another country
+    const st = {code: null, zoom: 0, others: 0, labels: [], tint: {}, reveal: false, hide: false, focus: null, globe: 0, arrows: []};   // arrows: [{from: [lat, lon], deg, col, strong}] point the way from a guess   // globe: a fixed share of the whole globe, whatever country is in focus
+    let animRot = null, pending = null, fling = 0;   // hide: keep the answer secret (Homing in); focus: centre on another country
     const F = () => st.focus || st.code;
     function levels(code) {
       const cl = cluster(code); baseRot = [-cl.center[0], -cl.center[1]]; proj.rotate(baseRot);
@@ -155,7 +158,7 @@ window.GK = (() => {
       if (!st.code || !W) return;
       const cl = cluster(st.code);
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H);
-      proj.rotate(user.rot || baseRot).scale(view.scale * user.k).translate([W / 2, H / 2]);
+      proj.rotate(animRot || user.rot || baseRot).scale(view.scale * user.k).translate([W / 2, H / 2]);
       if (view.others > .01) {
         ctx.globalAlpha = view.others;
         ctx.beginPath(); path({type: 'Sphere'}); ctx.fillStyle = colors.ocean; ctx.fill();
@@ -165,6 +168,16 @@ window.GK = (() => {
         ctx.globalAlpha = 1;
       }
       if (!st.hide || st.reveal) { ctx.beginPath(); path(view.others > .5 ? cl.f : cl.geom); ctx.fillStyle = st.reveal ? colors.hit : colors.target; ctx.fill(); }   // close-up: main landmass only
+      // direction arrows: a fixed length on screen, so they tell you which way but never how far
+      if (st.arrows.length && view.others > .5) { const cLL = proj.invert([W / 2, H / 2]), kmPx = R / (view.scale * user.k);
+        for (const a of st.arrows) { const [la, lo] = a.from, f = [lo, la]; if (cLL && G.geoDistance(cLL, f) > 1.5) continue;
+          const len = (a.strong ? 74 : 48) * kmPx, from = dest(la, lo, a.deg, 15 * kmPx), to = dest(la, lo, a.deg, 15 * kmPx + len), pts = Array.from({length: 13}, (_, i) => dest(la, lo, a.deg, 15 * kmPx + len * i / 12));
+          const P = pts.map(q => proj([q[1], q[0]])); if (P.some(q => !q)) continue;
+          ctx.globalAlpha = a.strong ? 1 : .55; ctx.strokeStyle = a.col; ctx.fillStyle = a.col; ctx.lineCap = 'round'; ctx.lineWidth = a.strong ? 4 : 2.5;
+          ctx.beginPath(); P.slice(0, -1).forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.stroke();
+          const e = P[12], b = P[10], ang = Math.atan2(e[1] - b[1], e[0] - b[0]), hs = a.strong ? 13 : 9;
+          ctx.beginPath(); ctx.moveTo(e[0] + Math.cos(ang) * 3, e[1] + Math.sin(ang) * 3); ctx.lineTo(e[0] - Math.cos(ang - .5) * hs, e[1] - Math.sin(ang - .5) * hs); ctx.lineTo(e[0] - Math.cos(ang + .5) * hs, e[1] - Math.sin(ang + .5) * hs); ctx.closePath(); ctx.fill();
+          ctx.globalAlpha = 1; } }
       // labels
       const centerLL = proj.invert([W / 2, H / 2]); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; const placed = [];
       const labs = [...st.labels.map(c => [c, false]), ...(st.reveal ? [[st.code, true]] : [])];
@@ -180,36 +193,55 @@ window.GK = (() => {
       }
     }
     function set(next, animate = true) {
-      Object.assign(st, next); user = {rot: null, k: 1}; ctrls.hidden = !live(); if (!W) return;
-      const sc = levels(F())(st.zoom), target = {scale: sc, others: st.others};
-      if (!animate || matchMedia('(prefers-reduced-motion: reduce)').matches) { Object.assign(view, target); draw(); return; }
-      cancelAnimationFrame(raf); const from = {...view}, t0 = performance.now(), ms = 850, ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      const step = now => { const t = Math.min(1, (now - t0) / ms), e = ease(t); view.scale = Math.exp(Math.log(from.scale) + (Math.log(target.scale) - Math.log(from.scale)) * e); view.others = from.others + (target.others - from.others) * e; draw(); if (t < 1) raf = requestAnimationFrame(step); };
+      const prevRot = (animRot || user.rot || baseRot).slice(), keepK = next.keep ? user.k : 1;
+      Object.assign(st, {arrows: []}, next); user = {rot: null, k: keepK}; animRot = null; ctrls.hidden = !live(); if (!W) return;
+      const lv = levels(F()), sc = st.globe ? (Math.min(W, H) / 2 - 14) * st.globe : lv(st.zoom), target = {scale: sc, others: st.others};
+      // turn smoothly to the new focus rather than jumping there
+      const swing = G.geoDistance([-prevRot[0], -prevRot[1]], [-baseRot[0], -baseRot[1]]) > .001 ? G.geoInterpolate([-prevRot[0], -prevRot[1]], [-baseRot[0], -baseRot[1]]) : null;
+      if (!animate || matchMedia('(prefers-reduced-motion: reduce)').matches) { cancelAnimationFrame(raf); pending = null; Object.assign(view, target); draw(); return; }
+      cancelAnimationFrame(raf); pending = {...target}; const from = {...view}, t0 = performance.now(), ms = 850, ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const step = now => { const t = Math.min(1, (now - t0) / ms), e = ease(t); view.scale = Math.exp(Math.log(from.scale) + (Math.log(target.scale) - Math.log(from.scale)) * e); view.others = from.others + (target.others - from.others) * e; if (swing) { const q = swing(e); animRot = t < 1 ? [-q[0], -q[1]] : null; } draw(); if (t < 1) raf = requestAnimationFrame(step); else pending = null; };
       raf = requestAnimationFrame(step);
     }
-    function resize() { const r = canvas.getBoundingClientRect(); DPR = Math.min(devicePixelRatio || 1, 2.5); W = r.width; H = r.height; canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR); if (st.code) { view.scale = levels(F())(st.zoom); view.others = st.others; draw(); } }
+    function resize() { const r = canvas.getBoundingClientRect(); DPR = Math.min(devicePixelRatio || 1, 2.5); W = r.width; H = r.height; canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR); if (st.code) { const lv = levels(F()); view.scale = st.globe ? (Math.min(W, H) / 2 - 14) * st.globe : lv(st.zoom); view.others = st.others; draw(); } }
     new ResizeObserver(resize).observe(canvas);
     // drag to spin, pinch or scroll to zoom, plus the same zoom buttons as the pin game
     const ctrls = document.createElement('div'); ctrls.className = 'zoom ozoom'; ctrls.hidden = true;
     ctrls.innerHTML = '<button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="home" aria-label="Back to the start" style="font-size:14px">⤢</button>';
     canvas.parentElement.appendChild(ctrls);
     const kRange = k => { const whole = (Math.min(W, H) / 2 - 14) * .85, close = st.hide ? (Math.min(W, H) / 2) * 16 : levels(F())(0) * 2.5; return Math.max(whole / view.scale, Math.min(close / view.scale, k)); };
-    const zoomBy = (f, ease) => { if (!live()) return; const to = kRange(user.k * f);
+    const zoomBy = (f, ease) => { if (!live()) return; settle(); const to = kRange(user.k * f);
       if (!ease || matchMedia('(prefers-reduced-motion: reduce)').matches) { user.k = to; draw(); return; }
       const from = user.k, t0 = performance.now(); cancelAnimationFrame(raf); const step = now => { const t = Math.min(1, (now - t0) / 260); user.k = from * Math.pow(to / from, 1 - Math.pow(1 - t, 3)); draw(); if (t < 1) raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); };
     ctrls.onclick = e => { const b = e.target.closest('[data-z]'); if (!b) return; const z = b.dataset.z;
-      if (z === 'home') { user = {rot: null, k: 1}; draw(); } else zoomBy(z === 'in' ? 2 : .5, true); };
-    const pts = new Map(); let last = null, pinch = 0;
-    canvas.addEventListener('pointerdown', e => { if (!live()) return; canvas.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); cancelAnimationFrame(raf); last = null; pinch = 0; });
+      if (z === 'home') { settle(); const r0 = rotNow(), k0 = user.k, t0 = performance.now(), sw = G.geoInterpolate([-r0[0], -r0[1]], [-baseRot[0], -baseRot[1]]); const step = t => { const q = Math.min(1, (t - t0) / 500), e = 1 - Math.pow(1 - q, 3), c = sw(e); user.rot = q < 1 ? [-c[0], -c[1]] : null; user.k = k0 * Math.pow(1 / k0, e); draw(); if (q < 1) raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); } else zoomBy(z === 'in' ? 2 : .5, true); };
+    // gestures. A touch first settles any transition, so the view never freezes halfway.
+    const settle = () => { cancelAnimationFrame(raf); cancelAnimationFrame(fling); fling = 0; if (pending) { Object.assign(view, pending); pending = null; } if (animRot) { user.rot = animRot; animRot = null; } };
+    const rotNow = () => (user.rot || baseRot).slice();
+    // zoom about a point on screen (between the fingers, or under the mouse) so it stays put
+    const zoomAt = (to, fx, fy) => { proj.rotate(rotNow()).scale(view.scale * user.k).translate([W / 2, H / 2]); const a = proj.invert([fx, fy]);
+      user.k = to; if (!a) { draw(); return; } proj.rotate(rotNow()).scale(view.scale * user.k); const b = proj.invert([fx, fy]);
+      if (b) { const r = rotNow(); r[0] += a[0] - b[0]; r[1] = Math.max(-85, Math.min(85, r[1] + a[1] - b[1])); user.rot = r; } draw(); };
+    const pts = new Map(); let last = null, pinch = 0, vel = [0, 0], tMove = 0, down = null, lastTap = 0;
+    const pos = e => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    canvas.addEventListener('pointerdown', e => { if (!live()) return; settle(); canvas.setPointerCapture(e.pointerId); const p = pos(e); pts.set(e.pointerId, p); last = null; pinch = 0; vel = [0, 0]; down = pts.size === 1 ? {p, t: performance.now(), moved: false} : null; });
     canvas.addEventListener('pointermove', e => {
-      if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]); const v = [...pts.values()];
-      if (v.length >= 2) { const d = Math.hypot(v[0][0] - v[1][0], v[0][1] - v[1][1]); if (pinch) { user.k = kRange(user.k * d / pinch); draw(); } pinch = d; last = null; return; }
-      const p = v[0]; if (last) { const deg = 57.3 / (view.scale * user.k), r = (user.rot || baseRot).slice(); r[0] += (p[0] - last[0]) * deg; r[1] = Math.max(-85, Math.min(85, r[1] - (p[1] - last[1]) * deg)); user.rot = r; draw(); } last = p;
+      if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, pos(e)); const v = [...pts.values()];
+      if (v.length >= 2) { const d = Math.hypot(v[0][0] - v[1][0], v[0][1] - v[1][1]), m = [(v[0][0] + v[1][0]) / 2, (v[0][1] + v[1][1]) / 2]; if (pinch) zoomAt(kRange(user.k * d / pinch), m[0], m[1]); pinch = d; last = null; down = null; return; }
+      const p = v[0]; if (down && Math.hypot(p[0] - down.p[0], p[1] - down.p[1]) > 6) down.moved = true;
+      if (last) { const deg = 57.3 / (view.scale * user.k), r = rotNow(), dx = (p[0] - last[0]) * deg, dy = -(p[1] - last[1]) * deg; r[0] += dx; r[1] = Math.max(-85, Math.min(85, r[1] + dy)); user.rot = r;
+        const now = performance.now(), dt = Math.max(8, now - tMove); tMove = now; vel = [vel[0] * .4 + dx / dt * 16 * .6, vel[1] * .4 + dy / dt * 16 * .6]; draw(); } last = p;
     });
-    const up = e => { pts.delete(e.pointerId); last = null; if (pts.size < 2) pinch = 0; };
+    const up = e => { if (!pts.has(e.pointerId)) return; pts.delete(e.pointerId); last = null; if (pts.size < 2) pinch = 0; if (pts.size) return;
+      const now = performance.now();
+      if (down && !down.moved && now - down.t < 400 && e.type === 'pointerup' && e.pointerType !== 'mouse') { if (now - lastTap < 320) { lastTap = 0; const p = pos(e), from = user.k, to = kRange(user.k * 2), t0 = now; const step = t => { const q = Math.min(1, (t - t0) / 260); zoomAt(from * Math.pow(to / from, 1 - Math.pow(1 - q, 3)), p[0], p[1]); if (q < 1) raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); } else lastTap = now; }
+      else if (now - tMove < 70 && Math.hypot(...vel) > .05 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {   // let a flick carry on and slow down
+        const glide = () => { vel = [vel[0] * .92, vel[1] * .92]; const r = rotNow(); r[0] += vel[0]; r[1] = Math.max(-85, Math.min(85, r[1] + vel[1])); user.rot = r; draw(); fling = Math.hypot(...vel) > .01 ? requestAnimationFrame(glide) : 0; };
+        fling = requestAnimationFrame(glide); }
+      down = null; };
     canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
-    canvas.addEventListener('wheel', e => { if (!live()) return; e.preventDefault(); zoomBy(Math.exp(-e.deltaY * .0015)); }, {passive: false});
-    canvas.addEventListener('dblclick', e => { if (live()) zoomBy(2, true); });
+    canvas.addEventListener('wheel', e => { if (!live()) return; e.preventDefault(); settle(); const p = pos(e); zoomAt(kRange(user.k * Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0018))), p[0], p[1]); }, {passive: false});
+    canvas.addEventListener('dblclick', e => { if (live() && e.pointerType !== 'touch') { const p = pos(e); settle(); zoomAt(kRange(user.k * 2), p[0], p[1]); } });
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { colors = readColors(); draw(); });
     return {set, redraw: draw};
   }
