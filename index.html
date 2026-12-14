@@ -22,7 +22,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Passport","description":"Free daily geography game: five challenges a day, collect all 195 countries.","genre":["Puzzle","Educational"],"gamePlatform":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=56">
+<link rel="stylesheet" href="common.css?v=57">
 <style>
 [hidden]{display:none!important}
 :root{--accent:#7A2E3B}
@@ -76,6 +76,8 @@
 @keyframes stamp{0%{transform:rotate(-12deg) scale(2.2);opacity:0}100%{transform:rotate(-12deg) scale(1);opacity:.9}}
 .lvtag{position:absolute;left:10px;top:10px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:5px 10px;border-radius:99px;font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;z-index:4}
 .lvtag b{color:var(--ink)}
+/* Homing in: the guesses row scrolls sideways; a soft fade at the edge shows there is more */
+.chips.hs.more{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
 /* Homing in: hot and cold meter */
 .hmeter{margin:10px 0 2px;padding:10px 12px 11px;border-radius:16px;background:var(--surface);box-shadow:var(--shadow)}
 .hmeter .hm-line{display:flex;align-items:center;gap:10px;font:600 15px/1.3 var(--sans);color:var(--ink)}
@@ -651,9 +653,9 @@ main{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}main::-web
 <dialog id="dLounge"></dialog>
 <dialog id="dHow" class="howdlg"></dialog>
 
-<script src="config.js"></script><script src="geo.js?v=56"></script><script src="data.js?v=56"></script><script src="flags.js?v=56"></script><script src="common.js?v=56"></script>
+<script src="config.js"></script><script src="geo.js?v=57"></script><script src="data.js?v=57"></script><script src="flags.js?v=57"></script><script src="common.js?v=57"></script>
 <script>/* every release asks for its own copy of each file (?v=), so a phone can never mix a new page with old code. If that ever still happens, reload once. */
-if (!window.GK || GK.BUILD !== 56) { try { if (sessionStorage.getItem('pp-fix') !== '56') { sessionStorage.setItem('pp-fix', '56'); location.reload(); } } catch (e) {} }</script>
+if (!window.GK || GK.BUILD !== 57) { try { if (sessionStorage.getItem('pp-fix') !== '57') { sessionStorage.setItem('pp-fix', '57'); location.reload(); } } catch (e) {} }</script>
 <script>
 (() => {
 'use strict';
@@ -1511,7 +1513,7 @@ function render(animate) {
   $('map').style.visibility = L.kind === 'outline' || L.kind === 'home' ? 'visible' : 'hidden';
   if (L.kind !== 'outline' && L.kind !== 'home') { const oz = document.querySelector('.ozoom'); if (oz) oz.hidden = true; }
   $('pinWrap').hidden = L.kind !== 'pin';
-  $('pane').innerHTML = ''; $('pane').classList.remove('scroll'); $('pane').hidden = ['outline', 'pin', 'home'].includes(L.kind); $('chips').innerHTML = ''; $('chips').classList.toggle('hs', L.kind === 'home'); $('hmeter').hidden = true;
+  $('pane').innerHTML = ''; $('pane').classList.remove('scroll'); $('pane').hidden = ['outline', 'pin', 'home'].includes(L.kind); $('chips').innerHTML = ''; $('chips').classList.toggle('hs', L.kind === 'home'); $('chips').classList.remove('more'); $('hmeter').hidden = true;
   $('form').hidden = L.done || !(L.kind === 'outline' || L.kind === 'home' || L.kind === 'rare' || (ex && L.kind !== 'capital'));
   $('gtries').hidden = L.done || (L.kind !== 'outline' && L.kind !== 'home');
   $('capForm').hidden = L.done || !(ex && L.kind === 'capital');
@@ -1521,7 +1523,7 @@ function render(animate) {
   try { VIEWS[L.kind](L, animate, isNew); }
   catch (e) {   // a round that fails to draw must never leave the last round's screen behind: reload once, cleanly
     console.error(e); try { if (sessionStorage.getItem('pp-err') !== String(S.day)) { sessionStorage.setItem('pp-err', String(S.day)); toast('Refreshing the game…'); return setTimeout(() => location.reload(), 600); } } catch (_) {}
-    throw e; }
+    setTimeout(() => { throw e; }); }   // still report it, but carry on so the buttons and cards below always match this leg
   if (HOW[L.kind] && !L.done) $('lvtag').insertAdjacentHTML('afterbegin', '<button class="lvhow" id="bHowK" aria-label="How to play this round">?</button>');
   if ($('bHowK')) $('bHowK').onclick = e => { e.stopPropagation(); howCard(L.kind); };
   if (isNew) maybeHow(L);
@@ -1666,6 +1668,7 @@ const VIEWS = {
     const rows = miss.map(c => ({c, f: fb(c)})).sort((a, b) => a.f.km - b.f.km);
     $('chips').innerHTML = rows.map(({c, f}, i) => '<span class="chip" style="background:color-mix(in srgb,' + heatCol(f) + ' 18%,transparent)">' + (i === 0 && rows.length > 1 ? '<b>Closest</b> ' : '') + flag(c) + ' ' + esc(byCode.get(c).n) + ' · ' + (f.border ? 'next door' : fmtKm(f.km)) + ' ' + arrow(f.deg) + '</span>').join('');
     homeMeter(L, last);
+    { const ch = $('chips'), fade = () => ch.classList.toggle('more', ch.scrollWidth - ch.clientWidth - ch.scrollLeft > 4); ch.scrollLeft = 0; requestAnimationFrame(fade); ch.onscroll = fade; }
     const n = L.tries.length; $('inp').placeholder = n ? 'Next guess' : 'Guess a country';
     $('gtries').innerHTML = 'Guess <b>' + Math.min(n + 1, HOME_MAX) + ' of ' + HOME_MAX + '</b><span>Worth ' + Math.round(L.max * HOME_WORTH[Math.min(n, HOME_MAX - 1)]) + '</span>';
   },
