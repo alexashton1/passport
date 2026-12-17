@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Passport: a daily geography trip in five legs</title>
+<title>Daily Geography Quiz: Play Free | Passport</title>
 <meta name="description" content="Passport is a free daily geography game. Five quick challenges (outlines, flags, capitals, borders, maps), each harder than the last. Fill your passport with all 195 countries.">
 <meta name="theme-color" content="#7A2E3B">
-<meta property="og:title" content="Passport: a daily geography trip in five legs">
+<meta property="og:title" content="Daily Geography Quiz: Play Free | Passport">
 <meta property="og:description" content="Five quick geography challenges a day. Score up to 1,000, collect all 195 countries, and beat your group chat.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://playpassport.club/">
@@ -22,7 +22,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Passport","description":"Free daily geography game: five challenges a day, collect all 195 countries.","genre":["Puzzle","Educational"],"gamePlatform":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=57">
+<link rel="stylesheet" href="common.css?v=58">
 <style>
 [hidden]{display:none!important}
 :root{--accent:#7A2E3B}
@@ -544,7 +544,8 @@ main{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}main::-web
 @container (max-height:360px){.pane{gap:7px;padding-top:42px}.pane .q{font-size:21px}.flagimg{width:min(46%,190px)}.rvwrap{width:min(58%,220px)}.flagimg.sm{width:min(24%,96px);margin-bottom:0}}
 @container (max-height:290px){.pane .q{font-size:19px}.flagimg.sm{display:none}.rvwrap{width:min(46%,170px)}.flagimg{width:min(38%,150px)}}
 .quick-row{flex-wrap:wrap}.quick-row .btn{flex:1 1 auto;white-space:nowrap;text-overflow:clip}
-@media (max-width:350px){.brand .word{display:none}.bar .ib{width:34px}}
+h1.brand{margin:0 auto 0 0;font:inherit;line-height:1}.brand .wordwrap{display:flex;flex-direction:column;gap:3px}.brand .tag{font:700 9.5px/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+@media (max-width:350px){.brand .wordwrap{display:none}.bar .ib{width:34px}}
 </style>
 </head>
 <body>
@@ -557,7 +558,7 @@ main{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}main::-web
 <feComposite in="d" in2="m" operator="in"/>
 </filter></defs></svg>
 <header><div class="bar">
-  <div class="brand"><span class="mark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(45deg)"><path d="M12 2.3c.95 0 1.55 1.05 1.55 2.4v4.1l7.2 4.3v2l-7.2-2.2v4.5l2.1 1.6v1.6L12 19.5l-3.65 1.1V19l2.1-1.6v-4.5l-7.2 2.2v-2l7.2-4.3V4.7c0-1.35.6-2.4 1.55-2.4z" fill="currentColor" stroke="none"/></svg></span><span class="word">Passport</span><span class="proto js-proto">Prototype</span></div>
+  <h1 class="brand"><span class="mark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(45deg)"><path d="M12 2.3c.95 0 1.55 1.05 1.55 2.4v4.1l7.2 4.3v2l-7.2-2.2v4.5l2.1 1.6v1.6L12 19.5l-3.65 1.1V19l2.1-1.6v-4.5l-7.2 2.2v-2l7.2-4.3V4.7c0-1.35.6-2.4 1.55-2.4z" fill="currentColor" stroke="none"/></svg></span><span class="wordwrap"><span class="word">Passport</span><span class="tag">Daily geography quiz</span></span><span class="proto js-proto">Prototype</span></h1>
   <button class="ib" id="bLounge" data-lgopen="hub" aria-label="The Lounge: bonus games"><svg viewBox="0 0 24 24"><path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></svg></button>
   <button class="ib" id="bLeagues" aria-label="Leagues"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20.5h7M10 17h4"/></svg></button>
   <button class="ib" id="bBook" aria-label="My passport book"><svg viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v16H6.5A1.5 1.5 0 0 0 5 20.5z"/><path d="M5 20.5A1.5 1.5 0 0 0 6.5 22H19v-3"/><circle cx="12" cy="10.5" r="3"/></svg></button>
@@ -577,7 +578,7 @@ main{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}main::-web
     <div id="pinWrap" hidden>
       <canvas id="pinmap" tabindex="0" role="img" aria-label="Blank globe with a crosshair. Drag or use the arrow keys to spin it, pinch or press plus and minus to zoom, then drop your pin where the crosshair sits."></canvas>
       <div class="xh gone" id="xh" aria-hidden="true"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="26" fill="none" stroke="var(--ink)" stroke-opacity=".38" stroke-width="1.5"/><g class="arc"><circle cx="42" cy="42" r="26" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-dasharray="22 59.7" transform="rotate(-56 42 42)"/></g><g class="tk" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"><path d="M42 4v9M42 71v9M4 42h9M71 42h9"/></g><circle cx="42" cy="42" r="4" fill="var(--accent)" stroke="#D9A21B" stroke-width="1.8"/></svg></div>
-      <div class="xhint gone" id="xhint">Spin the globe to line up the crosshair</div>
+      <div class="xhint gone" id="xhint">Spin the globe to line up the crosshair inside the country</div>
       <div class="find" id="find"></div>
       <div class="zoom"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">−</button><button id="zReset" aria-label="Whole world" style="font-size:14px">⤢</button></div>
     </div>
@@ -608,7 +609,7 @@ main{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}main::-web
   <p>Every day is a trip in five legs, each a different geography challenge. Each leg is harder than the last and worth more: <b>100, 150, 200, 250, 300</b>. Up to <b>1,000</b> points a day.</p>
   <div class="how">
     <div><i>__explorer__</i><span><b>Climb the ranks.</b> Every point is XP. Start as a Tourist, finish as a Legend.</span></div>
-    <div><i>__outline__</i><span><b>Lots of kinds of challenge.</b> Outlines, flags that start blurred, capitals, borders, neighbours, bigger or smaller, putting countries in order, Rare find (where the less obvious answer scores more), Homing in (find a country from how far away and which way each guess is) and dropping a pin on the globe.</span></div>
+    <div><i>__outline__</i><span><b>Lots of kinds of challenge.</b> Outlines, flags that start blurred, capitals, borders, neighbours, bigger or smaller, putting countries in order, Rare find (where less well known answers score more, using a fixed ranking of how familiar each country is), Homing in (find a country from how far away and which way each guess is) and dropping a pin on the globe.</span></div>
     <div><i>__check__</i><span><b>How scoring works.</b> Full points first time. Outlines give you three guesses and zoom out after each miss; the other questions give you two tries. Second tries and wrong guesses still earn something if you were close. Every day ends with a pin worth 300: the closer you land, the more you score. The pin starts the week friendly and saves the tiny countries for the weekend.</span></div>
     <div><i>__hint__</i><span><b>Stuck?</b> A hint costs a quarter of that leg’s points. It gives you something new for where you are, and gets stronger with each wrong guess.</span></div>
     <div><i>__book__</i><span><b>Fill your passport.</b> Get a country right and it’s stamped into your passport for good. In Bigger, the winner of every pair you get right is stamped. Can you collect all 195?</span></div>
@@ -653,9 +654,9 @@ main{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}main::-web
 <dialog id="dLounge"></dialog>
 <dialog id="dHow" class="howdlg"></dialog>
 
-<script src="config.js"></script><script src="geo.js?v=57"></script><script src="data.js?v=57"></script><script src="flags.js?v=57"></script><script src="common.js?v=57"></script>
+<script src="config.js"></script><script src="geo.js?v=58"></script><script src="data.js?v=58"></script><script src="flags.js?v=58"></script><script src="common.js?v=58"></script>
 <script>/* every release asks for its own copy of each file (?v=), so a phone can never mix a new page with old code. If that ever still happens, reload once. */
-if (!window.GK || GK.BUILD !== 57) { try { if (sessionStorage.getItem('pp-fix') !== '57') { sessionStorage.setItem('pp-fix', '57'); location.reload(); } } catch (e) {} }</script>
+if (!window.GK || GK.BUILD !== 58) { try { if (sessionStorage.getItem('pp-fix') !== '58') { sessionStorage.setItem('pp-fix', '58'); location.reload(); } } catch (e) {} }</script>
 <script>
 (() => {
 'use strict';
@@ -707,6 +708,17 @@ function playerId() {
   return P.prefs.pid;
 }
 // today's scoreboard: submit once, then ask how many scored lower
+/* Funnel counts. Only a running total per day and step goes to the server: no ID, no answers, nothing typed.
+   Each step is counted once per device per day, so reloading doesn't inflate it. */
+const EVENTS = ['start', 'answer', 'share', 'lounge'];
+async function countEvent(kind) {
+  try { if (!EVENTS.includes(kind) || !S || S.archive || S.bonus || S.day !== dayNum()) return;
+    const k = S.day + kind, sent = P.prefs.ev = P.prefs.ev || {}; if (sent[k]) return; sent[k] = 1;
+    for (const d in sent) if (parseInt(d) < S.day - 2) delete sent[d];   // keep it tiny
+    persist(); const b = await backend(); if (!b || b.kind !== 'supabase') return;
+    await withTimeout(fetch(SB.url + '/rest/v1/rpc/passport_event', {method: 'POST', headers: sbHeaders(), body: JSON.stringify({d: S.day, k: kind})}));
+  } catch (e) {}
+}
 async function submitScore(day, score) {
   P.prefs.sent = P.prefs.sent || {}; if (P.prefs.sent[day]) return;
   const b = await backend(); if (!b) return;
@@ -1064,7 +1076,7 @@ function buildDay(day, seen, bonus) {
       const nbs = s.b.filter(b => byCode.has(b));
       const near = UN.filter(c => c.c !== s.c && !nbs.includes(c.c)).map(c => [c, distKm(c.ll, s.ll)]).sort((a, b) => a[1] - b[1]).slice(0, 12).map(x => x[0]);
       // one decoy from right next door, the rest from the same part of the world but further away
-      const far = UN.filter(c => c.c !== s.c && !nbs.includes(c.c) && c.r === s.r && distKm(c.ll, s.ll) > 1200), dec = [near[0], ...shuffle(r, far.length >= nbs.length ? far : near.slice(4))].filter(Boolean).slice(0, nbs.length);
+      const far = UN.filter(c => c.c !== s.c && !nbs.includes(c.c) && c.r === s.r && distKm(c.ll, s.ll) > 1200), dec = [near[0], ...shuffle(r, far.length >= nbs.length ? far : near.slice(4))].filter((c, i, all) => c && all.indexOf(c) === i).slice(0, nbs.length);   // never the same country twice (the nearest one can also be in the far list)
       L.code = s.c; L.nbs = nbs; L.options = shuffle(r, [...nbs, ...dec.map(c => c.c)]); L.sel = [];
     }
     if (kind === 'capital') { const a = take(FAME[T(lv)], c => c.cap); L.code = a.c; L.options = shuffle(r, [a, ...distract(a, n - 1, c => c.cap && c.cap !== a.cap)]).map(c => c.c); }
@@ -1459,7 +1471,7 @@ function homeMeter(L, last) {
 /* ================= a quick how-to card before a kind of round you haven't played much ================= */
 const HOW = {
   outline: ['Name the country', ['Type the country this shape belongs to.', 'You get three guesses. After each miss the map zooms out to show more of the area.', 'Once it zooms out you can spin the map and zoom in and out.']],
-  flag: ['Name the flag', ['The flag starts blurred and sharpens as the clock runs.', 'Answer in the first few seconds for full points.', 'You get two tries.']],
+  flag: ['Name the flag', ['The flag starts blurred and sharpens as the clock runs.', 'Answer within 4 seconds for full points. After that it drops slowly, to 60% at 12 seconds.', 'You get two tries.']],
   capital: ['Pick the capital', ['Choose the capital city of the country shown.', 'You get two tries. A second try still scores.']],
   whose: ['Whose capital?', ['Choose the country this city is the capital of.', 'You get two tries. A second try still scores.']],
   borders: ['Borders', ['Find the one country that touches every country listed.', 'You get two tries.']],
@@ -1467,9 +1479,9 @@ const HOW = {
   bigger: ['Bigger', ['Five quick pairs.', 'Each time, tap the country with the bigger area.', 'Every one you get right scores.']],
   nb: ['Neighbours', ['Tap every country that borders the one shown.', 'Then press Check.', 'Wrong picks cost you, so only tap the ones you believe.']],
   ns: ['Line up', ['Tap the countries in the order asked, one at a time.', 'Tap one again to undo it.', 'You score for every pair in the right order.']],
-  rare: ['Rare find', ['Type any right answer within 30 seconds.', 'The less obvious your answer, the more it’s worth.', 'Find the Gem of the day for the top score.']],
+  rare: ['Rare find', ['Type any right answer within 30 seconds.', 'Less well known answers are worth more. Rarity comes from a fixed ranking of how familiar each country is, not from other players.', 'Find the Gem of the day for the top score.']],
   home: ['Homing in', ['Find the mystery country. We make the first guess for you.', 'After each guess you see how far away it is and which way to head.', 'Fewer guesses, more points. Zoom in to see the smaller countries.']],
-  pin: ['Pin it', ['Spin the globe until the crosshair is on the country.', 'Press Drop pin here.', 'Inside the border is a bullseye. Otherwise, the closer you land the more you score.']],
+  pin: ['Pin it', ['Spin the globe until the crosshair is inside the country.', 'Press Drop pin here.', 'Inside the border is a bullseye. A miss is measured to the nearest border, and the closer you land the more you score.']],
 };
 const HOW_SHOWS = 2, HOW_SHOWS_NEW = 3, HOW_NEW = new Set(['home']);
 const playedKind = kind => Object.values(P.games || {}).some(g => g && g.levels && g.levels.some(l => l.kind === kind && l.done));   // it pops up by itself the first couple of times only, after that it waits behind the ?
@@ -1553,7 +1565,7 @@ function doneTitle(L) {
 const pickLine = (L, list) => list[(S.day * 7 + L.lv * 3) % list.length];
 function verdictLine(L) {
   const right = L.pts > 0 && (L.kind !== 'outline' || L.tries.includes(L.code)), first = L.tries.length <= 1, clean = !L.hint;
-  if (L.kind === 'pin') return L.km === 0 ? 'Bullseye. Right inside the border.' : fmtKm(L.km) + ' off. ' + (L.km <= 100 ? 'Close enough to wave.' : L.km <= 400 ? 'Same neighbourhood.' : L.km <= 1500 ? 'Wrong turn somewhere.' : 'A long way from home.');
+  if (L.kind === 'pin') return L.km === 0 ? 'Bullseye. Right inside the border.' : fmtKm(L.km) + ' from the border. ' + (L.km <= 100 ? 'Close enough to wave.' : L.km <= 400 ? 'Same neighbourhood.' : L.km <= 1500 ? 'Wrong turn somewhere.' : 'A long way from home.');
   if (L.kind === 'rare') return !L.pick ? (L.timeout ? 'Out of time. The answers are below.' : 'Not on the list this time. The answers are below.') : isGem(L, L.pick) ? 'The Gem of the day. The rarest answer there is.' : ['Everyone says that one. Safe, though.', 'Good pick. Not the obvious one.', 'Off the beaten track. Nice.', 'A hidden gem. Not many get that.', 'Uncharted. So close to the Gem.'][rareTier(L, L.pick)];
   if (L.kind === 'home') return !L.pts ? 'Out of fuel. That’s where it was.' : L.tries.length <= 3 ? pickLine(L, ['Straight there. Lovely navigating.', 'Homed right in.', 'Full marks. Like a pigeon.']) : 'Found it on guess ' + L.tries.length + '.';
   if (L.kind === 'ns') return L.pairs === 6 ? pickLine(L, ['Perfect order. Compass in your head.', 'Spot on, every one.']) : L.pairs === 5 ? 'One swap away from perfect.' : L.pairs >= 4 ? 'Close. A couple out of place.' : 'Tricky one. Maps can surprise you.';
@@ -1636,7 +1648,7 @@ function finish(L, factor, bookCode) {
   L.done = true; L.pts = Math.round(L.max * factor * (L.hint ? 1 - HINT_COST : 1));
   L.booked = !!(L.pts > 0 && bookCode && !S.bonus); if (L.booked) L.newBook = addToBook(bookCode, L.kind);
   if (L.kind === 'bigger' && !S.bonus) { L.booked = L.tries.some(Boolean); L.newBook = (L.stamps || []).length; }
-  save(); if (allDone()) dayComplete();
+  save(); countEvent('answer'); if (allDone()) dayComplete();
   render(true);
   // the satisfying bit
   if (L.pts > 0) {
@@ -2204,13 +2216,14 @@ function showBoarding() {
     '<div class="pass"><div class="pass-top"><span>' + ico('plane') + 'PASSPORT</span><span>BOARDING PASS</span></div><div class="pass-stamp" aria-hidden="true"><span>Cleared<b>No. ' + day + '</b>UTC</span></div>' +
     '<div class="pass-row"><div><small>Flight</small><b>No. ' + day + '</b></div><div><small>Date</small><b>' + esc(fmtDate()) + '</b></div><div><small>Passenger</small><b>' + esc(P.prefs.name || 'Guest') + (P.prefs.expert ? ' ' + ico('expert') : '') + '</b></div></div>' +
     '<div class="route">' + S.levels.map((l, i) => '<div class="stop" style="--d:' + (i * 90) + 'ms"><span class="si">' + ICON[l.kind] + '</span><span class="sn">' + GAMES[l.kind].name + '</span><span class="sp">' + l.max + '</span></div>').join('') + '</div>' +
-    (first ? '<p class="pass-note">Five legs, each harder than the last. Up to <b>1,000 points</b>, and every country you get right is stamped into your passport.</p>'
+    (first ? '<p class="pass-note"><b>Five rounds. One passport. Collect all 195 country stamps.</b> Each leg is harder than the last, up to <b>1,000 points</b>.</p>'
       : '<div class="pass-stats"><span>' + rk.svg + ' <b>' + rk.name + '</b></span><span>' + ico('flame') + ' <b>' + st + '</b> day' + (st === 1 ? '' : 's') + '</span><span>' + ico('book') + ' <b>' + n + '</b>/195</span></div>') +
     '<div class="pass-league" id="passLeague" hidden></div><div class="tear"></div><div class="pass-foot"><div><small>Gate closes in</small><b class="js-cd">--:--:--</b></div><div class="barcode" aria-hidden="true">' + bars + '</div></div></div>' +
     '<button class="btn wide accent board-go" id="bBoard">Board ' + ico('plane') + '</button>' +
     (first ? '<button class="linkbtn" id="bHow" style="display:block;margin:8px auto 0">How does it work?</button>' : '') + '</div>';
   openDlg($('dBoard')); boardingLeagueLine(); requestAnimationFrame(() => $('bBoard').focus({preventScroll: true}));   // Enter boards straight away
   $('bBoard').onclick = () => { FX.sfx.board(); $('dBoard').close(); P.prefs.boarded = day; persist(); };
+  $('dBoard').addEventListener('close', () => countEvent('start'), {once: true});
   if ($('bHow')) $('bHow').onclick = () => openDlg($('dHelp'));
 }
 
@@ -2220,7 +2233,7 @@ const qualFor = l => l.kind === 'rare' && l.pick ? (isGem(l, l.pick) ? 'Gem' : [
 // phones get the native share sheet (WhatsApp, Messages...); computers copy
 const canShare = () => !!navigator.share && matchMedia('(pointer: coarse)').matches;
 // the bare address reads cleanly in chats, and WhatsApp/iMessage still turn it into a link
-const shareUrl = () => location.protocol === 'file:' ? location.href.split('#')[0] : (location.host + location.pathname).replace(/\/(index\.html)?$/, '');
+const shareUrl = () => location.protocol === 'file:' ? location.href.split('#')[0] : (location.origin + location.pathname).replace(/index\.html$/, '');   // full https link, so every chat app makes it tappable
 function selectShareBox() { const el = document.querySelector('#dRes .sharebox'); if (!el) return; el.hidden = false; const r = document.createRange(); r.selectNodeContents(el); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); el.scrollIntoView({block: 'nearest'}); }
 async function showResults() {
   const t = total(), stamps = S.levels.filter(stamped).length, verdict = pun(t, S.day), st = streak(), n = Object.keys(P.book).length;
@@ -2241,7 +2254,7 @@ async function showResults() {
       ? '<button class="btn accent share-main" id="rsShare">' + ico('share') + '<span>Share your score</span></button><button class="btn ghost share-copy" id="rsCopy" aria-label="Copy your score">' + ico('copy') + '<span>Copy</span></button>'
       : '<button class="btn accent share-main" id="rsCopy">' + ico('share') + '<span>Share your score</span></button>') +
     '</div><p class="share-note" id="shareNote">Your score for each leg, no spoilers</p>' + (Lounge ? Lounge.offer() : '') + bonusOffer() + '<div class="quick-row js-quick"></div><div class="js-install"></div><div class="cd cd-top">' + ico('plane') + ' Next trip in <b class="js-cd">--:--:--</b></div>' + (isPast() ? '' : '<div class="cd tease">Tomorrow’s pin: <b>' + ['', 'a well-known country', 'a trickier one', 'a tough one', 'a tiny country'][[4, 1, 1, 2, 2, 3, 4][new Date(GK.EPOCH + S.day * 864e5).getUTCDay()]] + '</b></div>') + '<button class="btn ghost past-btn" data-past>' + ico('cal') + 'Play past trips</button></div>' +
-    '<pre class="sharebox" hidden>' + esc(shareLines.join('\n') + '\n' + shareUrl()) + '</pre>' +
+    '<pre class="sharebox" hidden>' + esc(shareLines.join('\n') + '\n' + (S.archive || S.bonus ? 'Can you beat my score? 👇' : 'Beat my score in today’s geography quiz 👇') + '\n' + shareUrl()) + '</pre>' +
     (isPast() ? '' : streakCard(st, msBonus)) +
     (S.bonus ? '' : '<div class="rank" id="resRank"><div class="rk-top"><span class="rk-icon" id="rkIcon">' + (animate ? rB.svg : rA.svg) + '</span><div><small>Traveller rank</small><b id="rkName">' + (animate ? rB.name : rA.name) + '</b></div><span class="rk-xp">+' + gained.toLocaleString() + ' XP</span></div>' +
     '<div class="xpbar"><i id="xpFill" style="width:' + pctIn(animate ? xpBefore : xpAfter, animate ? rB : rA) + '%"></i></div><div class="rk-next" id="rkNext">' + nextLine(xpAfter, rA) + '</div></div>') +
@@ -2251,11 +2264,11 @@ async function showResults() {
     (PROTO ? '<div class="row"><button class="btn ghost" id="rsReplay">Replay (prototype)</button></div>' : '') +
     '</div>';
   openDlg($('dRes')); renderAll();
-  const shareText = () => shareLines.join('\n') + '\n' + shareUrl();
+  const shareText = () => shareLines.join('\n') + '\n' + (S.archive || S.bonus ? 'Can you beat my score? 👇' : 'Beat my score in today’s geography quiz 👇') + '\n' + shareUrl();
   const shareDone = (b, txt, note) => { const span = b.querySelector('span'), old = span.textContent, oldIco = b.querySelector('.ico').outerHTML; span.textContent = txt; b.querySelector('.ico').outerHTML = ico('check'); if (b.classList.contains('share-main')) b.classList.add('done'); $('shareNote').textContent = note;
     setTimeout(() => { if (!b.isConnected) return; span.textContent = old; b.querySelector('.ico').outerHTML = oldIco; b.classList.remove('done'); $('shareNote').textContent = 'Your score for each leg, no spoilers'; }, 2600); };
-  $('rsCopy').onclick = async e => { const b = e.currentTarget, ok = await GK.copy(shareText(), true); if (ok) { shareDone(b, b.classList.contains('share-main') ? 'Score copied' : 'Copied', 'Paste it in your group chat'); FX.sfx.right(); } else { $('shareNote').textContent = 'Press and hold the text below to copy it'; selectShareBox(); } };
-  if ($('rsShare')) $('rsShare').onclick = async () => { try { await navigator.share({text: shareText()}); } catch (err) { if (err && err.name !== 'AbortError') { const ok = await GK.copy(shareText()); if (!ok) selectShareBox(); } } };
+  $('rsCopy').onclick = async e => { countEvent('share'); const b = e.currentTarget, ok = await GK.copy(shareText(), true); if (ok) { shareDone(b, b.classList.contains('share-main') ? 'Score copied' : 'Copied', 'Paste it in your group chat'); FX.sfx.right(); } else { $('shareNote').textContent = 'Press and hold the text below to copy it'; selectShareBox(); } };
+  if ($('rsShare')) $('rsShare').onclick = async () => { countEvent('share'); try { await navigator.share({text: shareText()}); } catch (err) { if (err && err.name !== 'AbortError') { const ok = await GK.copy(shareText()); if (!ok) selectShareBox(); } } };
   $('dRes').querySelectorAll('.res-lines [data-rv]').forEach(li => { const go = () => { $('dRes').close(); review(+li.dataset.rv); }; li.onclick = go; li.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }; });
   if ($('rsReplay')) $('rsReplay').onclick = () => { $('dRes').close(); delete P.games[S.day]; fresh(); lastIdx = -1; render(false); };
   // global rank (if a scoreboard is connected)
@@ -2442,7 +2455,7 @@ var Lounge = (() => {
   function open(v = 'hub') {
     view = v; sel.clear();
     $('dLounge').innerHTML = '<div class="sheet lg" tabindex="-1" autofocus><button class="ib x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="lgBody"></div><div class="lgtoast" id="lgToast"></div></div>';
-    openDlg($('dLounge')); render();
+    openDlg($('dLounge')); render(); countEvent('lounge');
   }
   document.addEventListener('click', async e => {
     const t = e.target.closest('[data-lg],[data-bl],[data-blact],[data-k],[data-lgshare],[data-lgopen]'); if (!t) return;
