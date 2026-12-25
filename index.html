@@ -22,7 +22,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Passport","description":"Free daily geography game: five challenges a day, collect all 195 countries.","genre":["Puzzle","Educational"],"gamePlatform":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=59">
+<link rel="stylesheet" href="common.css?v=60">
 <style>
 [hidden]{display:none!important}
 :root{--accent:#7A2E3B}
@@ -546,6 +546,19 @@ main{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}main::-web
 .quick-row{flex-wrap:wrap}.quick-row .btn{flex:1 1 auto;white-space:nowrap;text-overflow:clip}
 h1.brand{margin:0 auto 0 0;font:inherit;line-height:1}.brand .wordwrap{display:flex;flex-direction:column;gap:3px}.brand .tag{font:700 9.5px/1 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 @media (max-width:350px){.brand .wordwrap{display:none}.bar .ib{width:34px}}
+/* seasons: festive touches on the days that call for them (see seasonFor) */
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+html[data-season]{--fill:color-mix(in srgb,rgb(120,120,128) 12%,var(--bg));--fill2:color-mix(in srgb,rgb(120,120,128) 18%,var(--bg))}
+@media (prefers-color-scheme:dark){html[data-season] .btn:not(.ghost){--b-bg:var(--season-btn,#A84B5A)}html[data-season]{--fill:color-mix(in srgb,rgb(120,120,128) 24%,var(--bg));--fill2:color-mix(in srgb,rgb(120,120,128) 32%,var(--bg))}}
+.brand .mark{position:relative}
+.brand .mark[data-s]::after{content:attr(data-s);position:absolute;right:-8px;top:-9px;font-size:14px;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25));animation:sbob 3.2s ease-in-out infinite}
+@keyframes sbob{50%{transform:translateY(-2px) rotate(-6deg)}}
+.pass-hello{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 14px;font:600 italic 15px var(--serif);color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--surface));border-bottom:1px dashed color-mix(in srgb,var(--accent) 30%,transparent)}
+.pass-hello i{font-style:normal;font-size:17px}
+.pass-top.lights{position:relative}
+.pass-top.lights::after{content:'';position:absolute;left:0;right:0;bottom:-5px;height:10px;background:radial-gradient(circle at 6px 5px,#FFD86B 2.6px,transparent 3.4px) 0 0/48px 10px,radial-gradient(circle at 18px 5px,#7FE0A4 2.6px,transparent 3.4px) 0 0/48px 10px,radial-gradient(circle at 30px 5px,#FF8A8A 2.6px,transparent 3.4px) 0 0/48px 10px,radial-gradient(circle at 42px 5px,#8EC5FF 2.6px,transparent 3.4px) 0 0/48px 10px;animation:twinkle 1.6s steps(2) infinite;z-index:1}
+@keyframes twinkle{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.brand .mark[data-s]::after,.pass-top.lights::after{animation:none}}
 </style>
 </head>
 <body>
@@ -627,6 +640,7 @@ h1.brand{margin:0 auto 0 0;font:inherit;line-height:1}.brand .wordwrap{display:f
   <div class="switch"><span><b>Expert mode</b>No multiple choice. Type your answers for flags, capitals and borders, and wear the Expert badge when you share.</span><button class="tog" id="tExpert" role="switch" aria-checked="false" aria-label="Expert mode"></button></div>
   <div class="switch" style="margin-top:8px"><span><b>Sound and vibration</b>Stamp thuds, chimes and a little buzz on your phone.</span><button class="tog" id="tSound" role="switch" aria-checked="true" aria-label="Sound"></button></div>
   <div class="switch" style="margin-top:8px"><span><b>How-to cards</b>A quick card the first couple of times you meet each kind of round. The <b>?</b> next to the leg number always shows it.</span><button class="tog" id="tHow" role="switch" aria-checked="true" aria-label="How-to cards"></button></div>
+  <div class="switch" style="margin-top:8px"><span><b>Seasonal touches</b>Snow at Christmas, fireworks for New Year and a few more festive days through the year.</span><button class="tog" id="tSeason" role="switch" aria-checked="true" aria-label="Seasonal touches"></button></div>
   <h3>Account</h3>
   <div class="js-acct" data-where="settings"></div>
   <div class="js-proto"><h3>Prototype</h3>
@@ -654,9 +668,9 @@ h1.brand{margin:0 auto 0 0;font:inherit;line-height:1}.brand .wordwrap{display:f
 <dialog id="dLounge"></dialog>
 <dialog id="dHow" class="howdlg"></dialog>
 
-<script src="config.js"></script><script src="geo.js?v=59"></script><script src="data.js?v=59"></script><script src="flags.js?v=59"></script><script src="common.js?v=59"></script>
+<script src="config.js"></script><script src="geo.js?v=60"></script><script src="data.js?v=60"></script><script src="flags.js?v=60"></script><script src="common.js?v=60"></script>
 <script>/* every release asks for its own copy of each file (?v=), so a phone can never mix a new page with old code. If that ever still happens, reload once. */
-if (!window.GK || GK.BUILD !== 59) { try { if (sessionStorage.getItem('pp-fix') !== '59') { sessionStorage.setItem('pp-fix', '59'); location.reload(); } } catch (e) {} }</script>
+if (!window.GK || GK.BUILD !== 60) { try { if (sessionStorage.getItem('pp-fix') !== '60') { sessionStorage.setItem('pp-fix', '60'); location.reload(); } } catch (e) {} }</script>
 <script>
 (() => {
 'use strict';
@@ -978,6 +992,83 @@ const FX = (() => {
 })();
 
 const prefs = P.prefs;
+
+/* ================= seasons: a festive look on the days that call for one ================= */
+// Keyed to the game's own date (UTC, the same clock as the daily trip). Turn off in Settings (prefs.noSeason).
+const LNY = {2027: [2, 6], 2028: [1, 26], 2029: [2, 13], 2030: [2, 3], 2031: [1, 23]};          // Lunar New Year
+const DIWALI = {2027: [10, 29], 2028: [10, 17], 2029: [11, 5], 2030: [10, 26], 2031: [11, 14]};  // main day
+function easterSunday(y) { const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1; return Date.UTC(y, mo - 1, da); }
+function seasonFor(date) {
+  const y = date.getUTCFullYear(), m = date.getUTCMonth() + 1, d = date.getUTCDate(), t = Date.UTC(y, m - 1, d), D = 864e5;
+  const around = (md, before, after) => { if (!md) return null; const c = Date.UTC(y, md[0] - 1, md[1]); return t >= c - before * D && t <= c + after * D ? Math.round((t - c) / D) : null; };
+  const S = (id, emoji, hello, fx, key, tag) => ({id, emoji, hello, fx, key: !!key, tag: key ? (tag || hello) : null});
+  if ((m === 12 && d === 31) || (m === 1 && d <= 2)) return m === 12 ? S('newyear', '🎆', 'Last trip of the year', 'confetti') : S('newyear', '🎆', 'Happy New Year', 'confetti', d === 1);
+  if (m === 12) return d === 24 ? S('christmas', '🎄', 'It’s Christmas Eve', 'snow', 1, 'Christmas Eve') : d === 25 ? S('christmas', '🎄', 'Merry Christmas', 'snow', 1) : d === 26 ? S('christmas', '🎄', 'Happy Boxing Day', 'snow') : d > 26 ? S('christmas', '❄️', 'Happy holidays', 'snow') : S('christmas', '🎄', d >= 20 ? 'Nearly Christmas' : 'Season’s greetings', 'snow');
+  const lny = around(LNY[y], 1, 2); if (lny != null) return S('lny', '🏮', lny < 0 ? 'Lunar New Year tomorrow' : 'Happy Lunar New Year', 'lanterns', lny === 0);
+  if (m === 2 && d >= 12 && d <= 14) return S('valentine', '💘', d === 14 ? 'Happy Valentine’s Day' : 'Valentine’s is nearly here', 'hearts', d === 14);
+  if (m === 3 && (d === 16 || d === 17)) return S('patrick', '☘️', d === 17 ? 'Happy St Patrick’s Day' : 'St Patrick’s Day tomorrow', 'clover', d === 17);
+  const e = (t - easterSunday(y)) / D; if (e >= -2 && e <= 1) return S('easter', '🐣', e === 0 ? 'Happy Easter' : e < 0 ? 'Happy Easter weekend' : 'Happy Easter Monday', 'petals', e === 0);
+  const dw = around(DIWALI[y], 1, 1); if (dw != null) return S('diwali', '🪔', 'Happy Diwali', 'lights', dw === 0);
+  if (m === 10 && d >= 26) return S('halloween', '🎃', d === 31 ? 'Happy Halloween' : 'Spooky season', 'leaves', d === 31);
+  if (m === 11 && (d === 4 || d === 5)) return S('bonfire', '🎇', d === 5 ? 'Happy Bonfire Night' : 'Bonfire Night tomorrow', 'sparks', d === 5);
+  return null;
+}
+const SEASON_LOOK = {   // [light accent, dark accent, dark-mode button]; white text sits on the first and last
+  christmas: ['#A3263A', '#D65A6B', '#A8303F'], newyear: ['#283E6E', '#8FA9E0', '#3A5490'], lny: ['#B3261E', '#E25A4F', '#A83A2F'], valentine: ['#B3325A', '#E46A8E', '#A83A63'],
+  patrick: ['#1E7348', '#4DB57F', '#2A7A52'], easter: ['#6A4E9E', '#A88BDA', '#6E55A8'], diwali: ['#A85A12', '#EE9F4A', '#A8641E'], halloween: ['#B9520E', '#F08A3C', '#B05A1A'], bonfire: ['#A8401A', '#F07A42', '#A84A22']
+};
+const SEASON = (() => { const q = new URLSearchParams(location.search).get('season'); if (q) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(q); if (m) return seasonFor(new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]))); } return seasonFor(GK.dayDate(GK.dayNum())); })();
+const seasonOn = () => !!SEASON && !prefs.noSeason;
+const SEAFX = (() => {
+  let cv, ctx, parts = [], raf = 0, last = 0, W = 0, H = 0, kind = null, dark = false;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const R = (a, b) => a + Math.random() * (b - a);
+  const COL = {confetti: ['#E3B04B', '#F3EEE4', '#8FA9E0', '#E46A8E', '#7FE0A4'], hearts: ['#E46A8E', '#B3325A', '#F2A7BC'], clover: ['#2E8A57', '#4DB57F', '#1E7348'],
+    petals: ['#F6C6D8', '#CDB8F0', '#FFE6A3', '#BFE3C9'], leaves: ['#E07B39', '#C8553D', '#E2A93B', '#7A4FA0'], sparks: ['#FFD27A', '#FF9F43', '#FFF2C4'], lights: ['#FFD27A', '#FFB347', '#FFF2C4'], lanterns: ['#E25A4F', '#E3B04B']};
+  const rising = k => k === 'sparks' || k === 'lights' || k === 'lanterns';
+  function make(top) {
+    const p = {x: R(0, W), y: top ? R(-H, H) : (rising(kind) ? H + 12 : -12), s: R(.6, 1.4), a: R(0, 6.28), va: R(-.03, .03), sw: R(.4, 1.2), ph: R(0, 6.28)};
+    const cs = COL[kind]; p.c = cs ? cs[Math.floor(Math.random() * cs.length)] : null;
+    p.vy = kind === 'snow' ? R(.35, .9) : rising(kind) ? -R(.25, .7) : kind === 'confetti' ? R(.8, 1.6) : R(.45, 1);
+    return p;
+  }
+  function size() { const r = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * r; cv.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0); const n = Math.round(Math.min(kind === 'snow' ? 70 : 42, W * H / (kind === 'snow' ? 11000 : 18000))); while (parts.length < n) parts.push(make(true)); parts.length = n; }
+  function heart(x, y, s) { ctx.beginPath(); ctx.moveTo(x, y + s * .3); ctx.bezierCurveTo(x, y, x - s * .5, y, x - s * .5, y + s * .3); ctx.bezierCurveTo(x - s * .5, y + s * .6, x, y + s * .8, x, y + s); ctx.bezierCurveTo(x, y + s * .8, x + s * .5, y + s * .6, x + s * .5, y + s * .3); ctx.bezierCurveTo(x + s * .5, y, x, y, x, y + s * .3); ctx.fill(); }
+  function draw(p, tm) {
+    const x = p.x + Math.sin(tm / 1000 * p.sw + p.ph) * (kind === 'snow' ? 14 : 22), y = p.y;
+    ctx.save(); ctx.translate(x, y);
+    if (kind === 'snow') { ctx.fillStyle = dark ? 'rgba(238,243,250,' + (.35 + .4 * p.s / 1.4) + ')' : 'rgba(150,172,196,' + (.3 + .35 * p.s / 1.4) + ')'; ctx.beginPath(); ctx.arc(0, 0, 1.4 + 2.2 * p.s, 0, 6.29); ctx.fill(); }
+    else if (kind === 'confetti') { ctx.rotate(p.a); ctx.scale(1, Math.cos(tm / 300 * p.sw + p.ph)); ctx.fillStyle = p.c; ctx.fillRect(-4 * p.s, -2 * p.s, 8 * p.s, 4 * p.s); }
+    else if (kind === 'hearts') { ctx.rotate(p.a * .3); ctx.globalAlpha = .55; ctx.fillStyle = p.c; heart(0, -6 * p.s, 12 * p.s); }
+    else if (kind === 'clover') { ctx.rotate(p.a); ctx.globalAlpha = .55; ctx.fillStyle = p.c; for (let i = 0; i < 3; i++) { ctx.rotate(2.094); ctx.beginPath(); ctx.arc(0, -4 * p.s, 3.6 * p.s, 0, 6.29); ctx.fill(); } }
+    else if (kind === 'petals' || kind === 'leaves') { ctx.rotate(p.a); ctx.globalAlpha = kind === 'petals' ? .7 : .6; ctx.fillStyle = p.c; ctx.beginPath(); ctx.ellipse(0, 0, 6 * p.s, (kind === 'petals' ? 3.4 : 2.6) * p.s, 0, 0, 6.29); ctx.fill(); }
+    else { const tw = .55 + .45 * Math.sin(tm / 260 * p.sw + p.ph), r = (kind === 'lanterns' ? 3.2 : 1.6) * p.s; ctx.globalAlpha = (dark ? .9 : .7) * tw; ctx.shadowColor = p.c; ctx.shadowBlur = 10; ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(0, 0, r, 0, 6.29); ctx.fill(); }
+    ctx.restore();
+  }
+  function frame(tm) {
+    raf = requestAnimationFrame(frame); if (tm - last < 32) return; const dt = Math.min(3, (tm - last) / 16.7); last = tm;
+    ctx.clearRect(0, 0, W, H);
+    for (const p of parts) { p.y += p.vy * dt; p.a += p.va * dt; if (p.y > H + 16 || p.y < -16) Object.assign(p, make(false)); draw(p, tm); }
+  }
+  function stop() { cancelAnimationFrame(raf); raf = 0; if (ctx) ctx.clearRect(0, 0, W, H); }
+  function start(k) {
+    kind = k; if (!kind || calm.matches) return stop();
+    if (!cv) { cv = document.createElement('canvas'); cv.id = 'fx'; cv.setAttribute('aria-hidden', 'true'); document.body.prepend(cv); ctx = cv.getContext('2d'); addEventListener('resize', () => kind && size()); document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (kind && !calm.matches && !raf) raf = requestAnimationFrame(frame); }); }
+    parts = []; size(); if (!raf) raf = requestAnimationFrame(frame);
+  }
+  return {start, stop, set dark(v) { dark = v; }};
+})();
+function applySeason() {
+  const on = seasonOn(), root = document.documentElement, mark = document.querySelector('.brand .mark'), tag = document.querySelector('.brand .tag'), dk = matchMedia('(prefers-color-scheme: dark)');
+  if (tag && !tag.dataset.plain) tag.dataset.plain = tag.textContent;
+  if (!on) { root.removeAttribute('data-season'); root.style.removeProperty('--accent'); root.style.removeProperty('--season-btn'); if (mark) mark.removeAttribute('data-s'); if (tag) tag.textContent = tag.dataset.plain; SEAFX.start(null); return; }
+  const look = SEASON_LOOK[SEASON.id], paint = () => { SEAFX.dark = dk.matches; if (look) { root.style.setProperty('--accent', look[dk.matches ? 1 : 0]); root.style.setProperty('--season-btn', look[2]); } };
+  root.dataset.season = SEASON.id; paint(); dk.onchange = paint;
+  if (mark) mark.dataset.s = SEASON.emoji;
+  if (tag) tag.textContent = SEASON.tag || tag.dataset.plain;
+  SEAFX.start(SEASON.fx);
+}
+applySeason();
 const flagCache = new Map();
 const flagUrl = code => { if (!flagCache.has(code)) flagCache.set(code, window.FLAGS[code] ? "url('data:image/svg+xml;utf8," + encodeURIComponent(window.FLAGS[code]).replace(/'/g, '%27').replace(/\(/g, '%28').replace(/\)/g, '%29') + "')" : 'none'); return flagCache.get(code); };
 const flag = code => '<i class="fl" style="background-image:' + flagUrl(code) + '" aria-hidden="true"></i>';
@@ -2213,7 +2304,7 @@ function showBoarding() {
   const day = S.day, first = !Object.keys(P.games).some(d => +d !== day && dayTotal(+d) != null), st = streak(), xp = xpTotal(), rk = rankOf(xp), n = Object.keys(P.book).length;
   const bars = Array.from({length: 34}, (_, i) => '<i style="width:' + ((GK.hash('b' + day + i) % 3) + 1) + 'px"></i>').join('');
   $('dBoard').innerHTML = '<div class="sheet board" tabindex="-1" autofocus>' +
-    '<div class="pass"><div class="pass-top"><span>' + ico('plane') + 'PASSPORT</span><span>BOARDING PASS</span></div><div class="pass-stamp" aria-hidden="true"><span>Cleared<b>No. ' + day + '</b>UTC</span></div>' +
+    '<div class="pass"><div class="pass-top' + (seasonOn() && SEASON.id === 'christmas' ? ' lights' : '') + '"><span>' + ico('plane') + 'PASSPORT</span><span>BOARDING PASS</span></div>' + (seasonOn() ? '<div class="pass-hello"><i aria-hidden="true">' + SEASON.emoji + '</i>' + esc(SEASON.hello + (SEASON.key && P.prefs.name ? ', ' + P.prefs.name : '')) + '</div>' : '') + '<div class="pass-stamp" aria-hidden="true"><span>Cleared<b>No. ' + day + '</b>UTC</span></div>' +
     '<div class="pass-row"><div><small>Flight</small><b>No. ' + day + '</b></div><div><small>Date</small><b>' + esc(fmtDate()) + '</b></div><div><small>Passenger</small><b>' + esc(P.prefs.name || 'Guest') + (P.prefs.expert ? ' ' + ico('expert') : '') + '</b></div></div>' +
     '<div class="route">' + S.levels.map((l, i) => '<div class="stop" style="--d:' + (i * 90) + 'ms"><span class="si">' + ICON[l.kind] + '</span><span class="sn">' + GAMES[l.kind].name + '</span><span class="sp">' + l.max + '</span></div>').join('') + '</div>' +
     (first ? '<p class="pass-note"><b>Five rounds. One passport. Collect all 195 country stamps.</b> Each leg is harder than the last, up to <b>1,000 points</b>.</p>'
@@ -2254,7 +2345,7 @@ async function showResults() {
       ? '<button class="btn accent share-main" id="rsShare">' + ico('share') + '<span>Share your score</span></button><button class="btn ghost share-copy" id="rsCopy" aria-label="Copy your score">' + ico('copy') + '<span>Copy</span></button>'
       : '<button class="btn accent share-main" id="rsCopy">' + ico('share') + '<span>Share your score</span></button>') +
     '</div><p class="share-note" id="shareNote">Your score for each leg, no spoilers</p>' + (Lounge ? Lounge.offer() : '') + bonusOffer() + '<div class="quick-row js-quick"></div><div class="js-install"></div><div class="cd cd-top">' + ico('plane') + ' Next trip in <b class="js-cd">--:--:--</b></div>' + (isPast() ? '' : '<div class="cd tease">Tomorrow’s pin: <b>' + ['', 'a well-known country', 'a trickier one', 'a tough one', 'a tiny country'][[4, 1, 1, 2, 2, 3, 4][new Date(GK.EPOCH + S.day * 864e5).getUTCDay()]] + '</b></div>') + '<button class="btn ghost past-btn" data-past>' + ico('cal') + 'Play past trips</button></div>' +
-    '<pre class="sharebox" hidden>' + esc(shareLines.join('\n') + '\n' + (S.archive || S.bonus ? 'Can you beat my score? 👇' : 'Beat my score in today’s geography quiz 👇') + '\n' + shareUrl()) + '</pre>' +
+    '<pre class="sharebox" hidden>' + esc(shareLines.join('\n') + '\n' + (S.archive || S.bonus ? 'Can you beat my score? 👇' : (seasonOn() && SEASON.key ? SEASON.hello + ' ' + SEASON.emoji + '\n' : '') + 'Beat my score in today’s geography quiz 👇') + '\n' + shareUrl()) + '</pre>' +
     (isPast() ? '' : streakCard(st, msBonus)) +
     (S.bonus ? '' : '<div class="rank" id="resRank"><div class="rk-top"><span class="rk-icon" id="rkIcon">' + (animate ? rB.svg : rA.svg) + '</span><div><small>Traveller rank</small><b id="rkName">' + (animate ? rB.name : rA.name) + '</b></div><span class="rk-xp">+' + gained.toLocaleString() + ' XP</span></div>' +
     '<div class="xpbar"><i id="xpFill" style="width:' + pctIn(animate ? xpBefore : xpAfter, animate ? rB : rA) + '%"></i></div><div class="rk-next" id="rkNext">' + nextLine(xpAfter, rA) + '</div></div>') +
@@ -2264,7 +2355,7 @@ async function showResults() {
     (PROTO ? '<div class="row"><button class="btn ghost" id="rsReplay">Replay (prototype)</button></div>' : '') +
     '</div>';
   openDlg($('dRes')); renderAll();
-  const shareText = () => shareLines.join('\n') + '\n' + (S.archive || S.bonus ? 'Can you beat my score? 👇' : 'Beat my score in today’s geography quiz 👇') + '\n' + shareUrl();
+  const shareText = () => shareLines.join('\n') + '\n' + (S.archive || S.bonus ? 'Can you beat my score? 👇' : (seasonOn() && SEASON.key ? SEASON.hello + ' ' + SEASON.emoji + '\n' : '') + 'Beat my score in today’s geography quiz 👇') + '\n' + shareUrl();
   const shareDone = (b, txt, note) => { const span = b.querySelector('span'), old = span.textContent, oldIco = b.querySelector('.ico').outerHTML; span.textContent = txt; b.querySelector('.ico').outerHTML = ico('check'); if (b.classList.contains('share-main')) b.classList.add('done'); $('shareNote').textContent = note;
     setTimeout(() => { if (!b.isConnected) return; span.textContent = old; b.querySelector('.ico').outerHTML = oldIco; b.classList.remove('done'); $('shareNote').textContent = 'Your score for each leg, no spoilers'; }, 2600); };
   $('rsCopy').onclick = async e => { countEvent('share'); const b = e.currentTarget, ok = await GK.copy(shareText(), true); if (ok) { shareDone(b, b.classList.contains('share-main') ? 'Score copied' : 'Copied', 'Paste it in your group chat'); FX.sfx.right(); } else { $('shareNote').textContent = 'Press and hold the text below to copy it'; selectShareBox(); } };
@@ -2304,7 +2395,8 @@ $('scorePill').onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.pr
 $('bHelp').onclick = () => openDlg($('dHelp'));
 $('bBook').onclick = openBook;
 $('bLeagues').onclick = () => openLeagues();
-$('bSet').onclick = () => { $('tExpert').setAttribute('aria-checked', !!prefs.expert); $('tSound').setAttribute('aria-checked', prefs.sound !== false); $('tHow').setAttribute('aria-checked', !prefs.noHow); openDlg($('dSet')); renderAll(); };
+$('bSet').onclick = () => { $('tSeason').setAttribute('aria-checked', !prefs.noSeason); $('tExpert').setAttribute('aria-checked', !!prefs.expert); $('tSound').setAttribute('aria-checked', prefs.sound !== false); $('tHow').setAttribute('aria-checked', !prefs.noHow); openDlg($('dSet')); renderAll(); };
+$('tSeason').onclick = () => { prefs.noSeason = !prefs.noSeason; persist(); $('tSeason').setAttribute('aria-checked', !prefs.noSeason); applySeason(); };
 $('tHow').onclick = () => { prefs.noHow = !prefs.noHow; if (!prefs.noHow) prefs.how = {}; persist(); $('tHow').setAttribute('aria-checked', !prefs.noHow); };
 $('tSound').onclick = () => { prefs.sound = prefs.sound === false; persist(); $('tSound').setAttribute('aria-checked', prefs.sound !== false); if (prefs.sound !== false) FX.sfx.right(); };
 document.querySelectorAll('.how i').forEach(el => { const m = el.textContent.match(/^__(\w+)__$/); if (m) el.innerHTML = ico(m[1]); });
