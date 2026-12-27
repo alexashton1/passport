@@ -22,7 +22,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Passport","description":"Free daily geography game: five challenges a day, collect all 195 countries.","genre":["Puzzle","Educational"],"gamePlatform":"Web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="common.css?v=60">
+<link rel="stylesheet" href="common.css?v=62">
 <style>
 [hidden]{display:none!important}
 :root{--accent:#7A2E3B}
@@ -56,7 +56,8 @@
 .rt.gem{background:color-mix(in srgb,var(--accent) 14%,var(--surface));color:var(--accent)}
 .rcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;max-width:420px}
 .rcard{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:10px 12px;border-radius:14px;background:var(--bg);text-align:left}.rcard small{font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--muted)}.rcard b{font-size:15px;line-height:1.25}.rcard span{font-size:12.5px;color:var(--muted);font-weight:600}
-.rcards.one{grid-template-columns:minmax(0,1fr)}.rcards.one .rcard{align-items:center;text-align:center}
+.rcards.one{grid-template-columns:minmax(0,1fr)}
+.rfacts{width:100%;max-width:420px;display:flex;flex-direction:column;gap:6px;margin:2px 0 4px;text-align:left}.rfacts p{margin:0;padding:9px 12px;border-radius:12px;background:var(--fill);font-size:13px;line-height:1.4;color:var(--ink)}.rfacts b{font-weight:700}.rcards.one .rcard{align-items:center;text-align:center}
 .rcard.gemc{background:color-mix(in srgb,var(--accent) 10%,var(--bg))}.rcard.gemc.won{background:var(--hit);color:#fff}.rcard.gemc.won small,.rcard.gemc.won span{color:#fff}
 .rlist{width:100%;max-width:420px;text-align:left;display:flex;flex-direction:column;gap:6px}.rlh{font-size:12px;font-weight:700;color:var(--muted);margin:4px 2px 0}
 .rtier{border-radius:12px;background:var(--bg)}.rtier summary{list-style:none;display:flex;align-items:center;gap:8px;padding:9px 10px;cursor:pointer;min-height:40px}.rtier summary::-webkit-details-marker{display:none}
@@ -531,6 +532,48 @@ body{letter-spacing:-.005em}
 @media (prefers-color-scheme:dark){.lgq0{background:#C9A84A}.lgq1{background:#86A878}.lgq2{background:#7FA0BB}.lgq3{background:#A88DBB}}
 .lg{position:relative}.lgtoast{position:sticky;bottom:8px;margin:8px auto 0;width:max-content;max-width:90%;background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:99px;font-weight:600;font-size:14px;opacity:0;transform:translateY(6px);transition:.25s;pointer-events:none}.lgtoast.on{opacity:1;transform:none}
 
+/* Grid Ref */
+.grw{display:grid;gap:3px;justify-content:center;margin:4px auto 12px}
+.gc{position:relative;border:0;border-radius:6px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink);font:700 clamp(13px,4.6vw,20px) var(--sans);min-width:0;min-height:0;padding:0;display:grid;place-items:center;text-transform:uppercase}
+.gc i{position:absolute;left:3px;top:1px;font:700 9px var(--sans);font-style:normal;color:var(--muted)}
+.gc.wd{background:color-mix(in srgb,var(--accent) 12%,var(--surface))}
+.gc.on{background:color-mix(in srgb,var(--accent) 30%,var(--surface));box-shadow:inset 0 0 0 2px var(--accent)}
+.gc.bad span{color:var(--miss,#C0392B);text-decoration:line-through}
+.gc.rv span{color:var(--accent)}
+.gc.ok{background:color-mix(in srgb,var(--hit) 16%,var(--surface));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--hit) 40%,transparent)}
+.grclue{display:flex;align-items:center;gap:6px;background:var(--fill);border-radius:14px;padding:6px;margin-bottom:8px;text-align:left}
+.grclue>div{flex:1;min-width:0;padding:2px 4px}.grclue small{display:block;font:700 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}.grclue b{font:600 15px/1.3 var(--sans)}
+.grclue button{width:40px;height:44px;border:0;border-radius:10px;background:var(--surface);color:var(--ink);font:700 20px var(--sans);flex:none}
+.grclue em,.grl em{font-style:normal;color:var(--muted);font-weight:500}
+.grflag{display:inline-block;width:30px;height:20px;border-radius:3px;background:center/cover no-repeat;vertical-align:-4px;margin-right:6px;box-shadow:0 0 0 1px var(--line)}
+.grb{margin-top:10px}
+.grls{display:grid;gap:12px;margin-top:16px;text-align:left}
+.grl h4{margin:0 0 4px;font:700 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.grl button{display:flex;gap:8px;width:100%;text-align:left;border:0;background:none;color:var(--ink);font:500 14px/1.35 var(--sans);padding:6px 6px;border-radius:8px}
+.grl button b{min-width:18px;color:var(--accent)}.grl button.cur{background:var(--fill)}.grl button.sv span{color:var(--muted);text-decoration:line-through}
+/* the cup: how many bonus games are left today */
+#bLounge[data-n]::after{content:attr(data-n);position:absolute;top:2px;right:0;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#D9A21B;color:#14212D;font:700 11px/17px var(--sans);text-align:center;box-shadow:0 0 0 2px var(--bg)}
+.lgtip{position:fixed;z-index:60;background:#14212D;color:#F3EEE4;padding:8px 12px;border-radius:10px;font:600 13.5px var(--sans);box-shadow:0 8px 22px rgba(0,0,0,.25);animation:lgpop .3s;pointer-events:none}
+.lgtip::before{content:'';position:absolute;top:-6px;left:var(--ax,50%);width:12px;height:12px;background:#14212D;transform:translateX(-50%) rotate(45deg);border-radius:2px}
+.lgoffer .row3{grid-template-columns:repeat(3,minmax(0,1fr))}.lgoffer button b{font-size:14px}
+@media (max-width:379px){.lgoffer .row3{grid-template-columns:repeat(2,minmax(0,1fr))}.lgoffer .row3 button:nth-child(3){grid-column:1/-1;min-height:48px}}
+/* after the trip: a way into the Lounge right under See my results */
+.lgstrip{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:11px 14px;border-radius:16px;border:0;background:#14212D;color:#F3EEE4;text-align:left;font:inherit;cursor:pointer}
+.lgstrip .gi{width:38px;height:38px;border-radius:11px;background:#E7C766;color:#14212D;display:grid;place-items:center;flex:none}.lgstrip .gi svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lgstrip small{display:block;font:700 11px var(--sans);letter-spacing:.08em;color:#E3B04B}.lgstrip b{display:block;font:600 16px var(--serif)}.lgstrip span.t{flex:1;min-width:0}.lgstrip em{display:block;font-style:normal;font-size:12.5px;opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lgstrip .chev{font-size:22px;opacity:.8}
+/* small fixes */
+@media (max-width:429px){.hintbtn .hoff{display:none}}
+.lvtag{background:var(--surface)}
+.pane.scroll{-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 30px,#000 50px);mask-image:linear-gradient(to bottom,transparent 0,transparent 30px,#000 50px)}
+.xhint{white-space:normal;text-align:center;width:max-content;max-width:calc(100% - 28px);line-height:1.3}
+.switch .qm{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;border:1.5px solid currentColor;font:700 11px var(--sans);vertical-align:1px}
+#dHelp .sheet>h2,#dBook .sheet>h2{position:sticky;top:-22px;z-index:5;background:var(--surface);margin:-22px -20px 6px;padding:22px 56px 10px 20px;box-shadow:0 6px 10px -8px rgba(0,0,0,.12)}
+#dHelp .sheet>h2 .x,#dBook .sheet>h2 .x{position:absolute;right:10px;top:12px}
+.regtabs{position:sticky;top:42px;z-index:4;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;background:var(--surface);padding:8px 0 10px;margin:6px 0 4px}
+.regtabs::-webkit-scrollbar{display:none}
+.regtabs button{flex:none;border:0;border-radius:99px;background:var(--fill);color:var(--ink);font:600 13px var(--sans);padding:7px 12px;white-space:nowrap}.regtabs button span{color:var(--muted);font-weight:500;margin-left:4px}
+.howdlg .sheet.compact{padding:20px 20px 16px}.howdlg .compact .hico,.howdlg .compact .howq{display:none}.howdlg .compact h2{font-size:22px;margin-bottom:8px}.howdlg .compact ol{gap:7px;margin-bottom:14px}.howdlg .compact li{font-size:14px}
+
 .archbar i{font-style:normal}.archbar .axs{display:none}@media (max-width:420px){.archbar .ax{display:none}.archbar .axs{display:inline}}
 main{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}main::-webkit-scrollbar{display:none}
 #pane .side[data-pick]{cursor:pointer;transition:transform .15s}#pane .side[data-pick]:active{transform:scale(.97)}
@@ -613,12 +656,12 @@ html[data-season]{--fill:color-mix(in srgb,rgb(120,120,128) 12%,var(--bg));--fil
   <div class="opts" id="opts"></div>
   <button class="btn wide accent" id="bLock" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0c0 5-6.5 11.2-6.5 11.2z"/><circle cx="12" cy="10.2" r="2.3"/></svg>Drop pin here</button>
   <button class="btn wide accent big" id="bResults" hidden><span>See my results</span></button>
+  <button class="lgstrip" id="bLgStrip" data-lgopen="hub" hidden></button>
   <div class="msg" id="msg" role="alert"></div>
 </div></div>
 
 <dialog id="dHelp"><div class="sheet" tabindex="-1" autofocus>
-  <button class="ib x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <h2>Five legs a day</h2>
+  <h2>Five legs a day<button class="ib x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h2>
   <p>Every day is a trip in five legs, each a different geography challenge. Each leg is harder than the last and worth more: <b>100, 150, 200, 250, 300</b>. Up to <b>1,000</b> points a day.</p>
   <div class="how">
     <div><i>__explorer__</i><span><b>Climb the ranks.</b> Every point is XP. Start as a Tourist, finish as a Legend.</span></div>
@@ -626,7 +669,7 @@ html[data-season]{--fill:color-mix(in srgb,rgb(120,120,128) 12%,var(--bg));--fil
     <div><i>__check__</i><span><b>How scoring works.</b> Full points first time. Outlines give you three guesses and zoom out after each miss; the other questions give you two tries. Second tries and wrong guesses still earn something if you were close. Every day ends with a pin worth 300: the closer you land, the more you score. The pin starts the week friendly and saves the tiny countries for the weekend.</span></div>
     <div><i>__hint__</i><span><b>Stuck?</b> A hint costs a quarter of that leg’s points. It gives you something new for where you are, and gets stronger with each wrong guess.</span></div>
     <div><i>__book__</i><span><b>Fill your passport.</b> Get a country right and it’s stamped into your passport for good. In Bigger, the winner of every pair you get right is stamped. Can you collect all 195?</span></div>
-    <div><i>__spark__</i><span><b>The Lounge.</b> Tap the cup at the top for two bonus games, new every day: Borderline (sort 16 countries into four groups) and Capital Letters (guess the capital in six). They never touch your trip score or streak.</span></div>
+    <div><i>__spark__</i><span><b>The Lounge.</b> Tap the cup at the top for three bonus games, new every day: Borderline (sort 16 countries into four groups), Capital Letters (guess the capital in six) and Grid Ref (a mini crossword of countries and capitals). They never touch your trip score or streak.</span></div>
     <div><i>__expert__</i><span><b>Too easy?</b> Expert mode in Settings makes you type the answers.</span></div>
     <div><i>__check__</i><span><b>Want more?</b> After today’s trip, try the easy and hard bonus trips just for fun, or replay the days you missed in Past trips.</span></div>
   </div>
@@ -639,7 +682,7 @@ html[data-season]{--fill:color-mix(in srgb,rgb(120,120,128) 12%,var(--bg));--fil
   <h3>Difficulty</h3>
   <div class="switch"><span><b>Expert mode</b>No multiple choice. Type your answers for flags, capitals and borders, and wear the Expert badge when you share.</span><button class="tog" id="tExpert" role="switch" aria-checked="false" aria-label="Expert mode"></button></div>
   <div class="switch" style="margin-top:8px"><span><b>Sound and vibration</b>Stamp thuds, chimes and a little buzz on your phone.</span><button class="tog" id="tSound" role="switch" aria-checked="true" aria-label="Sound"></button></div>
-  <div class="switch" style="margin-top:8px"><span><b>How-to cards</b>A quick card the first couple of times you meet each kind of round. The <b>?</b> next to the leg number always shows it.</span><button class="tog" id="tHow" role="switch" aria-checked="true" aria-label="How-to cards"></button></div>
+  <div class="switch" style="margin-top:8px"><span><b>How-to cards</b>A quick card the first couple of times you meet each kind of round. The <span class="qm">?</span> next to the leg number always shows it.</span><button class="tog" id="tHow" role="switch" aria-checked="true" aria-label="How-to cards"></button></div>
   <div class="switch" style="margin-top:8px"><span><b>Seasonal touches</b>Snow at Christmas, fireworks for New Year and a few more festive days through the year.</span><button class="tog" id="tSeason" role="switch" aria-checked="true" aria-label="Seasonal touches"></button></div>
   <h3>Account</h3>
   <div class="js-acct" data-where="settings"></div>
@@ -668,9 +711,9 @@ html[data-season]{--fill:color-mix(in srgb,rgb(120,120,128) 12%,var(--bg));--fil
 <dialog id="dLounge"></dialog>
 <dialog id="dHow" class="howdlg"></dialog>
 
-<script src="config.js"></script><script src="geo.js?v=60"></script><script src="data.js?v=60"></script><script src="flags.js?v=60"></script><script src="common.js?v=60"></script>
+<script src="config.js"></script><script src="geo.js?v=62"></script><script src="data.js?v=62"></script><script src="flags.js?v=62"></script><script src="common.js?v=62"></script>
 <script>/* every release asks for its own copy of each file (?v=), so a phone can never mix a new page with old code. If that ever still happens, reload once. */
-if (!window.GK || GK.BUILD !== 60) { try { if (sessionStorage.getItem('pp-fix') !== '60') { sessionStorage.setItem('pp-fix', '60'); location.reload(); } } catch (e) {} }</script>
+if (!window.GK || GK.BUILD !== 62) { try { if (sessionStorage.getItem('pp-fix') !== '62') { sessionStorage.setItem('pp-fix', '62'); location.reload(); } } catch (e) {} }</script>
 <script>
 (() => {
 'use strict';
@@ -678,6 +721,7 @@ const {$, esc, byCode, UN, tier, featById, feats, dailyRng, shuffle, pick, dayNu
 const GAME = 'passport2', KEY = 'proto-passport2', BOOK_KEY = 'passport-book', HIST_KEY = 'passport-hist', PREF_KEY = 'passport-prefs';
 const LMAX = [100, 150, 200, 250, 300], HINT_COST = .25, STAMP_SHARE = .6;
 const BIG3_FROM = 15;   // friendlier Bigger leg from No. 15
+const RARE3_FROM = 41;   // from No. 41 (29 Dec 2026): Rare find only uses rounds with 12+ answers, plus the deeper lists in rarePrompts3
 const V4_FROM = 16, HINT2_FROM = 17, RARE2_FROM = 17, HOME_FROM = 24, HOME_WORTH = [1, 1, 1, .85, .7, .55, .4, .25], HOME_MAX = 8, REVEAL_S = 12;   // from No. 16: Flag reveal, Neighbours replaces Odd one out, Bigger shows true sizes
 const OLD_KINDS = ['outline', 'flag', 'capital', 'whose', 'borders', 'odd', 'bigger', 'pin'], V4_KINDS = ['outline', 'flag', 'capital', 'whose', 'borders', 'nb', 'bigger', 'rare', 'ns'];
 const RARE_S = 30;   // Rare find: seconds to answer
@@ -816,7 +860,7 @@ const Account = (() => {
   function panel(where) {
     if (!ready) return '<p class="fine">Checking your passport…</p>';
     if (kind === 'claude') return '<div class="saved">✓ Backed up to your Claude account. Your book, rank and streak follow you to any device. Streak freezes are on.</div>';
-    if (kind !== 'supabase') return where === 'settings' ? '<p class="fine">Accounts aren’t switched on for this copy of Passport yet. Your passport is saved on this device.</p>' : '';
+    if (kind !== 'supabase') return where === 'settings' ? '<p class="fine">Your passport, streak and stamps are saved on this device, so keep playing on the same phone and browser.</p>' : '';
     if (session) return '<div class="saved">✓ Signed in as <b>' + esc(session.user.email || 'you') + '</b>. Your passport is backed up.</div>' + remRow() + (where === 'settings' ? '<div class="row"><button class="btn ghost" data-ac="out">Sign out</button><button class="btn ghost" data-ac="del" style="color:var(--far)">Delete account</button></div>' : '');
     const n = Object.keys(P.book).length, st = streak();
     // in the passport book the full card would push the book itself down: a one-line banner that opens it
@@ -1152,11 +1196,11 @@ function buildDay(day, seen, bonus) {
     // pick a kind of question first so no one kind dominates, then a question not asked in the last 90 days
     if (kind === 'rare' && day < RARE2_FROM) { const ty = pick(r, ['region', 'borders', 'land', 'letter']), all = rarePromptsV1().filter(x => x.ty === ty), q = pick(r, all.filter(x => !(seen && seen.has('q:' + x.t) && day - seen.get('q:' + x.t) < 60))) || pick(r, all);
       L.q = q.t; L.ok = q.ok; L.code = q.ok[q.ok.length - 1]; L.el = 0; }
-    else if (kind === 'rare') { const P = rarePrompts(), fresh = x => !(seen && seen.has('q:' + x.t) && day - seen.get('q:' + x.t) < RARE_NOREP), yq = seen && P.find(x => seen.get('q:' + x.t) === day - 1), tys = [...new Set(P.filter(fresh).map(x => x.ty))].filter((t, i, a) => !yq || t !== yq.ty || a.length < 2),
+    else if (kind === 'rare') { const P = day >= RARE3_FROM ? rarePrompts3() : rarePrompts(), fresh = x => !(seen && seen.has('q:' + x.t) && day - seen.get('q:' + x.t) < RARE_NOREP), yq = seen && P.find(x => seen.get('q:' + x.t) === day - 1), tys = [...new Set(P.filter(fresh).map(x => x.ty))].filter((t, i, a) => !yq || t !== yq.ty || a.length < 2),
         wt = t => Math.sqrt(P.filter(x => x.ty === t && fresh(x)).length || 1), T0 = tys.length ? tys : [...new Set(P.map(x => x.ty))];
       let ty = T0[0], roll = r() * T0.reduce((a, t) => a + wt(t), 0); for (const t of T0) { roll -= wt(t); if (roll < 0) { ty = t; break; } }
       const all = P.filter(x => x.ty === ty), q = pick(r, all.filter(fresh)) || pick(r, all);
-      L.q = q.t; L.ok = q.ok; L.code = q.ok[q.ok.length - 1]; L.el = 0; }
+      L.q = q.t; L.ok = q.ok; L.code = q.ok[q.ok.length - 1]; L.el = 0; if (q.why) L.why = q.why; }
     // Line up: put four countries in order, north to south or west to east
     if (kind === 'ns') { const ax = pick(r, ['ns', 'we']), val = c => ax === 'ns' ? -c.ll[0] : c.ll[1], items = [];   // ll is [lat, lon]
       for (const c of shuffle(r, FAME[Math.min(2, Math.max(0, T(lv) - 1))])) { if (items.length < 4 && !used.has(c.c) && items.every(x => Math.abs(val(x) - val(c)) >= 6)) items.push(c); }
@@ -1221,19 +1265,37 @@ function addToBook(code, kind) {
   const b = book(); if (b[code]) return false;
   b[code] = {d: S.day, k: kind}; persist(); return true;
 }
+// after the trip: point people at the Lounge (a strip under See my results, and a one-time tip on the cup)
+function lgStrip() {
+  const b = $('bLgStrip'); if (!b) return;
+  const n = typeof Lounge !== 'undefined' && Lounge ? Lounge.left() : 0, show = allDone() && !S.archive && !S.bonus && S.day === dayNum() && n > 0;
+  b.hidden = !show; if (!show) return;
+  b.innerHTML = '<span class="gi"><svg viewBox="0 0 24 24"><path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></svg></span><span class="t"><small>THE LOUNGE IS OPEN</small><b>' + n + ' bonus game' + (n > 1 ? 's' : '') + ' left today</b><em>Borderline · Capital Letters · Grid Ref</em></span><span class="chev">›</span>';
+  if (!P.prefs.lgTip) setTimeout(lgTip, 900);
+}
+function lgTip() {
+  if (P.prefs.lgTip || document.querySelector('dialog[open]')) { if (!P.prefs.lgTip) setTimeout(lgTip, 1200); return; }
+  const cup = $('bLounge'); if (!cup || !cup.offsetParent) return;
+  P.prefs.lgTip = 1; persist();
+  const r = cup.getBoundingClientRect(), t = document.createElement('div'); t.className = 'lgtip'; t.textContent = 'Bonus games in here'; document.body.appendChild(t);
+  const left = Math.max(8, Math.min(innerWidth - t.offsetWidth - 8, r.left + r.width / 2 - t.offsetWidth / 2)); t.style.left = left + 'px'; t.style.top = (r.bottom + 8) + 'px'; t.style.setProperty('--ax', (r.left + r.width / 2 - left) + 'px');
+  const bye = () => t.remove(); setTimeout(bye, 5000); document.addEventListener('pointerdown', bye, {once: true});
+}
 function openBook() {
   const b = book(), got = BOOK.filter(c => b[c.c]).length, pct = got / BOOK.length;
   const C = 2 * Math.PI * 40;
-  $('dBook').innerHTML = '<div class="sheet" tabindex="-1" autofocus><button class="ib x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
-    '<h2>My passport</h2><div class="bookhead"><svg class="ring" viewBox="0 0 92 92"><circle cx="46" cy="46" r="40" fill="none" stroke="var(--surface2)" stroke-width="9"/><circle cx="46" cy="46" r="40" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + (C * pct) + ' ' + C + '" transform="rotate(-90 46 46)"/></svg>' +
+  $('dBook').innerHTML = '<div class="sheet" tabindex="-1" autofocus>' +
+    '<h2>My passport<button class="ib x" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h2><div class="bookhead"><svg class="ring" viewBox="0 0 92 92"><circle cx="46" cy="46" r="40" fill="none" stroke="var(--surface2)" stroke-width="9"/><circle cx="46" cy="46" r="40" fill="none" stroke="var(--accent)" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + (C * pct) + ' ' + C + '" transform="rotate(-90 46 46)"/></svg>' +
     '<div><div class="n">' + got + ' <span style="font-size:18px;color:var(--muted)">/ ' + BOOK.length + '</span></div><p>countries stamped. Get any country right and it’s stamped in for good.</p></div></div>' +
     '<button class="btn ghost past-btn" data-past>' + ico('cal') + 'Past trips</button><div class="js-acct" data-where="book"></div>' +
-    REGIONS.map(reg => {
+    '<nav class="regtabs" aria-label="Jump to a continent">' + REGIONS.map((reg, i) => { const l = BOOK.filter(c => c.r === reg); return '<button data-reg="' + i + '">' + reg + '<span>' + l.filter(c => b[c.c]).length + '/' + l.length + '</span></button>'; }).join('') + '</nav>' +
+    REGIONS.map((reg, ri) => {
       const list = BOOK.filter(c => c.r === reg).sort((a, z) => a.n.localeCompare(z.n)), n = list.filter(c => b[c.c]).length;
-      return '<div class="region"><h4>' + reg + '<span>' + n + ' / ' + list.length + '</span></h4><div class="pbar"><i style="width:' + (n / list.length * 100) + '%"></i></div><div class="tiles">' +
+      return '<div class="region" id="reg' + ri + '"><h4>' + reg + '<span>' + n + ' / ' + list.length + '</span></h4><div class="pbar"><i style="width:' + (n / list.length * 100) + '%"></i></div><div class="tiles">' +
         list.map(c => '<div class="tile' + (b[c.c] ? (b[c.c].d === S.day ? ' new' : '') : ' no') + '" title="' + esc(c.n) + (b[c.c] ? ' · stamped on No. ' + b[c.c].d : '') + '">' + flag(c.c) + '<span>' + esc(c.n) + '</span></div>').join('') + '</div></div>';
     }).join('') + '</div>';
   openDlg($('dBook')); renderAll();
+  $('dBook').querySelectorAll('[data-reg]').forEach(t => t.onclick = () => { const sh = $('dBook').querySelector('.sheet'), el = $('reg' + t.dataset.reg), nav = sh.querySelector('.regtabs'); sh.scrollTo({top: sh.scrollTop + el.getBoundingClientRect().top - nav.getBoundingClientRect().bottom - 6, behavior: 'smooth'}); });
 }
 
 /* ---------- streak card on the results ---------- */
@@ -1579,10 +1641,11 @@ const playedKind = kind => Object.values(P.games || {}).some(g => g && g.levels 
 const howOff = kind => ((P.prefs.how || {})[kind] || 0) >= 99;
 let howTouched = 0, howPending = null;   // howPending: the leg whose guide is on its way, so its clock has not started   // the last time the player touched the game itself (not a dialog)
 ['pointerdown', 'keydown'].forEach(t => document.addEventListener(t, e => { if (!(e.target.closest && e.target.closest('dialog'))) howTouched = performance.now(); }, true));
+let howShown = 0;   // after the first card of a session, the rest come in a slimmer version
 function howCard(kind) {
   const h = HOW[kind]; if (!h) return;
   const d = $('dHow');
-  d.innerHTML = '<div class="sheet" tabindex="-1" autofocus><div class="hico">' + ico(kind) + '</div><div class="k">' + (HOW_NEW.has(kind) ? '<span class="hnew">New round</span>' : 'How to play') + '</div><h2>' + h[0] + '</h2><ol>' + h[1].map(t => '<li><span>' + t + '</span></li>').join('') + '</ol><button class="btn wide accent" data-close>Let’s play</button>' + (P.prefs.noHow || howOff(kind) ? '' : '<button class="skip" id="howOff">Don’t remind me again</button>') + '<p class="howq">You can always tap <b>?</b> next to the leg number to see this.</p></div>';
+  d.innerHTML = '<div class="sheet' + (howShown++ ? ' compact' : '') + '" tabindex="-1" autofocus><div class="hico">' + ico(kind) + '</div><div class="k">' + (HOW_NEW.has(kind) ? '<span class="hnew">New round</span>' : 'How to play') + '</div><h2>' + h[0] + '</h2><ol>' + h[1].map(t => '<li><span>' + t + '</span></li>').join('') + '</ol><button class="btn wide accent" data-close>Let’s play</button>' + (P.prefs.noHow || howOff(kind) ? '' : '<button class="skip" id="howOff">Don’t remind me again</button>') + '<p class="howq">You can always tap <b>?</b> next to the leg number to see this.</p></div>';
   const off = d.querySelector('#howOff'); if (off) off.onclick = () => { (P.prefs.how = P.prefs.how || {})[kind] = 99; persist(); d.close(); toast('Got it. Tap ? on the leg any time to see it'); };
   openDlg(d);
 }
@@ -1638,6 +1701,7 @@ function render(animate) {
   if ($('bNext')) $('bNext').onclick = () => { S.idx = S.idx < frontier() - 1 ? frontier() : S.idx + 1; save(); render(true); };
   if ($('bEnd')) $('bEnd').onclick = showResults;
   $('bResults').hidden = !allDone(); if (!$('bResults').hidden && !$('bResults').querySelector('.ico')) $('bResults').insertAdjacentHTML('beforeend', ico('arrow'));
+  lgStrip();
 }
 // tap a finished stamp on the flight path (or a line on the results card) to look back at it
 function review(i) { if (typeof Pin !== 'undefined' && Pin.flying && Pin.flying()) return; const l = S.levels[i]; if (!l || !l.done || i === S.idx) return; S.idx = i; save(); render(true); window.scrollTo({top: 0, behavior: 'smooth'}); }
@@ -1802,6 +1866,7 @@ const VIEWS = {
       '<div class="rcards">' +
       '<div class="rcard"><small>Your answer</small>' + (L.pick ? '<b>' + flag(L.pick) + ' ' + esc(byCode.get(L.pick).n) + '</b><span>' + rareName(L, L.pick) + ' · +' + L.pts + '</span>' : '<b>No answer</b><span>' + (L.timeout ? 'Out of time' : 'Not on the list') + '</span>') + '</div>' +
       '<div class="rcard gemc"><small>💎 Gem of the day</small><b>' + flag(gem) + ' ' + esc(byCode.get(gem).n) + '</b><span>The rarest answer · ' + pts(1) + '</span></div></div>') +
+      '<div class="rfacts">' + (L.why ? '<p><b>Did you know?</b> ' + esc(L.why) + '</p>' : '') + '<p><b>' + flag(gem) + ' ' + esc(byCode.get(gem).n) + '</b> · ' + esc(countryFact(gem)) + '</p></div>' +
       '<div class="rlist"><div class="rlh">All ' + L.ok.length + ' answers</div>' +
       by.map((l, i) => l.length ? '<details class="rtier"' + (i === mine || (mine == null && i === 4) || (mine === -1 && i === 4) ? ' open' : '') + '><summary><span class="rt t' + i + '">' + RARE_TIERS[i].n + '</span><em>' + l.length + (l.length === 1 ? ' answer' : ' answers') + ' · ' + pts(RARE_TIERS[i].p) + ' pts</em></summary><div class="rchips">' + l.map(chip).join('') + '</div></details>' : '').reverse().join('') + '</div>');
   },
@@ -2018,7 +2083,53 @@ function rarePrompts() {
     ['Name a member of ASEAN', 'BRN KHM IDN LAO MYS MMR PHL SGP THA VNM TLS'],
     ['Name a member of the Arab League', 'DZA BHR COM DJI EGY IRQ JOR KWT LBN LBY MRT MAR OMN QAT SAU SOM SDN SYR TUN ARE YEM']];
   for (const [t, l] of W) add(t, codes(l), 6);
+  rarePrompts.rk = rk; rarePrompts.land = land;   // shared with rarePrompts3
   return (rarePrompts.cache = out);
+}
+// Rare find, from No. 41: only rounds with plenty of right answers (12 or more), plus deeper, fact-based lists.
+// rarePrompts() stays exactly as it was so older trips replay the same; this builds on top of it.
+function rarePrompts3() {
+  if (rarePrompts3.cache) return rarePrompts3.cache;
+  const base = rarePrompts(), rk = rarePrompts.rk, land = rarePrompts.land, inUN = new Set(UN.map(c => c.c));
+  const out = base.filter(p => p.ok.length >= 12).map(p => ({...p}));
+  const have = new Set(out.map(p => p.t));
+  const add = (t, ty, list, why) => { const l = [...new Set(list)].filter(c => inUN.has(c)).map(c => byCode.get(c)); if (l.length >= 12 && !have.has(t)) { have.add(t); out.push({t, ty, why, ok: l.sort((a, b) => rk(a) - rk(b)).map(c => c.c)}); } };
+  const inR = r0 => r0 === 'Americas' ? 'the Americas' : r0;
+  // [template ({in} becomes '' or ' in <region>'), type, codes, a fact shown at the reveal, split by region?]
+  const L = [
+    ['Name a country{in} that drives on the left', 'road', 'ATG AUS BHS BGD BRB BTN BWA BRN CYP DMA SWZ FJI GRD GUY IND IDN IRL JAM JPN KEN KIR LSO MWI MYS MDV MLT MUS MOZ NAM NRU NPL NZL PAK PNG KNA LCA VCT WSM SYC SGP SLB ZAF LKA SUR TZA THA TLS TON TTO TUV UGA GBR ZMB ZWE', 'Japan was never under British rule, yet it drives on the left too.', 1],
+    ['Name a country{in} with a monarch as head of state', 'club', 'AND ATG AUS BHS BHR BEL BLZ BTN BRN KHM CAN DNK SWZ GRD JAM JPN JOR KWT LSO LIE LUX MYS MCO MAR NLD NZL NOR OMN PNG QAT KNA LCA VCT SAU SLB ESP SWE THA TON TUV ARE GBR VAT', 'Fifteen of these share one king: Charles III.', 1],
+    ['Name a Commonwealth country{in}', 'club', 'ATG AUS BHS BGD BRB BLZ BWA BRN CMR CAN CYP DMA SWZ FJI GAB GMB GHA GRD GUY IND JAM KEN KIR LSO MWI MYS MDV MLT MUS MOZ NAM NRU NZL NGA PAK PNG RWA KNA LCA VCT WSM SYC SLE SGP SLB ZAF LKA TZA TGO TON TTO TUV UGA GBR VUT ZMB', 'Mozambique, Rwanda, Gabon and Togo all joined without ever being under British rule.', 1],
+    ['Name a NATO member', 'club', 'ALB BEL BGR CAN HRV CZE DNK EST FIN FRA DEU GRC HUN ISL ITA LVA LTU LUX MNE NLD MKD NOR POL PRT ROU SVK SVN ESP SWE TUR GBR USA', 'Finland joined in 2023 and Sweden in 2024, the two newest members.'],
+    ['Name a country that has won Eurovision', 'club', 'FRA LUX NLD GBR SWE IRL ISR NOR DEU BEL DNK EST LVA TUR UKR GRC FIN SRB RUS AZE AUT PRT ITA ESP MCO CHE BGR', 'Ireland and Sweden share the record, with seven wins each.'],
+    ['Name a country{in} where English is an official language', 'club', 'BHS BRB BLZ BWA BDI CMR CAN DMA SWZ FJI GMB GHA GRD GUY IND IRL JAM KEN KIR LSO LBR MWI MLT MHL FSM NAM NRU NZL NGA PAK PLW PNG PHL RWA KNA LCA VCT WSM SYC SLE SGP SLB ZAF SSD SDN TZA TON TTO TUV UGA VUT ZMB ZWE ATG AUS GBR USA', 'The UK has no law making English its official language. It just is, in practice.', 1],
+    ['Name a country that has hosted a Formula 1 Grand Prix', 'sport', 'GBR ITA MCO BEL FRA DEU ESP NLD CHE SWE AUT PRT HUN TUR RUS AZE MEX USA CAN BRA ARG ZAF MAR JPN CHN KOR IND MYS SGP BHR ARE SAU QAT AUS', 'The first world championship race was at Silverstone in 1950.'],
+    ['Name a country whose currency is called a dollar', 'money', 'USA CAN AUS NZL JAM BHS BRB BLZ BRN FJI GUY LBR NAM SGP SLB SUR TTO KIR NRU TUV ATG DMA GRD KNA LCA VCT ECU SLV TLS FSM MHL PLW PAN ZWE', 'Ecuador, El Salvador and Timor-Leste use the US dollar as their own money.'],
+    ['Name a country whose currency is called a franc', 'money', 'CHE LIE BEN BFA CIV GNB MLI NER SEN TGO CAF CMR COG GAB GNQ TCD BDI COD COM DJI GIN RWA', 'Fourteen African countries use the CFA franc, which is really two separate currencies.'],
+    ['Name a country{in} with a star on its flag', 'flag', 'AGO AUS AZE BIH BFA BDI CMR CPV CAF CHL CHN COM CUB DJI DMA COD GNQ ETH GHA GRD GNB HND ISR JOR LBR LBY MYS MHL MRT FSM MAR MOZ MMR NRU NZL PRK PAK PAN PNG PRY PHL KNA WSM STP SEN SGP SLB SOM SSD SUR SYR TJK TLS TGO TUN TUR TKM TUV USA UZB VEN VNM ZWE BRA DZA SVN', 'Malaysia’s star has 14 points, one for each of its states and the federal government.', 1],
+    ['Name a country with an animal on its flag', 'flag', 'ALB BTN DMA ECU EGY FJI GTM KIR MEX MDA MNE PNG SRB LKA UGA ZMB ZWE KAZ ESP AND PER', 'Uganda’s grey crowned crane is drawn with one leg raised, as if mid step.'],
+    ['Name a country with a red and white flag', 'flag', 'AUT BHR CAN DNK GEO IDN JPN LVA MCO POL QAT SGP CHE TON TUN TUR MLT PER', 'Denmark’s flag is often called the oldest national flag still in use.'],
+    ['Name a country with over 100 million people', 'people', 'CHN IND USA IDN PAK NGA BRA BGD RUS ETH MEX JPN EGY PHL COD VNM', 'Nigeria has the most people of any country in Africa.']
+  ];
+  for (const [tpl, ty, s, why, split] of L) {
+    const codes = s.split(' ');
+    add(tpl.replace('{in}', ''), ty, codes, why);
+    if (split) for (const r0 of ['Africa', 'Americas', 'Asia', 'Europe', 'Oceania']) add(tpl.replace('{in}', ' in ' + inR(r0)), ty, codes.filter(c => byCode.get(c) && byCode.get(c).r === r0), why);
+  }
+  // from the map data
+  const nbN = c => land(c).filter(b => inUN.has(b)).length;
+  add('Name a country that borders at least five other countries', 'nbr', UN.filter(c => nbN(c) >= 5).map(c => c.c), 'China and Russia have the most neighbours, 14 each.');
+  for (const r0 of ['Africa', 'Asia', 'Europe']) add('Name a country in ' + r0 + ' that borders at least five other countries', 'nbr', UN.filter(c => c.r === r0 && nbN(c) >= 5).map(c => c.c), null);
+  add('Name a country that borders exactly one other country', 'nbr', UN.filter(c => nbN(c) === 1).map(c => c.c), 'Canada and the United States share the longest land border in the world.');
+  add('Name a country whose name ends in “ia”', 'name', UN.filter(c => /ia$/.test(c.n)).map(c => c.c), null);
+  return (rarePrompts3.cache = out);
+}
+// a short fact about a country, for the Gem card
+function countryFact(code) {
+  const c = byCode.get(code), nb = (code === 'LKA' ? [] : c.b.filter(b => byCode.has(b))).length;
+  const bits = [c.cap ? 'capital ' + c.cap : null, c.ar ? c.ar.toLocaleString('en-GB', {maximumFractionDigits: c.ar < 10 ? 2 : 0}) + ' km²' : null,
+    c.lk ? 'landlocked' : !nb ? 'no land borders' : nb === 1 ? 'one neighbour' : nb + ' neighbours'];
+  return bits.filter(Boolean).join(' · ');
 }
 const rareTier = (L, code) => { const i = L.ok.indexOf(code), f = L.ok.length > 1 ? i / (L.ok.length - 1) : 1; return f < .2 ? 0 : f < .45 ? 1 : f < .7 ? 2 : f < .9 ? 3 : 4; };
 function paintRare(L) { const b = $('rrBar'); if (b) b.style.width = (100 * (1 - (L.el || 0) / RARE_S)) + '%'; const t = $('rrSec'); if (t) t.textContent = Math.ceil(RARE_S - (L.el || 0)); }
@@ -2527,21 +2638,152 @@ var Lounge = (() => {
     renderCL(box);
   }
 
+  /* ---------- Grid Ref: a mini crossword of countries and capitals, built fresh each day ---------- */
+  const GR_SKIP = new Set(['TUR', 'CZE', 'SWZ', 'MMR', 'CPV', 'CIV', 'TLS', 'MKD', 'COD', 'COG', 'VAT', 'PSE', 'XKX']);
+  function grBank() {
+    if (grBank.c) return grBank.c; const out = [], seenW = new Set();
+    const push = (w, c, k) => { if (w.length >= 4 && w.length <= 9 && !seenW.has(w)) { seenW.add(w); out.push({w, c, k}); } };
+    for (const c of UN) if (!GR_SKIP.has(c.c) && !/[ -]/.test(c.n)) push(norm(c.n), c, 'country');
+    for (const c of UN) if (!GR_SKIP.has(c.c) && c.cap && /^[\p{L}]+$/u.test(c.cap) && norm(c.cap) !== norm(c.n) && !['KYIV', 'ASHGABAT'].includes(norm(c.cap))) push(norm(c.cap), c, 'capital');
+    return (grBank.c = out);
+  }
+  const grNb = c => (c.c === 'LKA' ? [] : c.b).filter(b => byCode.has(b) && byCode.get(b).un && b !== 'XKX');
+  function grClue(e, r, inGrid) {
+    if (e.k === 'capital') return {t: 'Capital of ' + inSentence(e.c)};
+    const kinds = [];
+    if (e.c.cap && !inGrid.has(norm(e.c.cap))) kinds.push('cap', 'cap');
+    kinds.push('flag');
+    const nb = grNb(e.c).filter(b => !inGrid.has(norm(byCode.get(b).n)));
+    let pair = null;
+    for (const [a, b] of shuffle(r, nb.flatMap((a, i) => nb.slice(i + 1).map(b => [a, b])))) { if (!UN.some(o => o !== e.c && grNb(o).includes(a) && grNb(o).includes(b))) { pair = [a, b]; break; } }
+    if (pair) kinds.push('nb', 'nb');
+    const k = pick(r, kinds);
+    if (k === 'cap') return {t: 'Its capital is ' + esc(e.c.cap)};
+    if (k === 'nb') return {t: 'Borders ' + inSentence(byCode.get(pair[0])) + ' and ' + inSentence(byCode.get(pair[1]))};
+    return {t: 'Whose flag is this?', flag: e.c.c};
+  }
+  function grBuild(d) {
+    if (grBuild.c && grBuild.c[d]) return grBuild.c[d];
+    const r = GK.rng(GK.hash('gridref:' + d)), bank = grBank(), easy = bank.filter(e => (e.c.t || 3) <= 2), hard = bank.filter(e => (e.c.t || 3) >= 3);
+    let best = null;
+    for (let a = 0; a < 80; a++) {
+      const g = new Map(), dir = new Map(), placed = [], used = new Set();
+      const K = (x, y) => x + ',' + y, box = () => { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const k of g.keys()) { const [x, y] = k.split(',').map(Number); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } return [x0, x1, y0, y1]; };
+      const fits = (w, x, y, dx, dy) => {
+        if (g.has(K(x - dx, y - dy)) || g.has(K(x + dx * w.length, y + dy * w.length))) return -1;
+        let cross = 0;
+        for (let i = 0; i < w.length; i++) { const X = x + dx * i, Y = y + dy * i, k = K(X, Y), ch = g.get(k);
+          if (ch) { if (ch !== w[i] || (dir.get(k) & (dx ? 1 : 2))) return -1; cross++; }
+          else if (g.has(K(X + dy, Y + dx)) || g.has(K(X - dy, Y - dx))) return -1; }
+        return cross; };
+      const put = (e, x, y, dx, dy) => { for (let i = 0; i < e.w.length; i++) { const k = K(x + dx * i, y + dy * i); g.set(k, e.w[i]); dir.set(k, (dir.get(k) || 0) | (dx ? 1 : 2)); } placed.push({...e, x, y, d: dx ? 'A' : 'D'}); used.add(e.w); used.add(e.c.c + e.k); };
+      const cand = shuffle(r, easy).slice(0, 70).concat(shuffle(r, hard).slice(0, 6));
+      const first = cand.find(e => e.w.length >= 7); if (!first) continue;
+      put(first, 0, 0, 1, 0);
+      let crosses = 0;
+      for (const e of cand) {
+        if (placed.length >= 8) break;
+        if (used.has(e.w) || placed.some(p => p.c === e.c)) continue;   // no country with its own capital: one would give the other away
+        let opts = [];
+        for (const p of placed) for (let i = 0; i < p.w.length; i++) {
+          const px = p.x + (p.d === 'A' ? i : 0), py = p.y + (p.d === 'D' ? i : 0);
+          for (let j = 0; j < e.w.length; j++) if (e.w[j] === p.w[i]) {
+            const [dx, dy] = p.d === 'A' ? [0, 1] : [1, 0], x = px - dx * j, y = py - dy * j, c = fits(e.w, x, y, dx, dy);
+            if (c < 1) continue;
+            const [x0, x1, y0, y1] = box(), nx0 = Math.min(x0, x), nx1 = Math.max(x1, x + dx * (e.w.length - 1)), ny0 = Math.min(y0, y), ny1 = Math.max(y1, y + dy * (e.w.length - 1));
+            if (nx1 - nx0 >= 9 || ny1 - ny0 >= 9) continue;
+            opts.push({x, y, dx, dy, c, area: (nx1 - nx0 + 1) * (ny1 - ny0 + 1)});
+          }
+        }
+        if (!opts.length) continue;
+        opts.sort((u, v) => v.c - u.c || u.area - v.area); const o = opts[Math.floor(r() * Math.min(2, opts.length))];
+        put(e, o.x, o.y, o.dx, o.dy); crosses += o.c;
+      }
+      if (placed.length < 6) continue;
+      const [x0, x1, y0, y1] = box(), W = x1 - x0 + 1, H = y1 - y0 + 1, score = placed.length * 10 + crosses * 4 - W * H * .15 - Math.abs(W - H) * 2;
+      if (!best || score > best.score) best = {score, W, H, words: placed.map(p => ({...p, x: p.x - x0, y: p.y - y0}))};
+    }
+    if (!best) return null;
+    // number the squares, crossword style, and write the clues
+    const inGrid = new Set(best.words.map(w => w.w)), starts = [...new Set(best.words.map(w => w.y * 100 + w.x))].sort((a, b) => a - b);
+    for (const w of best.words) { w.n = starts.indexOf(w.y * 100 + w.x) + 1; const cl = grClue(w, r, inGrid); w.t = cl.t; w.flag = cl.flag; }
+    best.words.sort((a, b) => (a.d === b.d ? a.n - b.n : a.d === 'A' ? -1 : 1));
+    best.cells = new Map(); for (const w of best.words) for (let i = 0; i < w.w.length; i++) best.cells.set((w.x + (w.d === 'A' ? i : 0)) + ',' + (w.y + (w.d === 'D' ? i : 0)), w.w[i]);
+    return ((grBuild.c = grBuild.c || {})[d] = best);
+  }
+  function grState() { const s = st(); return s.gr || (s.gr = {f: {}, rv: [], chk: 0}); }
+  let grCur = null, grDir = 'A', grBad = new Set();
+  const grWordsAt = (Z, k) => Z.words.filter(w => { const [x, y] = k.split(',').map(Number); return w.d === 'A' ? y === w.y && x >= w.x && x < w.x + w.w.length : x === w.x && y >= w.y && y < w.y + w.w.length; });
+  const grCellsOf = w => [...w.w].map((_, i) => (w.x + (w.d === 'A' ? i : 0)) + ',' + (w.y + (w.d === 'D' ? i : 0)));
+  const grWord = Z => { const ws = grWordsAt(Z, grCur); return ws.find(w => w.d === grDir) || ws[0]; };
+  const grSolved = (Z, s, w) => grCellsOf(w).every(k => s.f[k] === Z.cells.get(k));
+  const grDone = (Z, s) => [...Z.cells].every(([k, ch]) => s.f[k] === ch);
+  const mmss = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+  function renderGR(box) {
+    const Z = grBuild(day()), s = grState(); if (s.done) grBad.clear(); if (!Z) { box.innerHTML = '<button class="back" data-lg="hub">‹ The Lounge</button><p class="sub">Grid Ref is having a day off. Back tomorrow.</p>'; return; }
+    if (!grCur || !Z.cells.has(grCur)) { const w0 = Z.words.find(w => !grSolved(Z, s, w)) || Z.words[0]; grCur = grCellsOf(w0).find(k => !s.f[k]) || grCellsOf(w0)[0]; grDir = w0.d; }
+    const W = grWord(Z), act = new Set(s.done ? [] : grCellsOf(W));
+    const nums = new Map(Z.words.map(w => [w.x + ',' + w.y, w.n]));
+    const cells = [...Z.cells.keys()].map(k => { const [x, y] = k.split(',').map(Number);
+      return '<button class="gc' + (k === grCur && !s.done ? ' on' : act.has(k) ? ' wd' : '') + (grBad.has(k) ? ' bad' : '') + (s.rv.includes(k) ? ' rv' : '') + (s.done ? ' ok' : '') + '" data-gc="' + k + '" style="grid-column:' + (x + 1) + ';grid-row:' + (y + 1) + '" aria-label="' + (nums.get(k) ? nums.get(k) + ', ' : '') + (s.f[k] || 'empty') + '">' + (nums.has(k) ? '<i>' + nums.get(k) + '</i>' : '') + '<span>' + (s.f[k] || '') + '</span></button>'; }).join('');
+    const clueHtml = w => (w.flag ? '<span class="grflag" style="background-image:' + flagUrl(w.flag) + '"></span>' : '') + w.t + ' <em>(' + w.w.length + ')</em>';
+    const list = d => '<div class="grl"><h4>' + (d === 'A' ? 'Across' : 'Down') + '</h4>' + Z.words.filter(w => w.d === d).map(w => '<button data-grw="' + w.d + w.n + '" class="' + (grSolved(Z, s, w) ? 'sv' : '') + (!s.done && w === W ? ' cur' : '') + '"><b>' + w.n + '</b><span>' + clueHtml(w) + '</span></button>').join('') + '</div>';
+    box.innerHTML = '<button class="back" data-lg="hub">‹ The Lounge</button><h2>Grid Ref</h2><p class="sub">A mini crossword of countries and capitals. Tap a square, then type.</p>' +
+      '<div class="grw" style="grid-template-columns:repeat(' + Z.W + ',minmax(0,1fr));grid-template-rows:repeat(' + Z.H + ',minmax(0,1fr));width:min(100%,' + (Z.W * 40) + 'px);aspect-ratio:' + Z.W + '/' + Z.H + '">' + cells + '</div>' +
+      (s.done ? doneBox('Solved in ' + mmss(s.secs || 0) + (s.rv.length ? ', with ' + s.rv.length + ' letter' + (s.rv.length > 1 ? 's' : '') + ' revealed' : '. No help needed'), shareGR(s)) :
+        '<div class="grclue"><button data-gr="prev" aria-label="Previous clue">‹</button><div><small>' + W.n + ' ' + (W.d === 'A' ? 'Across' : 'Down') + '</small><b>' + clueHtml(W) + '</b></div><button data-gr="next" aria-label="Next clue">›</button></div>' +
+        '<div class="kbd">' + ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM-'].map(r => '<div class="kbr">' + [...r].map(k => k === '-' ? '<button class="wide" data-gk="DEL" aria-label="Delete">⌫</button>' : '<button data-gk="' + k + '">' + k + '</button>').join('') + '</div>').join('') + '</div>' +
+        '<div class="lgacts grb"><button data-gr="check">Check</button><button data-gr="reveal">Reveal a letter</button></div>') +
+      '<div class="grls">' + list('A') + list('D') + '</div>';
+  }
+  const shareGR = s => 'Passport Grid Ref No. ' + day() + '\n🧭 Solved in ' + mmss(s.secs || 0) + (s.rv.length ? ' · ' + s.rv.length + ' revealed' : ' · no help') + '\n' + shareUrl();
+  function grMove(Z, step) { const W = grWord(Z), ks = grCellsOf(W), i = ks.indexOf(grCur) + step; if (i >= 0 && i < ks.length) grCur = ks[i]; }
+  function grNextWord(Z, s, back) {
+    const W = grWord(Z), ws = Z.words, i = ws.indexOf(W);
+    for (let j = 1; j <= ws.length; j++) { const w = ws[(i + (back ? -j : j) + ws.length * 2) % ws.length]; if (back || !grSolved(Z, s, w)) { grDir = w.d; grCur = grCellsOf(w).find(k => !s.f[k]) || grCellsOf(w)[0]; return; } }
+  }
+  function grKey(k, box) {
+    const Z = grBuild(day()), s = grState(); if (!Z || s.done) return;
+    if (!s.t0) s.t0 = Date.now();
+    if (k === 'DEL') { if (s.f[grCur] && !s.rv.includes(grCur)) delete s.f[grCur]; else { grMove(Z, -1); if (!s.rv.includes(grCur)) delete s.f[grCur]; } grBad.delete(grCur); }
+    else if (k === 'LEFT' || k === 'RIGHT' || k === 'UP' || k === 'DOWN') { const [dx, dy] = {LEFT: [-1, 0], RIGHT: [1, 0], UP: [0, -1], DOWN: [0, 1]}[k], [x, y] = grCur.split(',').map(Number), n = (x + dx) + ',' + (y + dy); if (Z.cells.has(n)) { grCur = n; grDir = dx ? 'A' : 'D'; if (!grWordsAt(Z, n).some(w => w.d === grDir)) grDir = grDir === 'A' ? 'D' : 'A'; } }
+    else if (k === 'TAB') grNextWord(Z, s);
+    else if (/^[A-Z]$/.test(k)) {
+      if (!s.rv.includes(grCur)) { s.f[grCur] = k; grBad.delete(grCur); }
+      const W = grWord(Z), ks = grCellsOf(W), i = ks.indexOf(grCur);
+      if (grDone(Z, s)) { s.done = true; s.secs = Math.round((Date.now() - s.t0) / 1000); FX.sfx.right(); save(); return renderGR(box); }
+      if (grSolved(Z, s, W) || i === ks.length - 1) grNextWord(Z, s); else grCur = ks.slice(i + 1).find(q => !s.f[q]) || ks[i + 1];
+    }
+    save(); renderGR(box);
+  }
+  function grAct(a, box) {
+    const Z = grBuild(day()), s = grState(); if (!Z || s.done) return;
+    if (!s.t0) s.t0 = Date.now();
+    if (a === 'next' || a === 'prev') grNextWord(Z, s, a === 'prev');
+    if (a === 'check') { s.chk++; grBad = new Set([...Z.cells.keys()].filter(k => s.f[k] && s.f[k] !== Z.cells.get(k))); toastL(grBad.size ? grBad.size + ' square' + (grBad.size > 1 ? 's' : '') + ' to fix' : 'All good so far'); }
+    if (a === 'reveal') { const W = grWord(Z), k = s.f[grCur] === Z.cells.get(grCur) ? grCellsOf(W).find(q => s.f[q] !== Z.cells.get(q)) : grCur; if (k) { s.f[k] = Z.cells.get(k); if (!s.rv.includes(k)) s.rv.push(k); grBad.delete(k); }
+      if (grDone(Z, s)) { s.done = true; s.secs = Math.round((Date.now() - s.t0) / 1000); FX.sfx.right(); } }
+    save(); renderGR(box);
+  }
+  function grTap(k, box) { const Z = grBuild(day()); if (!Z || grState().done) return; if (k === grCur) { const ws = grWordsAt(Z, k); if (ws.length > 1) grDir = grDir === 'A' ? 'D' : 'A'; } else { grCur = k; if (!grWordsAt(Z, k).some(w => w.d === grDir)) grDir = grDir === 'A' ? 'D' : 'A'; } renderGR(box); }
+  function grPick(id, box) { const Z = grBuild(day()), s = grState(); const w = Z && Z.words.find(x => x.d + x.n === id); if (!w || s.done) return; grDir = w.d; grCur = grCellsOf(w).find(k => !s.f[k]) || grCellsOf(w)[0]; renderGR(box); box.parentNode.scrollTo({top: 0, behavior: 'smooth'}); }
+
   /* ---------- the room itself ---------- */
   const doneBox = (h, share) => '<div class="lgdone"><h3>' + h + '</h3><pre class="lgshare">' + esc(share) + '</pre><div class="lgacts"><button class="go" data-lgshare>' + (canShare() ? 'Share' : 'Copy result') + '</button><button data-lg="hub">The Lounge</button></div></div>';
   const blStatus = () => { const b = (st().bl) || null; return !b || (!b.hist.length) ? '' : b.done ? (b.lost ? 'Done' : 'Solved') : b.solved.length + ' of 4'; };
   const clStatus = () => { const c = st().cl; return !c || !c.g.length ? '' : clOver(c) ? (c.g.includes(answer(day())) ? 'Solved' : 'Done') : (6 - c.g.length) + ' left'; };
+  const grStatus = () => { const g = st().gr, Z = grBuild(day()); return !g || !Object.keys(g.f).length || !Z ? '' : g.done ? 'Solved' : Z.words.filter(w => grSolved(Z, g, w)).length + ' of ' + Z.words.length; };
   const streakOf = g => { let n = 0; for (let d = day(); ; d--) { const s = P.lounge && P.lounge[d], x = s && s[g]; if (x && x.done && !x.lost && (g !== 'cl' || x.g.includes(answer(d)))) n++; else if (d === day()) continue; else break; if (n > 999) break; } return n; };
   function renderHub(box) {
     const card = (k, n, d, t, s) => '<button class="lgc" data-lg="' + k + '"><div class="gi" style="background:' + BG[k] + '">' + SVG[k] + '</div><div><h3>' + n + '</h3><p>' + d + '</p></div><em class="' + (s === 'Solved' ? 'ok' : '') + '">' + (s || t) + (streakOf(k) > 1 ? '<br>🔥 ' + streakOf(k) : '') + '</em></button>';
     box.innerHTML = '<h2>The Lounge</h2><p class="sub">Bonus games for between flights. New at midnight with the trip, and they never touch your trip score or streak.</p>' +
       card('bl', 'Borderline', 'Sort 16 countries into four hidden groups. Four mistakes allowed.', '5 min', blStatus()) +
       card('cl', 'Capital Letters', 'Guess the capital in six. Each guess says how far away you are, and which way.', '2 min', clStatus()) +
-      '<button class="lgc" disabled><div class="gi" style="background:' + BG.gr + '">' + SVG.gr + '</div><div><h3>Grid Ref</h3><p>A mini crossword with geography clues.</p></div><em>Coming soon</em></button>';
+      card('gr', 'Grid Ref', 'A mini crossword of countries and capitals, with flag and border clues.', '4 min', grStatus());
   }
   function render() {
     const box = $('lgBody'); if (!box) return;
-    if (view === 'bl') renderBL(box); else if (view === 'cl') renderCL(box); else renderHub(box);
+    if (view === 'bl') renderBL(box); else if (view === 'cl') renderCL(box); else if (view === 'gr') renderGR(box); else renderHub(box);
   }
   function toastL(t) { const el = $('lgToast'); if (!el) return; el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 1500); }
   function open(v = 'hub') {
@@ -2550,7 +2792,7 @@ var Lounge = (() => {
     openDlg($('dLounge')); render(); countEvent('lounge');
   }
   document.addEventListener('click', async e => {
-    const t = e.target.closest('[data-lg],[data-bl],[data-blact],[data-k],[data-lgshare],[data-lgopen]'); if (!t) return;
+    const t = e.target.closest('[data-lg],[data-bl],[data-blact],[data-k],[data-lgshare],[data-lgopen],[data-gc],[data-gk],[data-gr],[data-grw]'); if (!t) return;
     if (t.dataset.lgopen != null) return open(t.dataset.lgopen || 'hub');
     if (!t.closest('#dLounge')) return;
     const box = $('lgBody');
@@ -2558,17 +2800,23 @@ var Lounge = (() => {
     if (t.dataset.bl) { const c = t.dataset.bl; sel.has(c) ? sel.delete(c) : sel.size < 4 && sel.add(c); return renderBL(box); }
     if (t.dataset.blact) return blAct(t.dataset.blact, box);
     if (t.dataset.k) return clKey(t.dataset.k, box);
+    if (t.dataset.gc) return grTap(t.dataset.gc, box);
+    if (t.dataset.gk) return grKey(t.dataset.gk, box);
+    if (t.dataset.gr) return grAct(t.dataset.gr, box);
+    if (t.dataset.grw) return grPick(t.dataset.grw, box);
     if (t.dataset.lgshare != null) { const txt = $('dLounge').querySelector('.lgshare').textContent;
       if (canShare()) { try { await navigator.share({text: txt}); } catch (err) {} } else { const ok = await GK.copy(txt, true); toastL(ok ? 'Copied' : 'Press and hold the result to copy it'); } }
   });
+  document.addEventListener('keydown', e => { if (!$('dLounge').open || view !== 'gr' || e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key === 'Backspace' ? 'DEL' : e.key === 'Tab' ? 'TAB' : e.key.startsWith('Arrow') ? e.key.slice(5).toUpperCase() : /^[a-z]$/i.test(e.key) ? e.key.toUpperCase() : null; if (k) { e.preventDefault(); grKey(k, $('lgBody')); } });
   document.addEventListener('keydown', e => { if (!$('dLounge').open || view !== 'cl' || e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key === 'Backspace' ? 'DEL' : e.key === 'Enter' ? 'ENTER' : /^[a-z]$/i.test(e.key) ? e.key.toUpperCase() : null; if (k) { e.preventDefault(); clKey(k, $('lgBody')); } });
-  function dot() { const b = $('bLounge'); if (!b) return; const s = (P.lounge || {})[key()] || {}; b.classList.toggle('dot', !(s.bl && s.bl.done) || !(s.cl && clOver(s.cl))); }
+  function left() { const s = (P.lounge || {})[key()] || {}; return [!(s.bl && s.bl.done), !(s.cl && clOver(s.cl)), !!grBuild(day()) && !(s.gr && s.gr.done)].filter(Boolean).length; }
+  function dot() { const b = $('bLounge'); if (!b) return; const n = left(); b.classList.remove('dot'); if (n) b.dataset.n = n; else delete b.dataset.n; b.setAttribute('aria-label', 'The Lounge: bonus games' + (n ? ', ' + n + ' to play today' : '')); }
   function offer() {
     if (!S || S.day !== dayNum() || S.archive || S.bonus) return '';
-    return '<div class="lgoffer"><div class="k">WHILE YOU’RE HERE</div><b>The Lounge</b><p>Two quick bonus games, new every day.</p><div class="row3">' +
-      '<button data-lgopen="bl"><b>Borderline</b><br><small>' + (blStatus() || 'Sort into four groups') + '</small></button><button data-lgopen="cl"><b>Capital Letters</b><br><small>' + (clStatus() || 'Guess the capital') + '</small></button></div></div>';
+    return '<div class="lgoffer"><div class="k">WHILE YOU’RE HERE</div><b>The Lounge</b><p>Three quick bonus games, new every day.</p><div class="row3">' +
+      '<button data-lgopen="bl"><b>Borderline</b><br><small>' + (blStatus() || 'Sort into four groups') + '</small></button><button data-lgopen="cl"><b>Capital Letters</b><br><small>' + (clStatus() || 'Guess the capital') + '</small></button><button data-lgopen="gr"><b>Grid Ref</b><br><small>' + (grStatus() || 'Mini crossword') + '</small></button></div></div>';
   }
-  return {open, dot, offer, puzzle, answer, title, CAPS};
+  return {open, dot, offer, left, puzzle, answer, title, CAPS, grBuild};
 })();
 
 Lounge.dot();
